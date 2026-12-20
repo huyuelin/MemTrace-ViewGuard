@@ -3,7 +3,7 @@
 Official code, preregistration locks, verbatim prompts, sealed cryptographic receipts, vector figure generators, and LaTeX paper sources for:
 
 > **Follow-Ups Are Queries over Views: Live-Database Pushdown Witnesses and Context Contracts for Conversational SQL Agents**
-> Yuelin Hu, Zhenbo Yu, Zhengxue Cheng, Wei Liu, and Li Song
+> Yuelin Hu, Wei Liu, Zhenbo Yu, Zhengxue Cheng, and Li Song* (*Corresponding author)
 
 ---
 
