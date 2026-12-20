@@ -1,0 +1,15 @@
+\begin{table}[t]
+\caption{Head-to-head vs.\ pinned \textbf{PV-SQL}~\cite{tian2026pvsql} (ACL-F'26, rollback-protected) on identical \model\ \texttt{one\_shot} drafts. Raw PV-SQL ($B{=}1$): 1,322 (C1--C3) / 558 (C6); \vg\ uses 28\%--30\% of PV-SQL $B{\le}3$ tokens (180K vs.\ 602K; 56K vs.\ 199K).}
+\label{tab:pvsql}
+\scriptsize
+\setlength{\tabcolsep}{2.0pt}
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{@{}l r c c c c@{}}
+\toprule
+Track ($N$) & Base & PV $B{=}1$ & PV $B{\le}3$ & \textbf{\vg} & VG vs PV($B{\le}3$) \\
+\midrule
+C1--C3 (1,851) & 1,352 & 1,323 (587c) & 1,328 (812c) & \textbf{1,379} (157c) & \textbf{$+51$} ($5.2\text{e}-9$) \\
+C6 Blind (723) & 567 & 558 (209c) & 558 (267c) & \textbf{580} (49c) & \textbf{$+22$} (.0001) \\
+\bottomrule
+\end{tabular}
+\end{table}

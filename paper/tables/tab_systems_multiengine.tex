@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\caption{DB-native scaling across 4 large BIRD DBs (71--598\,MB) and 6 representative rows from 10 multi-engine TPC-H queries (SQLite SF0.1 600K + DuckDB SF1 6.0M \texttt{lineitem}), measuring isolated OS peak RSS (\texttt{ru\_maxrss}). On 1.06M-row \texttt{financial.trans}, client materialization hits \texttt{row\_limit} (96.7\,MB heap), whereas adaptive probing runs in 0.075\,ms / 4.9\,KB on leakage and 51.04\,ms / 4.6\,KB on clean containment (\texttt{status=ok}).}
+\label{tab:scaling}
+\scriptsize
+\setlength{\tabcolsep}{2.1pt}
+\renewcommand{\arraystretch}{0.89}
+\begin{tabular}{@{}l l r r r l@{}}
+\toprule
+Engine / Database & Workload (Rows, Regime) & Client Mat. & Fixed \texttt{EXCEPT L5} & \textbf{Adaptive (Ours)} & Chosen Plan \\
+\midrule
+BIRD \texttt{european\_football\_2} (598MB) & \texttt{Player\_Attributes} (183,978, leak) & 123.8\,ms / 12.1\,MB & 27.3\,ms / 0.8\,KB & \textbf{0.09\,ms} / 4.7\,KB & \texttt{not\_exists\_indexed} \\
+BIRD \texttt{codebase\_community} (481MB) & \texttt{votes} (38,930, leak) & 115.6\,ms / 18.0\,MB & 7.2\,ms / 0.8\,KB & \textbf{0.05\,ms} / 4.3\,KB & \texttt{not\_exists\_indexed} \\
+BIRD \texttt{card\_games} (262MB) & \texttt{cards} (56,822, leak) & 169.4\,ms / 18.3\,MB & 28.8\,ms / 0.8\,KB & \textbf{0.14\,ms} / 5.2\,KB & \texttt{not\_exists\_indexed} \\
+BIRD \texttt{financial} (71MB) & \texttt{trans} (1,056,320, leak) & 655.7\,ms / 96.7\,MB \textbf{(row\_limit)} & 93.4\,ms / 0.8\,KB & \textbf{0.075\,ms} / 4.9\,KB & \texttt{not\_exists\_indexed} \\
+BIRD \texttt{financial} (71MB) & \texttt{trans} (1,056,320, clean) & 519.2\,ms / 59.9\,MB \textbf{(row\_limit)} & 84.6\,ms / 0.5\,KB & \textbf{51.04\,ms} / 4.6\,KB & \texttt{not\_exists\_indexed} \\
+\midrule
+SQLite SF0.1 (TPC-H) & Q3 Comp-PK (600K, leak) & 331.2\,ms / 138\,MB RSS & 67.8\,ms / 38\,MB RSS & \textbf{0.15\,ms} / \textbf{34\,MB RSS} & \texttt{not\_exists\_indexed} \\
+SQLite SF0.1 (TPC-H) & Q4 HAVING (150K, clean) & 32.6\,ms / 43\,MB RSS & 20.4\,ms / 38\,MB RSS & \textbf{20.37\,ms} / \textbf{38\,MB RSS} & \texttt{except\_safe\_btree} \\
+DuckDB SF1 (TPC-H) & Q1 Orders (1.5M, leak) & 1167.9\,ms / 527\,MB RSS & 23.6\,ms / 141\,MB RSS & \textbf{23.65\,ms} / \textbf{141\,MB RSS} & \texttt{duckdb\_except} \\
+DuckDB SF1 (TPC-H) & Q2 3-JOIN (6M, clean) & 336.9\,ms / 227\,MB RSS & 17.4\,ms / 141\,MB RSS & \textbf{17.40\,ms} / \textbf{141\,MB RSS} & \texttt{duckdb\_except} \\
+DuckDB SF1 (TPC-H) & Q3 Comp-PK (6M, leak) & 2716.4\,ms / 1317\,MB RSS & 50.9\,ms / 247\,MB RSS & \textbf{15.62\,ms} / \textbf{126\,MB RSS} & \texttt{duckdb\_hash\_anti} \\
+DuckDB SF1 (TPC-H) & Q5 CTE+Top500 (clean) & 8.0\,ms / 67\,MB RSS & 5.9\,ms / 69\,MB RSS & \textbf{5.89\,ms} / \textbf{69\,MB RSS} & \texttt{duckdb\_except} \\
+\bottomrule
+\end{tabular}
+\\[2pt]\footnotesize{Symmetric interleaved C6 61-DB probing ($N{=}2{,}892$): warm Client Mat.\ 5.95\,s ($p_{50}{=}0.57$\,ms, $p_{95}{=}1.60$\,ms) vs.\ Fixed \texttt{EXCEPT} 4.28\,s ($1.39\times$; $p_{50}{=}0.26$\,ms, $p_{95}{=}0.63$\,ms) and Adaptive 4.38\,s (1,018 \texttt{not\_exists\_indexed}, 1,261 \texttt{except\_safe\_btree}); cold 6.07\,s vs.\ 4.43\,s ($1.37\times$). Shared-table pushdown coverage rises from 67.5\%/65.1\%/68.7\%/80.4\% (single-PK SPJ) to \textbf{97.0\%/95.8\%/95.9\%/97.9\%} (Adaptive) on SParC/CoSQL/Reserve-61/BIRD.}
+\end{table*}

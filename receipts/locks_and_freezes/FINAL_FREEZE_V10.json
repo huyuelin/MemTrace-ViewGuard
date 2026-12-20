@@ -1,0 +1,13 @@
+{
+  "utc": "2026-11-27T18:17:36.559126+00:00",
+  "version": "viewguard-v10",
+  "dev_gate": "DEV_POOL_360 +51:-0 across 4 pipelines (one_shot +13:-0, mtsql +12:-0, cqr +13:-0, coe +13:-0); OLD_185 0/121 inert",
+  "sha256": {
+    "research/guard_v10_20261128/viewguard_v10.py": "3e28885941dbf8cae561c286a50d7afe0bf859b6ec44d63dd939918e3870b6aa",
+    "research/guard_v10_20261128/v10_runner.py": "27d8294698364b781027b6af51785e10000b749ddec0f12c95e6e32a3b85fa37",
+    "prereg/viewguard_v10_20261128.md": "49e27e3b830cb089af37e3e8b5a9bd8b0f4552aa5a3ab8f5d8d2aad24bf26096",
+    "results/diagnostics/guard_v8_20261127/PARTITION_LOCK.json": "38fffe119b3e563569fe912656fa694a225da24a9ad4114ebfbcbd43bbf9c4cf",
+    "results/diagnostics/guard_v10_20261128/C6_RESERVE61_INPUT.json": "49417434a14e0a4a213d266b76d0e202a27ae7fd78d844fecc84d99c0983e964",
+    "results/diagnostics/guard_v10_20261128/C7_BIRD_COMPLEX_MT_INPUT.json": "7438f535f08b20963d37fdf76ebba8591f9f63cda693b25708ed233cafa6a815"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "utc": "2026-11-27T18:55:19.058794+00:00",
+  "N": 723,
+  "DBs": 61,
+  "pipelines": {
+    "one_shot": {
+      "N": 723,
+      "base_exact": 512,
+      "naive_exact": 515,
+      "naive_calls": 34,
+      "base_tokens": 485858,
+      "extra_tokens": 24432,
+      "total_tokens": 510290,
+      "paired": {
+        "fixes": 3,
+        "regressions": 0,
+        "net": 3,
+        "gain_dbs": [
+          "flight_1",
+          "school_player",
+          "soccer_2"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 0.25,
+        "db_cluster_ci95_pct": [
+          0.0,
+          0.96
+        ],
+        "fix_ids": [
+          "v10r61_235",
+          "v10r61_376",
+          "v10r61_592"
+        ],
+        "reg_ids": []
+      },
+      "stratified": {}
+    },
+    "mtsql_selfcheck": {
+      "N": 723,
+      "base_exact": 521,
+      "naive_exact": 521,
+      "naive_calls": 24,
+      "base_tokens": 1169112,
+      "extra_tokens": 16145,
+      "total_tokens": 1185257,
+      "paired": {
+        "fixes": 0,
+        "regressions": 0,
+        "net": 0,
+        "gain_dbs": [],
+        "loss_dbs": [],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          0.0,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": []
+      },
+      "stratified": {}
+    }
+  }
+}

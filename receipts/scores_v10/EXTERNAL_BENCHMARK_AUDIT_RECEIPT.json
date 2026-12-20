@@ -1,0 +1,16 @@
+{
+  "utc": "2026-11-28T02:13:00Z",
+  "benchmarks": [
+    "BIRD-Interact (birdsql/mini-interact, birdsql/bird-interact-lite, birdsql/bird-interact-full; arXiv:2510.05318)",
+    "LiveSQLBench (birdsql/livesqlbench-base-lite-sqlite)",
+    "ATIS-Interaction (lil-lab/atis; Suhr et al. NAACL 2018)"
+  ],
+  "verification_status": "GROUND_TRUTH_GATED_AS_OF_2026_11_28",
+  "evidence": {
+    "birdsql_mini_interact_jsonl": "Downloaded 300 rows from huggingface.co/datasets/birdsql/mini-interact/resolve/main/mini_interact.jsonl; verified 0/300 have non-empty sol_sql and 0/300 have follow_up (official ground truth & test cases require email request to bird.bench25@gmail.com).",
+    "birdsql_livesqlbench_sqlite": "Downloaded 270 rows from huggingface.co/datasets/birdsql/livesqlbench-base-lite-sqlite/resolve/main/livesqlbench_data_sqlite.jsonl; verified 0/270 have non-empty sol_sql.",
+    "lil_lab_atis": "Downloaded github.com/lil-lab/atis; README states interaction data & DB require LDC email access to suhr@cs.cornell.edu (jkkummerfeld/text2sql-data atis.json is single-turn).",
+    "dysql_bench": "Downloaded github.com/Aurora-slz/Real-World-SQL-Bench; tasks are single-instruction CRUD mutation workflows (UPDATE/DELETE/INSERT), not read-only conversational query follow-up chains."
+  },
+  "action_taken": "Honest full disclosure in paper + two complementary zero-leakage P0-2 evaluations: (1) Objective AST-grounded Intent-Drift / Legitimate-Retraction vs Chain-Refinement stratification across 2,218 real human conversational follow-ups (CoSQL Dev 714 + SParC Dev 781 + C6 Reserve-61 723), and (2) C7-BIRD-Complex-MT: a deterministic, 100% SQLite-executable multi-turn & intent-drift benchmark constructed over real unseen BIRD SQLite databases (non-Spider, multi-table, up to 100K+ rows) derived directly from official human BIRD SQL queries."
+}

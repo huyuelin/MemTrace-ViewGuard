@@ -1,0 +1,24 @@
+\begin{table}[t]
+\caption{Mechanism comparison vs.\ closely related SQL verifiers and multi-turn systems (MT: multi-turn; ST: single-turn; H2H: evaluated same-backbone here).}
+\label{tab:related-compare}
+\scriptsize
+\setlength{\tabcolsep}{1.6pt}
+\renewcommand{\arraystretch}{0.93}
+\begin{tabular}{@{}l c l l c c@{}}
+\toprule
+System & Scope & Spec.\ Source & Signals & Train & Extra \\
+\midrule
+CoE-SQL~\cite{zhang2024coesql} & MT & Prior $q_{t-1}$ & AST edits & Prompt & $+1$ \\
+MTSQL-R1~\cite{guo2026mtsqlr1} & MT & $q_{t-1}$+hist. & Exec + LLM & RL 4B & $+1..k$ \\
+SQLens~\cite{gong2025sqlens} & ST & Schema+NL & Exec+model & Cls. & Sel. \\
+\textbf{PV-SQL}~\cite{tian2026pvsql} & ST & NL rules & Rules+EXPLAIN & None & $0$--$3$ \\
+MapleDoctor~\cite{shen2026mapledoctor} & ST & Schema+NL & Static+exec & None & Sel. \\
+Post-SQLFix~\cite{guo2026postsqlfix} & ST & NL props & Props+VBA$^\dagger$ & None & Sel. \\
+TIDE-Bench~\cite{liu2026tidebench} & MT & Drift bench & (No data files) & N/A & N/A \\
+Context Bank$^\ddagger$~\cite{li2026contextbank} & Cross & Past bank & Bank audit & Index & Sel. \\
+\midrule
+\textbf{\vg\ (Ours)} & \textbf{MT} & \textbf{View $\View{t-1}$} & \textbf{$O(k)$ anti-join + exec/FK} & \textbf{None} & \textbf{.04--.17} \\
+\bottomrule
+\end{tabular}
+\\[1pt]\footnotesize{$^\dagger$No public repo; VBA commit rule ablated here. $^\ddagger$Concurrent (arXiv Nov~2026).}
+\end{table}

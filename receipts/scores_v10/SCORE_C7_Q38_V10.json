@@ -1,0 +1,535 @@
+{
+  "utc": "2026-11-27T18:36:43.873672+00:00",
+  "version": "viewguard-v10",
+  "N": 300,
+  "DBs": 17,
+  "probe_seconds": 2.9386,
+  "pipelines": {
+    "mtsql_selfcheck": {
+      "N": 300,
+      "base_exact": 279,
+      "stage1_exact": 273,
+      "viewguard_exact": 272,
+      "base_testsuite": 279,
+      "viewguard_testsuite": 272,
+      "base_col_ins": 279,
+      "viewguard_col_ins": 272,
+      "avg_llm_calls": 2.067,
+      "witness_trigger_rate_pct": 6.67,
+      "stage1_edits": 6,
+      "stage3_edits": 4,
+      "runtime_rejected": 4,
+      "base_tokens": 574251,
+      "extra_witness_tokens": 29738,
+      "total_tokens": 603989,
+      "paired_stage1_vs_base": {
+        "fixes": 0,
+        "regressions": 6,
+        "net": -6,
+        "gain_dbs": [],
+        "loss_dbs": [
+          "books",
+          "computer_student",
+          "legislator",
+          "university"
+        ],
+        "exact_McNemar_p": 0.03125,
+        "db_cluster_ci95_pct": [
+          -3.72,
+          -0.36
+        ],
+        "fix_ids": [],
+        "reg_ids": [
+          "v10bird_121",
+          "v10bird_123",
+          "v10bird_132",
+          "v10bird_135",
+          "v10bird_141",
+          "v10bird_179"
+        ]
+      },
+      "paired_stage3_vs_stage1": {
+        "fixes": 1,
+        "regressions": 2,
+        "net": -1,
+        "gain_dbs": [
+          "book_publishing_company"
+        ],
+        "loss_dbs": [
+          "cars",
+          "food_inspection"
+        ],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          -1.42,
+          0.77
+        ],
+        "fix_ids": [
+          "v10bird_257"
+        ],
+        "reg_ids": [
+          "v10bird_246",
+          "v10bird_259"
+        ]
+      },
+      "paired_viewguard_vs_base": {
+        "fixes": 1,
+        "regressions": 8,
+        "net": -7,
+        "gain_dbs": [
+          "book_publishing_company"
+        ],
+        "loss_dbs": [
+          "books",
+          "cars",
+          "computer_student",
+          "food_inspection",
+          "legislator",
+          "university"
+        ],
+        "exact_McNemar_p": 0.0390625,
+        "db_cluster_ci95_pct": [
+          -4.1,
+          -0.36
+        ],
+        "fix_ids": [
+          "v10bird_257"
+        ],
+        "reg_ids": [
+          "v10bird_121",
+          "v10bird_123",
+          "v10bird_132",
+          "v10bird_135",
+          "v10bird_141",
+          "v10bird_179",
+          "v10bird_246",
+          "v10bird_259"
+        ]
+      },
+      "paired_testsuite": {
+        "fixes": 1,
+        "regressions": 8,
+        "net": -7,
+        "gain_dbs": [
+          "book_publishing_company"
+        ],
+        "loss_dbs": [
+          "books",
+          "cars",
+          "computer_student",
+          "food_inspection",
+          "legislator",
+          "university"
+        ],
+        "exact_McNemar_p": 0.0390625,
+        "db_cluster_ci95_pct": [
+          -4.1,
+          -0.36
+        ],
+        "fix_ids": [
+          "v10bird_257"
+        ],
+        "reg_ids": [
+          "v10bird_121",
+          "v10bird_123",
+          "v10bird_132",
+          "v10bird_135",
+          "v10bird_141",
+          "v10bird_179",
+          "v10bird_246",
+          "v10bird_259"
+        ]
+      },
+      "paired_col_ins": {
+        "fixes": 1,
+        "regressions": 8,
+        "net": -7,
+        "gain_dbs": [
+          "book_publishing_company"
+        ],
+        "loss_dbs": [
+          "books",
+          "cars",
+          "computer_student",
+          "food_inspection",
+          "legislator",
+          "university"
+        ],
+        "exact_McNemar_p": 0.0390625,
+        "db_cluster_ci95_pct": [
+          -4.1,
+          -0.36
+        ],
+        "fix_ids": [
+          "v10bird_257"
+        ],
+        "reg_ids": [
+          "v10bird_121",
+          "v10bird_123",
+          "v10bird_132",
+          "v10bird_135",
+          "v10bird_141",
+          "v10bird_179",
+          "v10bird_246",
+          "v10bird_259"
+        ]
+      },
+      "per_witness_stage3": {
+        "DISJOINT_BASE_TABLES": {
+          "flagged": 3,
+          "fixes": 1,
+          "regs": 1
+        },
+        "EMPTY_COLLAPSE": {
+          "flagged": 5,
+          "fixes": 1,
+          "regs": 0
+        },
+        "EXEC_ERROR": {
+          "flagged": 1,
+          "fixes": 0,
+          "regs": 0
+        },
+        "PUSHDOWN_VIEW_LEAKAGE": {
+          "flagged": 1,
+          "fixes": 0,
+          "regs": 1
+        },
+        "SETOP_COMPOSITION_WITNESS": {
+          "flagged": 11,
+          "fixes": 0,
+          "regs": 0
+        }
+      },
+      "stratified": {
+        "chain_additive_proj": {
+          "N": 40,
+          "base_exact": 40,
+          "vg_exact": 40,
+          "flagged": 9,
+          "edited": 0,
+          "fixes": 0,
+          "regressions": 0,
+          "net": 0,
+          "false_edit_rate_pct": 0.0,
+          "exact_McNemar_p": 1.0
+        },
+        "chain_refinement": {
+          "N": 80,
+          "base_exact": 78,
+          "vg_exact": 78,
+          "flagged": 3,
+          "edited": 0,
+          "fixes": 0,
+          "regressions": 0,
+          "net": 0,
+          "false_edit_rate_pct": 0.0,
+          "exact_McNemar_p": 1.0
+        },
+        "intent_drift_replacement": {
+          "N": 60,
+          "base_exact": 58,
+          "vg_exact": 58,
+          "flagged": 1,
+          "edited": 0,
+          "fixes": 0,
+          "regressions": 0,
+          "net": 0,
+          "false_edit_rate_pct": 0.0,
+          "exact_McNemar_p": 1.0
+        },
+        "intent_drift_retraction": {
+          "N": 60,
+          "base_exact": 59,
+          "vg_exact": 53,
+          "flagged": 1,
+          "edited": 7,
+          "fixes": 0,
+          "regressions": 6,
+          "net": -6,
+          "false_edit_rate_pct": 10.0,
+          "exact_McNemar_p": 0.03125
+        },
+        "intent_drift_topic_switch": {
+          "N": 60,
+          "base_exact": 44,
+          "vg_exact": 43,
+          "flagged": 6,
+          "edited": 3,
+          "fixes": 1,
+          "regressions": 2,
+          "net": -1,
+          "false_edit_rate_pct": 3.33,
+          "exact_McNemar_p": 1.0
+        }
+      }
+    },
+    "one_shot": {
+      "N": 300,
+      "base_exact": 279,
+      "stage1_exact": 273,
+      "viewguard_exact": 275,
+      "base_testsuite": 279,
+      "viewguard_testsuite": 275,
+      "base_col_ins": 279,
+      "viewguard_col_ins": 275,
+      "avg_llm_calls": 1.073,
+      "witness_trigger_rate_pct": 7.33,
+      "stage1_edits": 6,
+      "stage3_edits": 6,
+      "runtime_rejected": 2,
+      "base_tokens": 240063,
+      "extra_witness_tokens": 30873,
+      "total_tokens": 270936,
+      "paired_stage1_vs_base": {
+        "fixes": 0,
+        "regressions": 6,
+        "net": -6,
+        "gain_dbs": [],
+        "loss_dbs": [
+          "books",
+          "computer_student",
+          "legislator",
+          "university"
+        ],
+        "exact_McNemar_p": 0.03125,
+        "db_cluster_ci95_pct": [
+          -3.72,
+          -0.36
+        ],
+        "fix_ids": [],
+        "reg_ids": [
+          "v10bird_121",
+          "v10bird_123",
+          "v10bird_132",
+          "v10bird_135",
+          "v10bird_141",
+          "v10bird_179"
+        ]
+      },
+      "paired_stage3_vs_stage1": {
+        "fixes": 3,
+        "regressions": 1,
+        "net": 2,
+        "gain_dbs": [
+          "book_publishing_company",
+          "computer_student",
+          "video_games"
+        ],
+        "loss_dbs": [
+          "cars"
+        ],
+        "exact_McNemar_p": 0.625,
+        "db_cluster_ci95_pct": [
+          -0.62,
+          1.99
+        ],
+        "fix_ids": [
+          "v10bird_110",
+          "v10bird_133",
+          "v10bird_257"
+        ],
+        "reg_ids": [
+          "v10bird_259"
+        ]
+      },
+      "paired_viewguard_vs_base": {
+        "fixes": 3,
+        "regressions": 7,
+        "net": -4,
+        "gain_dbs": [
+          "book_publishing_company",
+          "computer_student",
+          "video_games"
+        ],
+        "loss_dbs": [
+          "books",
+          "cars",
+          "computer_student",
+          "legislator",
+          "university"
+        ],
+        "exact_McNemar_p": 0.34375,
+        "db_cluster_ci95_pct": [
+          -3.31,
+          0.74
+        ],
+        "fix_ids": [
+          "v10bird_110",
+          "v10bird_133",
+          "v10bird_257"
+        ],
+        "reg_ids": [
+          "v10bird_121",
+          "v10bird_123",
+          "v10bird_132",
+          "v10bird_135",
+          "v10bird_141",
+          "v10bird_179",
+          "v10bird_259"
+        ]
+      },
+      "paired_testsuite": {
+        "fixes": 3,
+        "regressions": 7,
+        "net": -4,
+        "gain_dbs": [
+          "book_publishing_company",
+          "computer_student",
+          "video_games"
+        ],
+        "loss_dbs": [
+          "books",
+          "cars",
+          "computer_student",
+          "legislator",
+          "university"
+        ],
+        "exact_McNemar_p": 0.34375,
+        "db_cluster_ci95_pct": [
+          -3.31,
+          0.74
+        ],
+        "fix_ids": [
+          "v10bird_110",
+          "v10bird_133",
+          "v10bird_257"
+        ],
+        "reg_ids": [
+          "v10bird_121",
+          "v10bird_123",
+          "v10bird_132",
+          "v10bird_135",
+          "v10bird_141",
+          "v10bird_179",
+          "v10bird_259"
+        ]
+      },
+      "paired_col_ins": {
+        "fixes": 3,
+        "regressions": 7,
+        "net": -4,
+        "gain_dbs": [
+          "book_publishing_company",
+          "computer_student",
+          "video_games"
+        ],
+        "loss_dbs": [
+          "books",
+          "cars",
+          "computer_student",
+          "legislator",
+          "university"
+        ],
+        "exact_McNemar_p": 0.34375,
+        "db_cluster_ci95_pct": [
+          -3.31,
+          0.74
+        ],
+        "fix_ids": [
+          "v10bird_110",
+          "v10bird_133",
+          "v10bird_257"
+        ],
+        "reg_ids": [
+          "v10bird_121",
+          "v10bird_123",
+          "v10bird_132",
+          "v10bird_135",
+          "v10bird_141",
+          "v10bird_179",
+          "v10bird_259"
+        ]
+      },
+      "per_witness_stage3": {
+        "DISJOINT_BASE_TABLES": {
+          "flagged": 3,
+          "fixes": 1,
+          "regs": 0
+        },
+        "EMPTY_COLLAPSE": {
+          "flagged": 4,
+          "fixes": 1,
+          "regs": 0
+        },
+        "EXEC_ERROR": {
+          "flagged": 4,
+          "fixes": 2,
+          "regs": 0
+        },
+        "PUSHDOWN_VIEW_LEAKAGE": {
+          "flagged": 1,
+          "fixes": 0,
+          "regs": 1
+        },
+        "SETOP_COMPOSITION_WITNESS": {
+          "flagged": 11,
+          "fixes": 0,
+          "regs": 0
+        }
+      },
+      "stratified": {
+        "chain_additive_proj": {
+          "N": 40,
+          "base_exact": 39,
+          "vg_exact": 40,
+          "flagged": 10,
+          "edited": 1,
+          "fixes": 1,
+          "regressions": 0,
+          "net": 1,
+          "false_edit_rate_pct": 0.0,
+          "exact_McNemar_p": 1.0
+        },
+        "chain_refinement": {
+          "N": 80,
+          "base_exact": 78,
+          "vg_exact": 78,
+          "flagged": 3,
+          "edited": 0,
+          "fixes": 0,
+          "regressions": 0,
+          "net": 0,
+          "false_edit_rate_pct": 0.0,
+          "exact_McNemar_p": 1.0
+        },
+        "intent_drift_replacement": {
+          "N": 60,
+          "base_exact": 59,
+          "vg_exact": 59,
+          "flagged": 1,
+          "edited": 0,
+          "fixes": 0,
+          "regressions": 0,
+          "net": 0,
+          "false_edit_rate_pct": 0.0,
+          "exact_McNemar_p": 1.0
+        },
+        "intent_drift_retraction": {
+          "N": 60,
+          "base_exact": 59,
+          "vg_exact": 54,
+          "flagged": 1,
+          "edited": 7,
+          "fixes": 1,
+          "regressions": 6,
+          "net": -5,
+          "false_edit_rate_pct": 10.0,
+          "exact_McNemar_p": 0.125
+        },
+        "intent_drift_topic_switch": {
+          "N": 60,
+          "base_exact": 44,
+          "vg_exact": 44,
+          "flagged": 7,
+          "edited": 4,
+          "fixes": 1,
+          "regressions": 1,
+          "net": 0,
+          "false_edit_rate_pct": 1.67,
+          "exact_McNemar_p": 1.0
+        }
+      }
+    }
+  }
+}

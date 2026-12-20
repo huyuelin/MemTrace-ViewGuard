@@ -1,0 +1,33 @@
+\section{Problem Formulation: Follow-Ups as Queries over Views}
+\label{sec:problem}
+
+Let $D$ be a relational database conforming to schema $S = (\mathcal{R}, \mathcal{K}, \mathcal{F})$, where $\mathcal{K}$ specifies declared primary keys $\pk(R)$ (single or composite) and $\mathcal{F}$ specifies declared foreign-key edges $(R_a.c_a \to R_b.c_b)$. In a session $u_1, \dots, u_t$, the agent retains earlier queries $(q_1, \dots, q_{t-1})$ and has bounded read-only access to $D$. Given $(u_1..u_t, q_1..q_{t-1}, S)$ and bounded previews of $q_{t-1}$, the \emph{conversational query-update task} seeks a read-only query $q_t$ with $\eval{q_t}{D} = \eval{q_t^\ast}{D}$. We evaluate both \emph{turn-level (gold-history)} updates ($q_{t-1} = q_{t-1}^\ast$) and \emph{interaction-level (predicted-history)} sessions (agent's own prior $q_{t-1}$, zero teacher forcing), plus single-turn ($t=1$) inertness controls.
+
+\subsection{Output-Schema Views and Entity Provenance}
+\label{sec:views}
+
+An earlier query $q_i$ in the Select--Project--Join--Group--Aggregate--Order--Limit (SPJGAOL) fragment (extended with non-recursive CTEs) has the form
+\[
+q_i \;=\; \lambda_{L_i}\,\omega_{O_i}\,\pi_{P_i}\,\sigma_{\psi_i}^{\mathrm{hav}}\,\gamma_{G_i;\,A_i}\,\sigma_{\varphi_i}\!\left(R_{i,1} \bowtie_{\theta_i} \cdots \bowtie_{\theta_i} R_{i,m}\right),
+\]
+defining an \emph{output-schema view} $\View{i} = (\mathbf{R}_i, \theta_i, \varphi_i, G_i, A_i, \psi_i, P_i, O_i, L_i)$ with \emph{base-row view} $\Base{i} = \sigma_{\varphi_i}(\bowtie_{\theta_i} \mathbf{R}_i)$ and displayed output $\eval{q_i}{D}$. For a shared relation $R \in \mathbf{R}_{t-1} \cap \mathbf{R}_t$ with declared primary key $\pk(R)$ (single or composite), we define turn $i$'s \emph{effective entity key set} $K_i^{\mathrm{eff}}(R)$ over fixed read-only snapshot $D$ as the set of distinct non-\texttt{NULL} $\pk(R)$ tuples surviving turn $i$'s view boundary:
+(a)~$\pi^{\mathrm{set}}_{\pk(R)}(\eval{\Base{i}}{D})$ for SPJ queries and ungrouped aggregates;
+(b)~$\pi^{\mathrm{set}}_{\pk(R)}(\eval{\sigma_{\psi_i}^{\mathrm{hav}}\gamma_{G_i;A_i}(\Base{i})}{D})$ for \texttt{GROUP BY/HAVING} views whenever $\pk(R) \subseteq G_i$ (without positional ordinals; otherwise falling back to base-table scope when $\psi_i$ is absent or abstaining);
+(c)~$\pi^{\mathrm{set}}_{\pk(R)}(\eval{\lambda_{L_i}\omega_{O_i}(\Base{i})}{D})$ for deterministic Top-$K$ views whose sort key $O_i$ is unique or includes an explicit tie-breaker (for untied \texttt{ORDER BY \dots LIMIT} queries, the engine preserves the \texttt{ORDER BY/LIMIT} frame without altering displayed tie-breaking, and uniqueness across arbitrary tie-breakers is guaranteed only when the prior view is closed under equal sort keys); and
+(d)~the same construction over unfolded non-recursive CTEs.
+We filter \texttt{pk IS NOT NULL} (or use \texttt{NULL}-safe \texttt{EXCEPT}/\texttt{IS NOT DISTINCT FROM} on composite keys) to handle SQLite's nullable non-\texttt{INTEGER} keys. Testing non-containment $K_t^{\mathrm{eff}}(R) \setminus K_{t-1}^{\mathrm{eff}}(R) \neq \emptyset$ checks \emph{set-level} entity scope (abstracting away bag multiplicity and projection-only errors that preserve $K_t^{\mathrm{eff}} = K_{t-1}^{\mathrm{eff}}$) and can be witnessed inside the DBMS by emitting at most $k$ counterexample keys ($\le 5$ tuples, bounding client tuple transfer to $O(k)$).
+
+\subsection{Dependency Loss, Intent Drift, and Primitives}
+\label{sec:loss}
+
+Because LLM agents emit SQL over base relations $\mathcal{R}$, draft $\draft_t$ must unfold $\View{t-1}$~\cite{halevy2001views}. \emph{Cross-turn dependency loss} arises when $\draft_t$ mis-unfolds $\View{t-1}$ via: (1)~\emph{predicate/join drop (view leakage)}, $\Keys{t}{R}\setminus\Keys{t-1}{R}\neq\emptyset$ (Figure~\ref{fig:teaser}a(i)); (2)~\emph{multi-FK role drift}, switching between multiple FKs linking $(R_a, R_b)$ (Figure~\ref{fig:teaser}a(ii)); (3)~\emph{row-level set-composition collapse}, writing $\sigma_{A=v_1 \land A=v_2}(R)=\emptyset$ instead of \texttt{INTERSECT}; (4)~\emph{additive projection drop} on \cue{also show}; or (5)~\emph{subquery scope loss / scalar collapse}, dropping $\varphi_{t-1}$ inside \texttt{MAX}/\texttt{MIN} or omitting \texttt{GROUP BY}.
+
+Crucially, relational non-containment is \emph{neither necessary} (e.g., a projection-only or pure bag-multiplicity error preserves $K_t^{\mathrm{eff}} = K_{t-1}^{\mathrm{eff}}$) \emph{nor sufficient} for a user-visible error because users legitimately retract filters, replace values, or switch topics~\cite{liu2026tidebench}. \vg\ therefore pairs \emph{instance-level contradiction witnesses} (bounded DBMS probes plus structural/catalog checks) with \emph{intent gating} (continuation vs.\ drift). Unlike formal equivalence provers~\cite{chu2017cosette,chu2017hottsql}, \vg\ needs no gold $q_t^\ast$; unlike unconditional self-checking~\cite{guo2026mtsqlr1}, it invokes LLM repair only on the 4\%--17\% of turns where a witness fires.
+
+\begin{definition}[Conservative Algebraic Contract]
+A \emph{context contract} $\Ctr_t$ is a schema-checked obligation from $(u_1..u_t, q_{t-1}, S)$ admitting a unique local AST edit $\textsc{MinEdit}(\draft_t, \Ctr_t)$ that re-parses and executes read-only on $D$ when no override/ranking conflict holds (Section~\ref{sec:stage1}).
+\end{definition}
+
+\begin{definition}[Live-Database Relational Witness]
+For a follow-up turn ($t \ge 2$), a \emph{live witness} $w \in \WitSet(q_{t-1}, \draft_t, S, D)$ is a bounded read-only execution or provenance contradiction on $D$: execution error, empty/NULL collapse from a non-empty $\eval{q_{t-1}}{D}$, multi-FK join-edge switch, disjoint base tables, ungrouped scalar collapse over a multi-row prior view, structural set-op anomaly, or $k$-bounded anti-join counterexample $\mathrm{Take}_k(\Keys{t}{R}\setminus\Keys{t-1}{R})\neq\emptyset$.
+\end{definition}

@@ -1,0 +1,1025 @@
+{
+  "utc": "2026-11-27T19:07:58.464367+00:00",
+  "version": "viewguard-v9",
+  "N": 723,
+  "DBs": 61,
+  "probe_seconds": 8.6451,
+  "pipelines": {
+    "coe_edit": {
+      "N": 723,
+      "base_exact": 529,
+      "stage1_exact": 533,
+      "viewguard_exact": 544,
+      "base_testsuite": 526,
+      "viewguard_testsuite": 542,
+      "base_col_ins": 541,
+      "viewguard_col_ins": 558,
+      "avg_llm_calls": 2.075,
+      "witness_trigger_rate_pct": 7.47,
+      "stage1_edits": 6,
+      "stage3_edits": 24,
+      "runtime_rejected": 9,
+      "base_tokens": 994985,
+      "extra_witness_tokens": 60447,
+      "total_tokens": 1055432,
+      "paired_stage1_vs_base": {
+        "fixes": 4,
+        "regressions": 0,
+        "net": 4,
+        "gain_dbs": [
+          "candidate_poll",
+          "flight_1",
+          "game_1",
+          "soccer_2"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 0.125,
+        "db_cluster_ci95_pct": [
+          0.14,
+          1.11
+        ],
+        "fix_ids": [
+          "v10r61_233",
+          "v10r61_330",
+          "v10r61_531",
+          "v10r61_595"
+        ],
+        "reg_ids": []
+      },
+      "paired_stage3_vs_stage1": {
+        "fixes": 13,
+        "regressions": 2,
+        "net": 11,
+        "gain_dbs": [
+          "college_3",
+          "county_public_safety",
+          "debate",
+          "game_1",
+          "icfp_1",
+          "mountain_photos",
+          "music_1",
+          "music_4",
+          "musical",
+          "party_host",
+          "products_gen_characteristics",
+          "student_1"
+        ],
+        "loss_dbs": [
+          "chinook_1",
+          "journal_committee"
+        ],
+        "exact_McNemar_p": 0.00738525390625,
+        "db_cluster_ci95_pct": [
+          0.55,
+          2.63
+        ],
+        "fix_ids": [
+          "v10r61_089",
+          "v10r61_093",
+          "v10r61_119",
+          "v10r61_183",
+          "v10r61_290",
+          "v10r61_368",
+          "v10r61_403",
+          "v10r61_461",
+          "v10r61_539",
+          "v10r61_578",
+          "v10r61_612",
+          "v10r61_663",
+          "v10r61_700"
+        ],
+        "reg_ids": [
+          "v10r61_203",
+          "v10r61_513"
+        ]
+      },
+      "paired_viewguard_vs_base": {
+        "fixes": 17,
+        "regressions": 2,
+        "net": 15,
+        "gain_dbs": [
+          "candidate_poll",
+          "college_3",
+          "county_public_safety",
+          "debate",
+          "flight_1",
+          "game_1",
+          "icfp_1",
+          "mountain_photos",
+          "music_1",
+          "music_4",
+          "musical",
+          "party_host",
+          "products_gen_characteristics",
+          "soccer_2",
+          "student_1"
+        ],
+        "loss_dbs": [
+          "chinook_1",
+          "journal_committee"
+        ],
+        "exact_McNemar_p": 0.000728607177734375,
+        "db_cluster_ci95_pct": [
+          0.96,
+          3.32
+        ],
+        "fix_ids": [
+          "v10r61_089",
+          "v10r61_093",
+          "v10r61_119",
+          "v10r61_183",
+          "v10r61_233",
+          "v10r61_290",
+          "v10r61_330",
+          "v10r61_368",
+          "v10r61_403",
+          "v10r61_461",
+          "v10r61_531",
+          "v10r61_539",
+          "v10r61_578",
+          "v10r61_595",
+          "v10r61_612",
+          "v10r61_663",
+          "v10r61_700"
+        ],
+        "reg_ids": [
+          "v10r61_203",
+          "v10r61_513"
+        ]
+      },
+      "paired_testsuite": {
+        "fixes": 18,
+        "regressions": 2,
+        "net": 16,
+        "gain_dbs": [
+          "candidate_poll",
+          "college_3",
+          "county_public_safety",
+          "debate",
+          "flight_1",
+          "game_1",
+          "icfp_1",
+          "mountain_photos",
+          "music_1",
+          "music_4",
+          "musical",
+          "party_host",
+          "products_gen_characteristics",
+          "soccer_2",
+          "student_1",
+          "tracking_orders"
+        ],
+        "loss_dbs": [
+          "chinook_1",
+          "journal_committee"
+        ],
+        "exact_McNemar_p": 0.0004024505615234375,
+        "db_cluster_ci95_pct": [
+          1.09,
+          3.46
+        ],
+        "fix_ids": [
+          "v10r61_089",
+          "v10r61_093",
+          "v10r61_119",
+          "v10r61_183",
+          "v10r61_216",
+          "v10r61_233",
+          "v10r61_290",
+          "v10r61_330",
+          "v10r61_368",
+          "v10r61_403",
+          "v10r61_461",
+          "v10r61_531",
+          "v10r61_539",
+          "v10r61_578",
+          "v10r61_595",
+          "v10r61_612",
+          "v10r61_663",
+          "v10r61_700"
+        ],
+        "reg_ids": [
+          "v10r61_203",
+          "v10r61_513"
+        ]
+      },
+      "paired_col_ins": {
+        "fixes": 19,
+        "regressions": 2,
+        "net": 17,
+        "gain_dbs": [
+          "candidate_poll",
+          "college_3",
+          "county_public_safety",
+          "debate",
+          "flight_1",
+          "game_1",
+          "icfp_1",
+          "mountain_photos",
+          "music_1",
+          "music_4",
+          "musical",
+          "party_host",
+          "products_gen_characteristics",
+          "soccer_2",
+          "student_1"
+        ],
+        "loss_dbs": [
+          "chinook_1",
+          "journal_committee"
+        ],
+        "exact_McNemar_p": 0.00022125244140625,
+        "db_cluster_ci95_pct": [
+          1.09,
+          3.83
+        ],
+        "fix_ids": [
+          "v10r61_089",
+          "v10r61_093",
+          "v10r61_119",
+          "v10r61_183",
+          "v10r61_233",
+          "v10r61_290",
+          "v10r61_330",
+          "v10r61_368",
+          "v10r61_403",
+          "v10r61_461",
+          "v10r61_531",
+          "v10r61_536",
+          "v10r61_539",
+          "v10r61_578",
+          "v10r61_595",
+          "v10r61_612",
+          "v10r61_663",
+          "v10r61_700",
+          "v10r61_702"
+        ],
+        "reg_ids": [
+          "v10r61_203",
+          "v10r61_513"
+        ]
+      },
+      "per_witness_stage3": {
+        "DISJOINT_BASE_TABLES": {
+          "flagged": 18,
+          "fixes": 3,
+          "regs": 0
+        },
+        "EMPTY_COLLAPSE": {
+          "flagged": 27,
+          "fixes": 6,
+          "regs": 2
+        },
+        "EXEC_ERROR": {
+          "flagged": 1,
+          "fixes": 1,
+          "regs": 0
+        },
+        "MULTI_FK_JOIN_EDGE_DRIFT": {
+          "flagged": 1,
+          "fixes": 0,
+          "regs": 0
+        },
+        "SETOP_COMPOSITION_WITNESS": {
+          "flagged": 5,
+          "fixes": 1,
+          "regs": 0
+        },
+        "STRICT_OUT_OF_VIEW_LEAKAGE": {
+          "flagged": 2,
+          "fixes": 2,
+          "regs": 0
+        }
+      },
+      "stratified": {}
+    },
+    "cqr_rewrite": {
+      "N": 723,
+      "base_exact": 517,
+      "stage1_exact": 522,
+      "viewguard_exact": 532,
+      "base_testsuite": 512,
+      "viewguard_testsuite": 528,
+      "base_col_ins": 527,
+      "viewguard_col_ins": 542,
+      "avg_llm_calls": 2.073,
+      "witness_trigger_rate_pct": 7.33,
+      "stage1_edits": 9,
+      "stage3_edits": 27,
+      "runtime_rejected": 3,
+      "base_tokens": 805762,
+      "extra_witness_tokens": 59833,
+      "total_tokens": 865595,
+      "paired_stage1_vs_base": {
+        "fixes": 5,
+        "regressions": 0,
+        "net": 5,
+        "gain_dbs": [
+          "customers_card_transactions",
+          "manufacturer",
+          "mountain_photos",
+          "school_finance",
+          "soccer_2"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 0.0625,
+        "db_cluster_ci95_pct": [
+          0.14,
+          1.37
+        ],
+        "fix_ids": [
+          "v10r61_070",
+          "v10r61_414",
+          "v10r61_489",
+          "v10r61_595",
+          "v10r61_607"
+        ],
+        "reg_ids": []
+      },
+      "paired_stage3_vs_stage1": {
+        "fixes": 12,
+        "regressions": 2,
+        "net": 10,
+        "gain_dbs": [
+          "game_1",
+          "gas_company",
+          "loan_1",
+          "music_4",
+          "network_2",
+          "school_finance",
+          "ship_1",
+          "student_1",
+          "twitter_1"
+        ],
+        "loss_dbs": [
+          "inn_1",
+          "scientist_1"
+        ],
+        "exact_McNemar_p": 0.012939453125,
+        "db_cluster_ci95_pct": [
+          0.28,
+          2.63
+        ],
+        "fix_ids": [
+          "v10r61_109",
+          "v10r61_113",
+          "v10r61_133",
+          "v10r61_140",
+          "v10r61_265",
+          "v10r61_393",
+          "v10r61_403",
+          "v10r61_412",
+          "v10r61_437",
+          "v10r61_446",
+          "v10r61_539",
+          "v10r61_553"
+        ],
+        "reg_ids": [
+          "v10r61_036",
+          "v10r61_341"
+        ]
+      },
+      "paired_viewguard_vs_base": {
+        "fixes": 17,
+        "regressions": 2,
+        "net": 15,
+        "gain_dbs": [
+          "customers_card_transactions",
+          "game_1",
+          "gas_company",
+          "loan_1",
+          "manufacturer",
+          "mountain_photos",
+          "music_4",
+          "network_2",
+          "school_finance",
+          "ship_1",
+          "soccer_2",
+          "student_1",
+          "twitter_1"
+        ],
+        "loss_dbs": [
+          "inn_1",
+          "scientist_1"
+        ],
+        "exact_McNemar_p": 0.000728607177734375,
+        "db_cluster_ci95_pct": [
+          0.83,
+          3.46
+        ],
+        "fix_ids": [
+          "v10r61_070",
+          "v10r61_109",
+          "v10r61_113",
+          "v10r61_133",
+          "v10r61_140",
+          "v10r61_265",
+          "v10r61_393",
+          "v10r61_403",
+          "v10r61_412",
+          "v10r61_414",
+          "v10r61_437",
+          "v10r61_446",
+          "v10r61_489",
+          "v10r61_539",
+          "v10r61_553",
+          "v10r61_595",
+          "v10r61_607"
+        ],
+        "reg_ids": [
+          "v10r61_036",
+          "v10r61_341"
+        ]
+      },
+      "paired_testsuite": {
+        "fixes": 18,
+        "regressions": 2,
+        "net": 16,
+        "gain_dbs": [
+          "customer_complaints",
+          "customers_card_transactions",
+          "game_1",
+          "gas_company",
+          "loan_1",
+          "manufacturer",
+          "mountain_photos",
+          "music_4",
+          "network_2",
+          "school_finance",
+          "ship_1",
+          "soccer_2",
+          "student_1",
+          "twitter_1"
+        ],
+        "loss_dbs": [
+          "inn_1",
+          "scientist_1"
+        ],
+        "exact_McNemar_p": 0.0004024505615234375,
+        "db_cluster_ci95_pct": [
+          0.97,
+          3.6
+        ],
+        "fix_ids": [
+          "v10r61_070",
+          "v10r61_109",
+          "v10r61_113",
+          "v10r61_133",
+          "v10r61_140",
+          "v10r61_265",
+          "v10r61_393",
+          "v10r61_403",
+          "v10r61_412",
+          "v10r61_414",
+          "v10r61_437",
+          "v10r61_446",
+          "v10r61_489",
+          "v10r61_539",
+          "v10r61_553",
+          "v10r61_556",
+          "v10r61_595",
+          "v10r61_607"
+        ],
+        "reg_ids": [
+          "v10r61_036",
+          "v10r61_341"
+        ]
+      },
+      "paired_col_ins": {
+        "fixes": 18,
+        "regressions": 3,
+        "net": 15,
+        "gain_dbs": [
+          "college_3",
+          "customers_card_transactions",
+          "game_1",
+          "gas_company",
+          "loan_1",
+          "manufacturer",
+          "mountain_photos",
+          "music_4",
+          "network_2",
+          "school_finance",
+          "ship_1",
+          "soccer_2",
+          "student_1",
+          "twitter_1"
+        ],
+        "loss_dbs": [
+          "inn_1",
+          "scientist_1",
+          "student_1"
+        ],
+        "exact_McNemar_p": 0.0014896392822265625,
+        "db_cluster_ci95_pct": [
+          0.84,
+          3.4
+        ],
+        "fix_ids": [
+          "v10r61_070",
+          "v10r61_109",
+          "v10r61_113",
+          "v10r61_133",
+          "v10r61_140",
+          "v10r61_265",
+          "v10r61_393",
+          "v10r61_403",
+          "v10r61_412",
+          "v10r61_414",
+          "v10r61_437",
+          "v10r61_446",
+          "v10r61_489",
+          "v10r61_539",
+          "v10r61_553",
+          "v10r61_595",
+          "v10r61_607",
+          "v10r61_702"
+        ],
+        "reg_ids": [
+          "v10r61_036",
+          "v10r61_108",
+          "v10r61_341"
+        ]
+      },
+      "per_witness_stage3": {
+        "DISJOINT_BASE_TABLES": {
+          "flagged": 20,
+          "fixes": 2,
+          "regs": 0
+        },
+        "EMPTY_COLLAPSE": {
+          "flagged": 30,
+          "fixes": 8,
+          "regs": 2
+        },
+        "EXEC_ERROR": {
+          "flagged": 1,
+          "fixes": 1,
+          "regs": 0
+        },
+        "MULTI_FK_JOIN_EDGE_DRIFT": {
+          "flagged": 2,
+          "fixes": 1,
+          "regs": 0
+        },
+        "SETOP_COMPOSITION_WITNESS": {
+          "flagged": 1,
+          "fixes": 0,
+          "regs": 0
+        }
+      },
+      "stratified": {}
+    },
+    "mtsql_selfcheck": {
+      "N": 723,
+      "base_exact": 571,
+      "stage1_exact": 576,
+      "viewguard_exact": 579,
+      "base_testsuite": 569,
+      "viewguard_testsuite": 577,
+      "base_col_ins": 584,
+      "viewguard_col_ins": 594,
+      "avg_llm_calls": 2.062,
+      "witness_trigger_rate_pct": 6.22,
+      "stage1_edits": 8,
+      "stage3_edits": 15,
+      "runtime_rejected": 4,
+      "base_tokens": 1175720,
+      "extra_witness_tokens": 50685,
+      "total_tokens": 1226405,
+      "paired_stage1_vs_base": {
+        "fixes": 5,
+        "regressions": 0,
+        "net": 5,
+        "gain_dbs": [
+          "candidate_poll",
+          "game_1",
+          "mountain_photos",
+          "school_finance",
+          "soccer_2"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 0.0625,
+        "db_cluster_ci95_pct": [
+          0.14,
+          1.37
+        ],
+        "fix_ids": [
+          "v10r61_330",
+          "v10r61_414",
+          "v10r61_531",
+          "v10r61_595",
+          "v10r61_607"
+        ],
+        "reg_ids": []
+      },
+      "paired_stage3_vs_stage1": {
+        "fixes": 4,
+        "regressions": 1,
+        "net": 3,
+        "gain_dbs": [
+          "county_public_safety",
+          "music_1",
+          "music_4",
+          "student_1"
+        ],
+        "loss_dbs": [
+          "scientist_1"
+        ],
+        "exact_McNemar_p": 0.375,
+        "db_cluster_ci95_pct": [
+          -0.14,
+          1.09
+        ],
+        "fix_ids": [
+          "v10r61_113",
+          "v10r61_403",
+          "v10r61_464",
+          "v10r61_578"
+        ],
+        "reg_ids": [
+          "v10r61_339"
+        ]
+      },
+      "paired_viewguard_vs_base": {
+        "fixes": 9,
+        "regressions": 1,
+        "net": 8,
+        "gain_dbs": [
+          "candidate_poll",
+          "county_public_safety",
+          "game_1",
+          "mountain_photos",
+          "music_1",
+          "music_4",
+          "school_finance",
+          "soccer_2",
+          "student_1"
+        ],
+        "loss_dbs": [
+          "scientist_1"
+        ],
+        "exact_McNemar_p": 0.021484375,
+        "db_cluster_ci95_pct": [
+          0.28,
+          1.94
+        ],
+        "fix_ids": [
+          "v10r61_113",
+          "v10r61_330",
+          "v10r61_403",
+          "v10r61_414",
+          "v10r61_464",
+          "v10r61_531",
+          "v10r61_578",
+          "v10r61_595",
+          "v10r61_607"
+        ],
+        "reg_ids": [
+          "v10r61_339"
+        ]
+      },
+      "paired_testsuite": {
+        "fixes": 9,
+        "regressions": 1,
+        "net": 8,
+        "gain_dbs": [
+          "candidate_poll",
+          "county_public_safety",
+          "game_1",
+          "mountain_photos",
+          "music_1",
+          "music_4",
+          "school_finance",
+          "soccer_2",
+          "student_1"
+        ],
+        "loss_dbs": [
+          "scientist_1"
+        ],
+        "exact_McNemar_p": 0.021484375,
+        "db_cluster_ci95_pct": [
+          0.28,
+          1.94
+        ],
+        "fix_ids": [
+          "v10r61_113",
+          "v10r61_330",
+          "v10r61_403",
+          "v10r61_414",
+          "v10r61_464",
+          "v10r61_531",
+          "v10r61_578",
+          "v10r61_595",
+          "v10r61_607"
+        ],
+        "reg_ids": [
+          "v10r61_339"
+        ]
+      },
+      "paired_col_ins": {
+        "fixes": 11,
+        "regressions": 1,
+        "net": 10,
+        "gain_dbs": [
+          "candidate_poll",
+          "college_3",
+          "county_public_safety",
+          "game_1",
+          "mountain_photos",
+          "music_1",
+          "music_4",
+          "school_finance",
+          "soccer_2",
+          "student_1"
+        ],
+        "loss_dbs": [
+          "scientist_1"
+        ],
+        "exact_McNemar_p": 0.00634765625,
+        "db_cluster_ci95_pct": [
+          0.55,
+          2.38
+        ],
+        "fix_ids": [
+          "v10r61_113",
+          "v10r61_330",
+          "v10r61_403",
+          "v10r61_414",
+          "v10r61_464",
+          "v10r61_531",
+          "v10r61_536",
+          "v10r61_578",
+          "v10r61_595",
+          "v10r61_607",
+          "v10r61_702"
+        ],
+        "reg_ids": [
+          "v10r61_339"
+        ]
+      },
+      "per_witness_stage3": {
+        "DISJOINT_BASE_TABLES": {
+          "flagged": 20,
+          "fixes": 2,
+          "regs": 0
+        },
+        "EMPTY_COLLAPSE": {
+          "flagged": 21,
+          "fixes": 2,
+          "regs": 1
+        },
+        "SETOP_COMPOSITION_WITNESS": {
+          "flagged": 4,
+          "fixes": 0,
+          "regs": 0
+        }
+      },
+      "stratified": {}
+    },
+    "one_shot": {
+      "N": 723,
+      "base_exact": 567,
+      "stage1_exact": 572,
+      "viewguard_exact": 578,
+      "base_testsuite": 565,
+      "viewguard_testsuite": 576,
+      "base_col_ins": 580,
+      "viewguard_col_ins": 593,
+      "avg_llm_calls": 1.069,
+      "witness_trigger_rate_pct": 6.92,
+      "stage1_edits": 7,
+      "stage3_edits": 19,
+      "runtime_rejected": 5,
+      "base_tokens": 486754,
+      "extra_witness_tokens": 56845,
+      "total_tokens": 543599,
+      "paired_stage1_vs_base": {
+        "fixes": 5,
+        "regressions": 0,
+        "net": 5,
+        "gain_dbs": [
+          "candidate_poll",
+          "game_1",
+          "mountain_photos",
+          "school_finance",
+          "soccer_2"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 0.0625,
+        "db_cluster_ci95_pct": [
+          0.14,
+          1.37
+        ],
+        "fix_ids": [
+          "v10r61_330",
+          "v10r61_414",
+          "v10r61_531",
+          "v10r61_595",
+          "v10r61_607"
+        ],
+        "reg_ids": []
+      },
+      "paired_stage3_vs_stage1": {
+        "fixes": 8,
+        "regressions": 2,
+        "net": 6,
+        "gain_dbs": [
+          "county_public_safety",
+          "debate",
+          "music_1",
+          "music_4",
+          "musical",
+          "student_1"
+        ],
+        "loss_dbs": [
+          "chinook_1",
+          "scientist_1"
+        ],
+        "exact_McNemar_p": 0.109375,
+        "db_cluster_ci95_pct": [
+          -0.14,
+          1.91
+        ],
+        "fix_ids": [
+          "v10r61_109",
+          "v10r61_113",
+          "v10r61_365",
+          "v10r61_403",
+          "v10r61_464",
+          "v10r61_469",
+          "v10r61_578",
+          "v10r61_663"
+        ],
+        "reg_ids": [
+          "v10r61_339",
+          "v10r61_513"
+        ]
+      },
+      "paired_viewguard_vs_base": {
+        "fixes": 13,
+        "regressions": 2,
+        "net": 11,
+        "gain_dbs": [
+          "candidate_poll",
+          "county_public_safety",
+          "debate",
+          "game_1",
+          "mountain_photos",
+          "music_1",
+          "music_4",
+          "musical",
+          "school_finance",
+          "soccer_2",
+          "student_1"
+        ],
+        "loss_dbs": [
+          "chinook_1",
+          "scientist_1"
+        ],
+        "exact_McNemar_p": 0.00738525390625,
+        "db_cluster_ci95_pct": [
+          0.42,
+          2.73
+        ],
+        "fix_ids": [
+          "v10r61_109",
+          "v10r61_113",
+          "v10r61_330",
+          "v10r61_365",
+          "v10r61_403",
+          "v10r61_414",
+          "v10r61_464",
+          "v10r61_469",
+          "v10r61_531",
+          "v10r61_578",
+          "v10r61_595",
+          "v10r61_607",
+          "v10r61_663"
+        ],
+        "reg_ids": [
+          "v10r61_339",
+          "v10r61_513"
+        ]
+      },
+      "paired_testsuite": {
+        "fixes": 13,
+        "regressions": 2,
+        "net": 11,
+        "gain_dbs": [
+          "candidate_poll",
+          "county_public_safety",
+          "debate",
+          "game_1",
+          "mountain_photos",
+          "music_1",
+          "music_4",
+          "musical",
+          "school_finance",
+          "soccer_2",
+          "student_1"
+        ],
+        "loss_dbs": [
+          "chinook_1",
+          "scientist_1"
+        ],
+        "exact_McNemar_p": 0.00738525390625,
+        "db_cluster_ci95_pct": [
+          0.42,
+          2.73
+        ],
+        "fix_ids": [
+          "v10r61_109",
+          "v10r61_113",
+          "v10r61_330",
+          "v10r61_365",
+          "v10r61_403",
+          "v10r61_414",
+          "v10r61_464",
+          "v10r61_469",
+          "v10r61_531",
+          "v10r61_578",
+          "v10r61_595",
+          "v10r61_607",
+          "v10r61_663"
+        ],
+        "reg_ids": [
+          "v10r61_339",
+          "v10r61_513"
+        ]
+      },
+      "paired_col_ins": {
+        "fixes": 15,
+        "regressions": 2,
+        "net": 13,
+        "gain_dbs": [
+          "candidate_poll",
+          "college_3",
+          "county_public_safety",
+          "debate",
+          "game_1",
+          "mountain_photos",
+          "music_1",
+          "music_4",
+          "musical",
+          "school_finance",
+          "soccer_2",
+          "student_1"
+        ],
+        "loss_dbs": [
+          "chinook_1",
+          "scientist_1"
+        ],
+        "exact_McNemar_p": 0.002349853515625,
+        "db_cluster_ci95_pct": [
+          0.68,
+          3.08
+        ],
+        "fix_ids": [
+          "v10r61_109",
+          "v10r61_113",
+          "v10r61_330",
+          "v10r61_365",
+          "v10r61_403",
+          "v10r61_414",
+          "v10r61_464",
+          "v10r61_469",
+          "v10r61_531",
+          "v10r61_536",
+          "v10r61_578",
+          "v10r61_595",
+          "v10r61_607",
+          "v10r61_663",
+          "v10r61_702"
+        ],
+        "reg_ids": [
+          "v10r61_339",
+          "v10r61_513"
+        ]
+      },
+      "per_witness_stage3": {
+        "DISJOINT_BASE_TABLES": {
+          "flagged": 20,
+          "fixes": 3,
+          "regs": 0
+        },
+        "EMPTY_COLLAPSE": {
+          "flagged": 23,
+          "fixes": 3,
+          "regs": 2
+        },
+        "EXEC_ERROR": {
+          "flagged": 3,
+          "fixes": 2,
+          "regs": 0
+        },
+        "SETOP_COMPOSITION_WITNESS": {
+          "flagged": 4,
+          "fixes": 0,
+          "regs": 0
+        }
+      },
+      "stratified": {}
+    }
+  }
+}

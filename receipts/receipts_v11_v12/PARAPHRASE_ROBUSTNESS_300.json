@@ -1,0 +1,38 @@
+{
+  "utc": "2026-11-28T06:11:46.718707+00:00",
+  "stats": {
+    "N": 300,
+    "orig_v10_any": 49,
+    "para_v10_any": 37,
+    "orig_v10_rel": 23,
+    "para_v10_rel": 12,
+    "v10_rel_retained": 6,
+    "orig_cuefree_rel": 32,
+    "para_cuefree_rel": 27,
+    "cuefree_rel_retained": 27,
+    "drift_N": 100,
+    "v10_drift_fp_orig": 10,
+    "v10_drift_fp_para": 9,
+    "cuefree_drift_fp_orig": 9,
+    "cuefree_drift_fp_para": 6
+  },
+  "v10_relational_retention_pct": 26.1,
+  "cuefree_relational_retention_pct": 84.4,
+  "by_witness": {
+    "PUSHDOWN_VIEW_LEAKAGE": {
+      "orig": 7,
+      "v10_para_retained": 3,
+      "cf_para_retained": 1
+    },
+    "DISJOINT_BASE_TABLES": {
+      "orig": 12,
+      "v10_para_retained": 2,
+      "cf_para_retained": 10
+    },
+    "SETOP_COMPOSITION_WITNESS": {
+      "orig": 4,
+      "v10_para_retained": 1,
+      "cf_para_retained": 0
+    }
+  }
+}

@@ -1,0 +1,1328 @@
+{
+  "utc": "2026-11-27T09:50:35.582761+00:00",
+  "N": 360,
+  "DBs": 30,
+  "probe_seconds": 1.4029,
+  "pipelines": {
+    "coe_edit": {
+      "N": 360,
+      "base_exact": 248,
+      "stage1_exact": 255,
+      "viewguard_exact": 258,
+      "base_testsuite": 246,
+      "viewguard_testsuite": 256,
+      "base_col_ins": 257,
+      "viewguard_col_ins": 269,
+      "avg_llm_calls": 2.161,
+      "witness_trigger_rate_pct": 16.11,
+      "stage1_edits": 8,
+      "stage3_edits": 31,
+      "runtime_rejected": 15,
+      "base_tokens": 541067,
+      "extra_witness_tokens": 71611,
+      "total_tokens": 612678,
+      "paired_stage1_vs_base": {
+        "fixes": 7,
+        "regressions": 0,
+        "net": 7,
+        "gain_dbs": [
+          "city_record",
+          "entrepreneur",
+          "local_govt_in_alabama",
+          "movie_1",
+          "phone_market",
+          "program_share"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 0.015625,
+        "db_cluster_ci95_pct": [
+          0.56,
+          3.61
+        ],
+        "fix_ids": [
+          "v8dev_092",
+          "v8dev_101",
+          "v8dev_108",
+          "v8dev_222",
+          "v8dev_303",
+          "v8dev_312",
+          "v8dev_321"
+        ],
+        "reg_ids": []
+      },
+      "paired_stage3_vs_stage1": {
+        "fixes": 12,
+        "regressions": 9,
+        "net": 3,
+        "gain_dbs": [
+          "behavior_monitoring",
+          "browser_web",
+          "city_record",
+          "climbing",
+          "document_management",
+          "local_govt_mdm",
+          "movie_1",
+          "phone_market",
+          "products_for_hire",
+          "program_share",
+          "tracking_grants_for_research"
+        ],
+        "loss_dbs": [
+          "city_record",
+          "climbing",
+          "cre_Drama_Workshop_Groups",
+          "customers_campaigns_ecommerce",
+          "local_govt_mdm",
+          "products_for_hire",
+          "program_share",
+          "storm_record"
+        ],
+        "exact_McNemar_p": 0.6636238098144531,
+        "db_cluster_ci95_pct": [
+          -1.39,
+          2.78
+        ],
+        "fix_ids": [
+          "v8dev_011",
+          "v8dev_082",
+          "v8dev_090",
+          "v8dev_095",
+          "v8dev_097",
+          "v8dev_119",
+          "v8dev_129",
+          "v8dev_172",
+          "v8dev_202",
+          "v8dev_262",
+          "v8dev_322",
+          "v8dev_340"
+        ],
+        "reg_ids": [
+          "v8dev_010",
+          "v8dev_018",
+          "v8dev_109",
+          "v8dev_124",
+          "v8dev_173",
+          "v8dev_233",
+          "v8dev_236",
+          "v8dev_290",
+          "v8dev_317"
+        ]
+      },
+      "paired_viewguard_vs_base": {
+        "fixes": 19,
+        "regressions": 9,
+        "net": 10,
+        "gain_dbs": [
+          "behavior_monitoring",
+          "browser_web",
+          "city_record",
+          "climbing",
+          "document_management",
+          "entrepreneur",
+          "local_govt_in_alabama",
+          "local_govt_mdm",
+          "movie_1",
+          "phone_market",
+          "products_for_hire",
+          "program_share",
+          "tracking_grants_for_research"
+        ],
+        "loss_dbs": [
+          "city_record",
+          "climbing",
+          "cre_Drama_Workshop_Groups",
+          "customers_campaigns_ecommerce",
+          "local_govt_mdm",
+          "products_for_hire",
+          "program_share",
+          "storm_record"
+        ],
+        "exact_McNemar_p": 0.08715855330228806,
+        "db_cluster_ci95_pct": [
+          0.0,
+          5.56
+        ],
+        "fix_ids": [
+          "v8dev_011",
+          "v8dev_082",
+          "v8dev_090",
+          "v8dev_092",
+          "v8dev_095",
+          "v8dev_097",
+          "v8dev_101",
+          "v8dev_108",
+          "v8dev_119",
+          "v8dev_129",
+          "v8dev_172",
+          "v8dev_202",
+          "v8dev_222",
+          "v8dev_262",
+          "v8dev_303",
+          "v8dev_312",
+          "v8dev_321",
+          "v8dev_322",
+          "v8dev_340"
+        ],
+        "reg_ids": [
+          "v8dev_010",
+          "v8dev_018",
+          "v8dev_109",
+          "v8dev_124",
+          "v8dev_173",
+          "v8dev_233",
+          "v8dev_236",
+          "v8dev_290",
+          "v8dev_317"
+        ]
+      },
+      "paired_testsuite": {
+        "fixes": 19,
+        "regressions": 9,
+        "net": 10,
+        "gain_dbs": [
+          "behavior_monitoring",
+          "browser_web",
+          "city_record",
+          "climbing",
+          "document_management",
+          "entrepreneur",
+          "local_govt_in_alabama",
+          "local_govt_mdm",
+          "movie_1",
+          "phone_market",
+          "products_for_hire",
+          "program_share",
+          "tracking_grants_for_research"
+        ],
+        "loss_dbs": [
+          "city_record",
+          "climbing",
+          "cre_Drama_Workshop_Groups",
+          "customers_campaigns_ecommerce",
+          "local_govt_mdm",
+          "products_for_hire",
+          "program_share",
+          "storm_record"
+        ],
+        "exact_McNemar_p": 0.08715855330228806,
+        "db_cluster_ci95_pct": [
+          0.0,
+          5.56
+        ],
+        "fix_ids": [
+          "v8dev_011",
+          "v8dev_082",
+          "v8dev_090",
+          "v8dev_092",
+          "v8dev_095",
+          "v8dev_097",
+          "v8dev_101",
+          "v8dev_108",
+          "v8dev_119",
+          "v8dev_129",
+          "v8dev_172",
+          "v8dev_202",
+          "v8dev_222",
+          "v8dev_262",
+          "v8dev_303",
+          "v8dev_312",
+          "v8dev_321",
+          "v8dev_322",
+          "v8dev_340"
+        ],
+        "reg_ids": [
+          "v8dev_010",
+          "v8dev_018",
+          "v8dev_109",
+          "v8dev_124",
+          "v8dev_173",
+          "v8dev_233",
+          "v8dev_236",
+          "v8dev_290",
+          "v8dev_317"
+        ]
+      },
+      "paired_col_ins": {
+        "fixes": 21,
+        "regressions": 9,
+        "net": 12,
+        "gain_dbs": [
+          "behavior_monitoring",
+          "browser_web",
+          "city_record",
+          "climbing",
+          "cre_Docs_and_Epenses",
+          "document_management",
+          "entrepreneur",
+          "local_govt_in_alabama",
+          "local_govt_mdm",
+          "movie_1",
+          "phone_market",
+          "products_for_hire",
+          "program_share",
+          "tracking_grants_for_research",
+          "voter_2"
+        ],
+        "loss_dbs": [
+          "city_record",
+          "climbing",
+          "cre_Drama_Workshop_Groups",
+          "customers_campaigns_ecommerce",
+          "local_govt_mdm",
+          "products_for_hire",
+          "program_share",
+          "storm_record"
+        ],
+        "exact_McNemar_p": 0.04277394525706768,
+        "db_cluster_ci95_pct": [
+          0.56,
+          6.11
+        ],
+        "fix_ids": [
+          "v8dev_011",
+          "v8dev_059",
+          "v8dev_082",
+          "v8dev_090",
+          "v8dev_092",
+          "v8dev_095",
+          "v8dev_097",
+          "v8dev_101",
+          "v8dev_108",
+          "v8dev_119",
+          "v8dev_129",
+          "v8dev_138",
+          "v8dev_172",
+          "v8dev_202",
+          "v8dev_222",
+          "v8dev_262",
+          "v8dev_303",
+          "v8dev_312",
+          "v8dev_321",
+          "v8dev_322",
+          "v8dev_340"
+        ],
+        "reg_ids": [
+          "v8dev_010",
+          "v8dev_018",
+          "v8dev_109",
+          "v8dev_124",
+          "v8dev_173",
+          "v8dev_233",
+          "v8dev_236",
+          "v8dev_290",
+          "v8dev_317"
+        ]
+      },
+      "per_witness_stage3": {
+        "ADDITIVE_PROJECTION_DROP": {
+          "flagged": 3,
+          "fixes": 0,
+          "regs": 1
+        },
+        "DISJOINT_BASE_TABLES": {
+          "flagged": 6,
+          "fixes": 1,
+          "regs": 0
+        },
+        "EMPTY_COLLAPSE": {
+          "flagged": 9,
+          "fixes": 4,
+          "regs": 0
+        },
+        "EXEC_ERROR": {
+          "flagged": 3,
+          "fixes": 2,
+          "regs": 0
+        },
+        "MULTIPLICITY_SENSITIVE_ON_DB": {
+          "flagged": 27,
+          "fixes": 4,
+          "regs": 7
+        },
+        "OUT_OF_VIEW_LEAKAGE": {
+          "flagged": 11,
+          "fixes": 2,
+          "regs": 1
+        },
+        "SCALAR_AGG_COLLAPSE": {
+          "flagged": 1,
+          "fixes": 0,
+          "regs": 0
+        },
+        "SETOP_COMPOSITION_WITNESS": {
+          "flagged": 1,
+          "fixes": 0,
+          "regs": 0
+        }
+      }
+    },
+    "cqr_rewrite": {
+      "N": 360,
+      "base_exact": 242,
+      "stage1_exact": 246,
+      "viewguard_exact": 258,
+      "base_testsuite": 241,
+      "viewguard_testsuite": 257,
+      "base_col_ins": 247,
+      "viewguard_col_ins": 263,
+      "avg_llm_calls": 2.203,
+      "witness_trigger_rate_pct": 20.28,
+      "stage1_edits": 5,
+      "stage3_edits": 31,
+      "runtime_rejected": 17,
+      "base_tokens": 448894,
+      "extra_witness_tokens": 97252,
+      "total_tokens": 546146,
+      "paired_stage1_vs_base": {
+        "fixes": 4,
+        "regressions": 0,
+        "net": 4,
+        "gain_dbs": [
+          "entrepreneur",
+          "movie_1",
+          "voter_2"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 0.125,
+        "db_cluster_ci95_pct": [
+          0.0,
+          2.5
+        ],
+        "fix_ids": [
+          "v8dev_055",
+          "v8dev_087",
+          "v8dev_092",
+          "v8dev_222"
+        ],
+        "reg_ids": []
+      },
+      "paired_stage3_vs_stage1": {
+        "fixes": 17,
+        "regressions": 5,
+        "net": 12,
+        "gain_dbs": [
+          "behavior_monitoring",
+          "city_record",
+          "club_1",
+          "decoration_competition",
+          "hr_1",
+          "local_govt_in_alabama",
+          "movie_1",
+          "products_for_hire",
+          "program_share",
+          "store_product",
+          "storm_record",
+          "voter_2",
+          "wrestler"
+        ],
+        "loss_dbs": [
+          "climbing",
+          "customers_campaigns_ecommerce",
+          "local_govt_mdm",
+          "products_for_hire",
+          "storm_record"
+        ],
+        "exact_McNemar_p": 0.01690053939819336,
+        "db_cluster_ci95_pct": [
+          0.83,
+          6.11
+        ],
+        "fix_ids": [
+          "v8dev_003",
+          "v8dev_018",
+          "v8dev_045",
+          "v8dev_048",
+          "v8dev_057",
+          "v8dev_071",
+          "v8dev_095",
+          "v8dev_112",
+          "v8dev_118",
+          "v8dev_181",
+          "v8dev_202",
+          "v8dev_272",
+          "v8dev_304",
+          "v8dev_312",
+          "v8dev_316",
+          "v8dev_321",
+          "v8dev_326"
+        ],
+        "reg_ids": [
+          "v8dev_010",
+          "v8dev_015",
+          "v8dev_124",
+          "v8dev_173",
+          "v8dev_290"
+        ]
+      },
+      "paired_viewguard_vs_base": {
+        "fixes": 21,
+        "regressions": 5,
+        "net": 16,
+        "gain_dbs": [
+          "behavior_monitoring",
+          "city_record",
+          "club_1",
+          "decoration_competition",
+          "entrepreneur",
+          "hr_1",
+          "local_govt_in_alabama",
+          "movie_1",
+          "products_for_hire",
+          "program_share",
+          "store_product",
+          "storm_record",
+          "voter_2",
+          "wrestler"
+        ],
+        "loss_dbs": [
+          "climbing",
+          "customers_campaigns_ecommerce",
+          "local_govt_mdm",
+          "products_for_hire",
+          "storm_record"
+        ],
+        "exact_McNemar_p": 0.002493917942047119,
+        "db_cluster_ci95_pct": [
+          1.39,
+          7.5
+        ],
+        "fix_ids": [
+          "v8dev_003",
+          "v8dev_018",
+          "v8dev_045",
+          "v8dev_048",
+          "v8dev_055",
+          "v8dev_057",
+          "v8dev_071",
+          "v8dev_087",
+          "v8dev_092",
+          "v8dev_095",
+          "v8dev_112",
+          "v8dev_118",
+          "v8dev_181",
+          "v8dev_202",
+          "v8dev_222",
+          "v8dev_272",
+          "v8dev_304",
+          "v8dev_312",
+          "v8dev_316",
+          "v8dev_321",
+          "v8dev_326"
+        ],
+        "reg_ids": [
+          "v8dev_010",
+          "v8dev_015",
+          "v8dev_124",
+          "v8dev_173",
+          "v8dev_290"
+        ]
+      },
+      "paired_testsuite": {
+        "fixes": 21,
+        "regressions": 5,
+        "net": 16,
+        "gain_dbs": [
+          "behavior_monitoring",
+          "city_record",
+          "club_1",
+          "decoration_competition",
+          "entrepreneur",
+          "hr_1",
+          "local_govt_in_alabama",
+          "movie_1",
+          "products_for_hire",
+          "program_share",
+          "store_product",
+          "storm_record",
+          "voter_2",
+          "wrestler"
+        ],
+        "loss_dbs": [
+          "climbing",
+          "customers_campaigns_ecommerce",
+          "local_govt_mdm",
+          "products_for_hire",
+          "storm_record"
+        ],
+        "exact_McNemar_p": 0.002493917942047119,
+        "db_cluster_ci95_pct": [
+          1.39,
+          7.5
+        ],
+        "fix_ids": [
+          "v8dev_003",
+          "v8dev_018",
+          "v8dev_045",
+          "v8dev_048",
+          "v8dev_055",
+          "v8dev_057",
+          "v8dev_071",
+          "v8dev_087",
+          "v8dev_092",
+          "v8dev_095",
+          "v8dev_112",
+          "v8dev_118",
+          "v8dev_181",
+          "v8dev_202",
+          "v8dev_222",
+          "v8dev_272",
+          "v8dev_304",
+          "v8dev_312",
+          "v8dev_316",
+          "v8dev_321",
+          "v8dev_326"
+        ],
+        "reg_ids": [
+          "v8dev_010",
+          "v8dev_015",
+          "v8dev_124",
+          "v8dev_173",
+          "v8dev_290"
+        ]
+      },
+      "paired_col_ins": {
+        "fixes": 21,
+        "regressions": 5,
+        "net": 16,
+        "gain_dbs": [
+          "behavior_monitoring",
+          "city_record",
+          "club_1",
+          "decoration_competition",
+          "entrepreneur",
+          "hr_1",
+          "local_govt_in_alabama",
+          "movie_1",
+          "products_for_hire",
+          "program_share",
+          "store_product",
+          "storm_record",
+          "voter_2",
+          "wrestler"
+        ],
+        "loss_dbs": [
+          "climbing",
+          "customers_campaigns_ecommerce",
+          "local_govt_mdm",
+          "products_for_hire",
+          "storm_record"
+        ],
+        "exact_McNemar_p": 0.002493917942047119,
+        "db_cluster_ci95_pct": [
+          1.39,
+          7.5
+        ],
+        "fix_ids": [
+          "v8dev_003",
+          "v8dev_018",
+          "v8dev_045",
+          "v8dev_048",
+          "v8dev_055",
+          "v8dev_057",
+          "v8dev_071",
+          "v8dev_087",
+          "v8dev_092",
+          "v8dev_095",
+          "v8dev_112",
+          "v8dev_118",
+          "v8dev_181",
+          "v8dev_202",
+          "v8dev_222",
+          "v8dev_272",
+          "v8dev_304",
+          "v8dev_312",
+          "v8dev_316",
+          "v8dev_321",
+          "v8dev_326"
+        ],
+        "reg_ids": [
+          "v8dev_010",
+          "v8dev_015",
+          "v8dev_124",
+          "v8dev_173",
+          "v8dev_290"
+        ]
+      },
+      "per_witness_stage3": {
+        "ADDITIVE_PROJECTION_DROP": {
+          "flagged": 5,
+          "fixes": 2,
+          "regs": 1
+        },
+        "DISJOINT_BASE_TABLES": {
+          "flagged": 4,
+          "fixes": 1,
+          "regs": 1
+        },
+        "EMPTY_COLLAPSE": {
+          "flagged": 14,
+          "fixes": 8,
+          "regs": 0
+        },
+        "MULTIPLICITY_SENSITIVE_ON_DB": {
+          "flagged": 37,
+          "fixes": 3,
+          "regs": 2
+        },
+        "MULTI_FK_JOIN_EDGE_DRIFT": {
+          "flagged": 2,
+          "fixes": 2,
+          "regs": 0
+        },
+        "OUT_OF_VIEW_LEAKAGE": {
+          "flagged": 15,
+          "fixes": 3,
+          "regs": 1
+        },
+        "SCALAR_AGG_COLLAPSE": {
+          "flagged": 1,
+          "fixes": 0,
+          "regs": 0
+        },
+        "SETOP_COMPOSITION_WITNESS": {
+          "flagged": 1,
+          "fixes": 0,
+          "regs": 0
+        }
+      }
+    },
+    "mtsql_selfcheck": {
+      "N": 360,
+      "base_exact": 275,
+      "stage1_exact": 286,
+      "viewguard_exact": 286,
+      "base_testsuite": 272,
+      "viewguard_testsuite": 285,
+      "base_col_ins": 282,
+      "viewguard_col_ins": 293,
+      "avg_llm_calls": 2.144,
+      "witness_trigger_rate_pct": 14.44,
+      "stage1_edits": 14,
+      "stage3_edits": 19,
+      "runtime_rejected": 17,
+      "base_tokens": 635390,
+      "extra_witness_tokens": 66990,
+      "total_tokens": 702380,
+      "paired_stage1_vs_base": {
+        "fixes": 11,
+        "regressions": 0,
+        "net": 11,
+        "gain_dbs": [
+          "city_record",
+          "entrepreneur",
+          "local_govt_in_alabama",
+          "movie_1",
+          "phone_market",
+          "program_share",
+          "store_product",
+          "voter_2"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 0.0009765625,
+        "db_cluster_ci95_pct": [
+          1.39,
+          5.0
+        ],
+        "fix_ids": [
+          "v8dev_055",
+          "v8dev_087",
+          "v8dev_092",
+          "v8dev_101",
+          "v8dev_103",
+          "v8dev_108",
+          "v8dev_222",
+          "v8dev_303",
+          "v8dev_312",
+          "v8dev_321",
+          "v8dev_326"
+        ],
+        "reg_ids": []
+      },
+      "paired_stage3_vs_stage1": {
+        "fixes": 6,
+        "regressions": 6,
+        "net": 0,
+        "gain_dbs": [
+          "behavior_monitoring",
+          "city_record",
+          "climbing",
+          "cre_Drama_Workshop_Groups",
+          "movie_1",
+          "swimming"
+        ],
+        "loss_dbs": [
+          "climbing",
+          "cre_Drama_Workshop_Groups",
+          "customers_campaigns_ecommerce",
+          "local_govt_mdm",
+          "products_for_hire",
+          "program_share"
+        ],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          -1.67,
+          1.67
+        ],
+        "fix_ids": [
+          "v8dev_095",
+          "v8dev_119",
+          "v8dev_129",
+          "v8dev_202",
+          "v8dev_232",
+          "v8dev_240"
+        ],
+        "reg_ids": [
+          "v8dev_010",
+          "v8dev_124",
+          "v8dev_173",
+          "v8dev_236",
+          "v8dev_290",
+          "v8dev_317"
+        ]
+      },
+      "paired_viewguard_vs_base": {
+        "fixes": 17,
+        "regressions": 6,
+        "net": 11,
+        "gain_dbs": [
+          "behavior_monitoring",
+          "city_record",
+          "climbing",
+          "cre_Drama_Workshop_Groups",
+          "entrepreneur",
+          "local_govt_in_alabama",
+          "movie_1",
+          "phone_market",
+          "program_share",
+          "store_product",
+          "swimming",
+          "voter_2"
+        ],
+        "loss_dbs": [
+          "climbing",
+          "cre_Drama_Workshop_Groups",
+          "customers_campaigns_ecommerce",
+          "local_govt_mdm",
+          "products_for_hire",
+          "program_share"
+        ],
+        "exact_McNemar_p": 0.03468966484069824,
+        "db_cluster_ci95_pct": [
+          0.56,
+          5.83
+        ],
+        "fix_ids": [
+          "v8dev_055",
+          "v8dev_087",
+          "v8dev_092",
+          "v8dev_095",
+          "v8dev_101",
+          "v8dev_103",
+          "v8dev_108",
+          "v8dev_119",
+          "v8dev_129",
+          "v8dev_202",
+          "v8dev_222",
+          "v8dev_232",
+          "v8dev_240",
+          "v8dev_303",
+          "v8dev_312",
+          "v8dev_321",
+          "v8dev_326"
+        ],
+        "reg_ids": [
+          "v8dev_010",
+          "v8dev_124",
+          "v8dev_173",
+          "v8dev_236",
+          "v8dev_290",
+          "v8dev_317"
+        ]
+      },
+      "paired_testsuite": {
+        "fixes": 19,
+        "regressions": 6,
+        "net": 13,
+        "gain_dbs": [
+          "behavior_monitoring",
+          "city_record",
+          "climbing",
+          "cre_Drama_Workshop_Groups",
+          "entrepreneur",
+          "local_govt_in_alabama",
+          "movie_1",
+          "phone_market",
+          "products_for_hire",
+          "program_share",
+          "store_product",
+          "swimming",
+          "voter_2"
+        ],
+        "loss_dbs": [
+          "climbing",
+          "cre_Drama_Workshop_Groups",
+          "customers_campaigns_ecommerce",
+          "local_govt_mdm",
+          "products_for_hire",
+          "program_share"
+        ],
+        "exact_McNemar_p": 0.01463329792022705,
+        "db_cluster_ci95_pct": [
+          1.11,
+          6.39
+        ],
+        "fix_ids": [
+          "v8dev_011",
+          "v8dev_055",
+          "v8dev_087",
+          "v8dev_092",
+          "v8dev_095",
+          "v8dev_101",
+          "v8dev_103",
+          "v8dev_108",
+          "v8dev_119",
+          "v8dev_129",
+          "v8dev_202",
+          "v8dev_222",
+          "v8dev_232",
+          "v8dev_240",
+          "v8dev_246",
+          "v8dev_303",
+          "v8dev_312",
+          "v8dev_321",
+          "v8dev_326"
+        ],
+        "reg_ids": [
+          "v8dev_010",
+          "v8dev_124",
+          "v8dev_173",
+          "v8dev_236",
+          "v8dev_290",
+          "v8dev_317"
+        ]
+      },
+      "paired_col_ins": {
+        "fixes": 17,
+        "regressions": 6,
+        "net": 11,
+        "gain_dbs": [
+          "behavior_monitoring",
+          "city_record",
+          "climbing",
+          "cre_Drama_Workshop_Groups",
+          "entrepreneur",
+          "local_govt_in_alabama",
+          "movie_1",
+          "phone_market",
+          "program_share",
+          "store_product",
+          "swimming",
+          "voter_2"
+        ],
+        "loss_dbs": [
+          "climbing",
+          "cre_Drama_Workshop_Groups",
+          "customers_campaigns_ecommerce",
+          "local_govt_mdm",
+          "products_for_hire",
+          "program_share"
+        ],
+        "exact_McNemar_p": 0.03468966484069824,
+        "db_cluster_ci95_pct": [
+          0.56,
+          5.83
+        ],
+        "fix_ids": [
+          "v8dev_055",
+          "v8dev_087",
+          "v8dev_092",
+          "v8dev_095",
+          "v8dev_101",
+          "v8dev_103",
+          "v8dev_108",
+          "v8dev_119",
+          "v8dev_129",
+          "v8dev_202",
+          "v8dev_222",
+          "v8dev_232",
+          "v8dev_240",
+          "v8dev_303",
+          "v8dev_312",
+          "v8dev_321",
+          "v8dev_326"
+        ],
+        "reg_ids": [
+          "v8dev_010",
+          "v8dev_124",
+          "v8dev_173",
+          "v8dev_236",
+          "v8dev_290",
+          "v8dev_317"
+        ]
+      },
+      "per_witness_stage3": {
+        "ADDITIVE_PROJECTION_DROP": {
+          "flagged": 3,
+          "fixes": 1,
+          "regs": 1
+        },
+        "DISJOINT_BASE_TABLES": {
+          "flagged": 6,
+          "fixes": 1,
+          "regs": 0
+        },
+        "EMPTY_COLLAPSE": {
+          "flagged": 6,
+          "fixes": 1,
+          "regs": 0
+        },
+        "MULTIPLICITY_SENSITIVE_ON_DB": {
+          "flagged": 31,
+          "fixes": 5,
+          "regs": 4
+        },
+        "OUT_OF_VIEW_LEAKAGE": {
+          "flagged": 8,
+          "fixes": 0,
+          "regs": 1
+        },
+        "SCALAR_AGG_COLLAPSE": {
+          "flagged": 1,
+          "fixes": 0,
+          "regs": 0
+        },
+        "SETOP_COMPOSITION_WITNESS": {
+          "flagged": 1,
+          "fixes": 0,
+          "regs": 0
+        }
+      }
+    },
+    "one_shot": {
+      "N": 360,
+      "base_exact": 273,
+      "stage1_exact": 284,
+      "viewguard_exact": 286,
+      "base_testsuite": 270,
+      "viewguard_testsuite": 285,
+      "base_col_ins": 280,
+      "viewguard_col_ins": 293,
+      "avg_llm_calls": 1.147,
+      "witness_trigger_rate_pct": 14.72,
+      "stage1_edits": 14,
+      "stage3_edits": 22,
+      "runtime_rejected": 18,
+      "base_tokens": 266885,
+      "extra_witness_tokens": 66664,
+      "total_tokens": 333549,
+      "paired_stage1_vs_base": {
+        "fixes": 11,
+        "regressions": 0,
+        "net": 11,
+        "gain_dbs": [
+          "city_record",
+          "entrepreneur",
+          "local_govt_in_alabama",
+          "movie_1",
+          "phone_market",
+          "program_share",
+          "store_product",
+          "voter_2"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 0.0009765625,
+        "db_cluster_ci95_pct": [
+          1.39,
+          5.0
+        ],
+        "fix_ids": [
+          "v8dev_055",
+          "v8dev_087",
+          "v8dev_092",
+          "v8dev_101",
+          "v8dev_103",
+          "v8dev_108",
+          "v8dev_222",
+          "v8dev_303",
+          "v8dev_312",
+          "v8dev_321",
+          "v8dev_326"
+        ],
+        "reg_ids": []
+      },
+      "paired_stage3_vs_stage1": {
+        "fixes": 8,
+        "regressions": 6,
+        "net": 2,
+        "gain_dbs": [
+          "behavior_monitoring",
+          "city_record",
+          "climbing",
+          "club_1",
+          "cre_Drama_Workshop_Groups",
+          "movie_1",
+          "swimming",
+          "voter_2"
+        ],
+        "loss_dbs": [
+          "climbing",
+          "cre_Drama_Workshop_Groups",
+          "customers_campaigns_ecommerce",
+          "local_govt_mdm",
+          "program_share"
+        ],
+        "exact_McNemar_p": 0.79052734375,
+        "db_cluster_ci95_pct": [
+          -1.39,
+          2.22
+        ],
+        "fix_ids": [
+          "v8dev_059",
+          "v8dev_070",
+          "v8dev_095",
+          "v8dev_119",
+          "v8dev_129",
+          "v8dev_202",
+          "v8dev_232",
+          "v8dev_240"
+        ],
+        "reg_ids": [
+          "v8dev_124",
+          "v8dev_173",
+          "v8dev_236",
+          "v8dev_290",
+          "v8dev_294",
+          "v8dev_317"
+        ]
+      },
+      "paired_viewguard_vs_base": {
+        "fixes": 19,
+        "regressions": 6,
+        "net": 13,
+        "gain_dbs": [
+          "behavior_monitoring",
+          "city_record",
+          "climbing",
+          "club_1",
+          "cre_Drama_Workshop_Groups",
+          "entrepreneur",
+          "local_govt_in_alabama",
+          "movie_1",
+          "phone_market",
+          "program_share",
+          "store_product",
+          "swimming",
+          "voter_2"
+        ],
+        "loss_dbs": [
+          "climbing",
+          "cre_Drama_Workshop_Groups",
+          "customers_campaigns_ecommerce",
+          "local_govt_mdm",
+          "program_share"
+        ],
+        "exact_McNemar_p": 0.01463329792022705,
+        "db_cluster_ci95_pct": [
+          0.83,
+          6.39
+        ],
+        "fix_ids": [
+          "v8dev_055",
+          "v8dev_059",
+          "v8dev_070",
+          "v8dev_087",
+          "v8dev_092",
+          "v8dev_095",
+          "v8dev_101",
+          "v8dev_103",
+          "v8dev_108",
+          "v8dev_119",
+          "v8dev_129",
+          "v8dev_202",
+          "v8dev_222",
+          "v8dev_232",
+          "v8dev_240",
+          "v8dev_303",
+          "v8dev_312",
+          "v8dev_321",
+          "v8dev_326"
+        ],
+        "reg_ids": [
+          "v8dev_124",
+          "v8dev_173",
+          "v8dev_236",
+          "v8dev_290",
+          "v8dev_294",
+          "v8dev_317"
+        ]
+      },
+      "paired_testsuite": {
+        "fixes": 21,
+        "regressions": 6,
+        "net": 15,
+        "gain_dbs": [
+          "behavior_monitoring",
+          "city_record",
+          "climbing",
+          "club_1",
+          "cre_Drama_Workshop_Groups",
+          "entrepreneur",
+          "local_govt_in_alabama",
+          "movie_1",
+          "phone_market",
+          "products_for_hire",
+          "program_share",
+          "store_product",
+          "swimming",
+          "voter_2"
+        ],
+        "loss_dbs": [
+          "climbing",
+          "cre_Drama_Workshop_Groups",
+          "customers_campaigns_ecommerce",
+          "local_govt_mdm",
+          "program_share"
+        ],
+        "exact_McNemar_p": 0.005924612283706665,
+        "db_cluster_ci95_pct": [
+          1.39,
+          7.22
+        ],
+        "fix_ids": [
+          "v8dev_011",
+          "v8dev_055",
+          "v8dev_059",
+          "v8dev_070",
+          "v8dev_087",
+          "v8dev_092",
+          "v8dev_095",
+          "v8dev_101",
+          "v8dev_103",
+          "v8dev_108",
+          "v8dev_119",
+          "v8dev_129",
+          "v8dev_202",
+          "v8dev_222",
+          "v8dev_232",
+          "v8dev_240",
+          "v8dev_246",
+          "v8dev_303",
+          "v8dev_312",
+          "v8dev_321",
+          "v8dev_326"
+        ],
+        "reg_ids": [
+          "v8dev_124",
+          "v8dev_173",
+          "v8dev_236",
+          "v8dev_290",
+          "v8dev_294",
+          "v8dev_317"
+        ]
+      },
+      "paired_col_ins": {
+        "fixes": 19,
+        "regressions": 6,
+        "net": 13,
+        "gain_dbs": [
+          "behavior_monitoring",
+          "city_record",
+          "climbing",
+          "club_1",
+          "cre_Drama_Workshop_Groups",
+          "entrepreneur",
+          "local_govt_in_alabama",
+          "movie_1",
+          "phone_market",
+          "program_share",
+          "store_product",
+          "swimming",
+          "voter_2"
+        ],
+        "loss_dbs": [
+          "climbing",
+          "cre_Drama_Workshop_Groups",
+          "customers_campaigns_ecommerce",
+          "local_govt_mdm",
+          "program_share"
+        ],
+        "exact_McNemar_p": 0.01463329792022705,
+        "db_cluster_ci95_pct": [
+          0.83,
+          6.39
+        ],
+        "fix_ids": [
+          "v8dev_055",
+          "v8dev_059",
+          "v8dev_070",
+          "v8dev_087",
+          "v8dev_092",
+          "v8dev_095",
+          "v8dev_101",
+          "v8dev_103",
+          "v8dev_108",
+          "v8dev_119",
+          "v8dev_129",
+          "v8dev_202",
+          "v8dev_222",
+          "v8dev_232",
+          "v8dev_240",
+          "v8dev_303",
+          "v8dev_312",
+          "v8dev_321",
+          "v8dev_326"
+        ],
+        "reg_ids": [
+          "v8dev_124",
+          "v8dev_173",
+          "v8dev_236",
+          "v8dev_290",
+          "v8dev_294",
+          "v8dev_317"
+        ]
+      },
+      "per_witness_stage3": {
+        "ADDITIVE_PROJECTION_DROP": {
+          "flagged": 3,
+          "fixes": 1,
+          "regs": 1
+        },
+        "DISJOINT_BASE_TABLES": {
+          "flagged": 6,
+          "fixes": 1,
+          "regs": 0
+        },
+        "EMPTY_COLLAPSE": {
+          "flagged": 6,
+          "fixes": 1,
+          "regs": 0
+        },
+        "EXEC_ERROR": {
+          "flagged": 1,
+          "fixes": 1,
+          "regs": 0
+        },
+        "MULTIPLICITY_SENSITIVE_ON_DB": {
+          "flagged": 31,
+          "fixes": 6,
+          "regs": 5
+        },
+        "OUT_OF_VIEW_LEAKAGE": {
+          "flagged": 8,
+          "fixes": 0,
+          "regs": 1
+        },
+        "SCALAR_AGG_COLLAPSE": {
+          "flagged": 1,
+          "fixes": 0,
+          "regs": 0
+        },
+        "SETOP_COMPOSITION_WITNESS": {
+          "flagged": 1,
+          "fixes": 0,
+          "regs": 0
+        }
+      }
+    }
+  }
+}

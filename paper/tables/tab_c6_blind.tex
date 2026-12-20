@@ -1,0 +1,27 @@
+\begin{table*}[t]
+\caption{Blind confirmation on \cReserve\ (61 previously untouched databases, $N{=}723$). \textbf{Primary endpoint}: \model\ \texttt{one\_shot} ($567\to 580$, $+13$:$-0$, $p=2.4\text{e-}4$, DB 95\% CI $[+0.83,+2.90]$\,pp). We include both the preregistered second model (\texttt{Qwen3.5-27B}) and non-Qwen frontier (\texttt{DeepSeek-V4-Pro}), disclose \texttt{Qwen2.5-Coder-32B} as post-registration$^\dagger$, and report V10-vs-V9 head-to-head ($\Delta_{10\text{-}9}$: $+2$, $p=.754$ on Q38; $0$, $p=1.0$ on Q35).}
+\label{tab:c6}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{0.94}
+\begin{tabular}{@{}l l r r r r r c c r r r r@{}}
+\toprule
+Model (Role) & Pipeline & Base EX & Naive & Blind & V9 & \textbf{V10 EX} & V10 Fix:Reg ($p$) & DB 95\% CI & $\Delta_{10\text{-}9}$ & 3-DB TS & Calls & Tok \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{\textbf{\model}\\(Primary Blind)}} & \textbf{\texttt{one\_shot}} & 567 (78.4\%) & 570 & 575 & 578 & \textbf{580 (80.2\%)} & $+13$:$-0$ (.0002) & [+0.83, +2.90] & $+2$ & 565$\to$578 & 1.07 & 543K \\
+ & \texttt{mtsql\_selfcheck} & 571 (79.0\%) & 572 & 578 & 579 & \textbf{578 (79.9\%)} & $+8$:$-1$ (.039) & [+0.14, +1.91] & $-1$ & 569$\to$576 & 2.06 & 1.23M \\
+ & \texttt{cqr\_rewrite} & 517 (71.5\%) & 524 & 525 & 532 & \textbf{532 (73.6\%)} & $+17$:$-2$ (.0007) & [+0.83, +3.46] & 0 & 512$\to$528 & 2.07 & 863K \\
+ & \texttt{coe\_edit} & 529 (73.2\%) & 536 & 540 & 544 & \textbf{545 (75.4\%)} & $+17$:$-1$ (.0001) & [+1.11, +3.42] & $+1$ & 526$\to$542 & 2.07 & 1.05M \\
+\midrule
+\multirow{2}{*}{\shortstack[l]{\textbf{Qwen3.5-27B}\\(Prereg.\ Blind)}} & \textbf{\texttt{one\_shot}} & 518 (71.6\%) & 525 & 528 & 536 & \textbf{536 (74.1\%)} & $+20$:$-2$ (.0001) & [+1.11, +4.01] & 0 & 516$\to$533 & 1.08 & 537K \\
+ & \texttt{mtsql\_selfcheck} & 526 (72.8\%) & 527 & 534 & 538 & \textbf{538 (74.4\%)} & $+13$:$-1$ (.0018) & [+0.68, +2.77] & 0 & 523$\to$535 & 2.06 & 1.21M \\
+\midrule
+\multirow{2}{*}{\shortstack[l]{Qwen2.5-Coder-32B\\(Post-Reg.\ Blind$^\dagger$)}} & \textbf{\texttt{one\_shot}} & 512 (70.8\%) & 515 & 529 & 531 & \textbf{532 (73.6\%)} & $+20$:$-0$ ($1.9\text{e}-6$) & [+1.50, +4.23] & $+1$ & 504$\to$525 & 1.08 & 539K \\
+ & \texttt{mtsql\_selfcheck} & 521 (72.1\%) & 521 & 534 & 537 & \textbf{537 (74.3\%)} & $+16$:$-0$ ($3.1\text{e}-5$) & [+1.11, +3.42] & 0 & 512$\to$530 & 2.07 & 1.21M \\
+\midrule
+\multirow{2}{*}{\shortstack[l]{\textbf{DeepSeek-V4-Pro}\\(Non-Qwen API)}} & \textbf{\texttt{one\_shot}} & 569 (78.7\%) & 573 & 573 & --- & \textbf{572 (79.1\%)} & $+4$:$-1$ (.375) & [$-$0.14, +1.09] & --- & 565$\to$569 & 1.06 & 912K \\
+ & \texttt{mtsql\_selfcheck} & 569 (78.7\%) & 574 & 573 & --- & \textbf{570 (78.8\%)} & $+4$:$-3$ (1.00) & [$-$0.56, +0.84] & --- & 565$\to$567 & 2.06 & 1.87M \\
+\bottomrule
+\end{tabular}
+\\[2pt]\footnotesize{$^\dagger$\texttt{Qwen2.5-Coder-32B} was added post-registration while frozen \vgten\ remained unchanged; \texttt{DeepSeek-V4-Pro} Naive column reports \texttt{S1+Naive}. End-to-end unified \vg\ replay across all 5,784 drafts (no lexical withdrawal + adaptive multi-engine backend) preserves exact EX on 7/8 pipelines with 1 fewer Stage-3 call each (primary Q38 \texttt{one\_shot}: 580/723, $+13$:$-0$ at 48 calls) and lifts Q38 \texttt{coe\_edit} $545\to 546$ (75.5\%, $+18$:$-1$) via a composite-PK fix on \texttt{student\_1.list} (\S\ref{sec:scaling}).}
+\end{table*}

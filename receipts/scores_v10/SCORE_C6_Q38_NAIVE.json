@@ -1,0 +1,164 @@
+{
+  "utc": "2026-11-27T19:05:32.344417+00:00",
+  "N": 723,
+  "DBs": 61,
+  "pipelines": {
+    "one_shot": {
+      "N": 723,
+      "base_exact": 567,
+      "naive_exact": 570,
+      "naive_calls": 29,
+      "base_tokens": 486754,
+      "extra_tokens": 23900,
+      "total_tokens": 510654,
+      "paired": {
+        "fixes": 4,
+        "regressions": 1,
+        "net": 3,
+        "gain_dbs": [
+          "csu_1",
+          "debate",
+          "music_1",
+          "music_4"
+        ],
+        "loss_dbs": [
+          "chinook_1"
+        ],
+        "exact_McNemar_p": 0.375,
+        "db_cluster_ci95_pct": [
+          -0.14,
+          1.01
+        ],
+        "fix_ids": [
+          "v10r61_365",
+          "v10r61_403",
+          "v10r61_469",
+          "v10r61_712"
+        ],
+        "reg_ids": [
+          "v10r61_513"
+        ]
+      },
+      "stratified": {}
+    },
+    "mtsql_selfcheck": {
+      "N": 723,
+      "base_exact": 571,
+      "naive_exact": 572,
+      "naive_calls": 24,
+      "base_tokens": 1175720,
+      "extra_tokens": 19465,
+      "total_tokens": 1195185,
+      "paired": {
+        "fixes": 2,
+        "regressions": 1,
+        "net": 1,
+        "gain_dbs": [
+          "csu_1",
+          "music_4"
+        ],
+        "loss_dbs": [
+          "products_gen_characteristics"
+        ],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          -0.28,
+          0.68
+        ],
+        "fix_ids": [
+          "v10r61_403",
+          "v10r61_712"
+        ],
+        "reg_ids": [
+          "v10r61_187"
+        ]
+      },
+      "stratified": {}
+    },
+    "cqr_rewrite": {
+      "N": 723,
+      "base_exact": 517,
+      "naive_exact": 524,
+      "naive_calls": 34,
+      "base_tokens": 805762,
+      "extra_tokens": 25087,
+      "total_tokens": 830849,
+      "paired": {
+        "fixes": 7,
+        "regressions": 0,
+        "net": 7,
+        "gain_dbs": [
+          "game_1",
+          "gas_company",
+          "loan_1",
+          "music_4",
+          "school_finance",
+          "twitter_1"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 0.015625,
+        "db_cluster_ci95_pct": [
+          0.28,
+          1.8
+        ],
+        "fix_ids": [
+          "v10r61_265",
+          "v10r61_393",
+          "v10r61_403",
+          "v10r61_412",
+          "v10r61_437",
+          "v10r61_446",
+          "v10r61_539"
+        ],
+        "reg_ids": []
+      },
+      "stratified": {}
+    },
+    "coe_edit": {
+      "N": 723,
+      "base_exact": 529,
+      "naive_exact": 536,
+      "naive_calls": 31,
+      "base_tokens": 994985,
+      "extra_tokens": 25944,
+      "total_tokens": 1020929,
+      "paired": {
+        "fixes": 8,
+        "regressions": 1,
+        "net": 7,
+        "gain_dbs": [
+          "college_3",
+          "csu_1",
+          "game_1",
+          "icfp_1",
+          "music_4",
+          "musical",
+          "party_host",
+          "products_gen_characteristics"
+        ],
+        "loss_dbs": [
+          "chinook_1"
+        ],
+        "exact_McNemar_p": 0.0390625,
+        "db_cluster_ci95_pct": [
+          0.27,
+          1.8
+        ],
+        "fix_ids": [
+          "v10r61_093",
+          "v10r61_183",
+          "v10r61_290",
+          "v10r61_403",
+          "v10r61_539",
+          "v10r61_663",
+          "v10r61_700",
+          "v10r61_712"
+        ],
+        "reg_ids": [
+          "v10r61_513"
+        ]
+      },
+      "stratified": {}
+    }
+  }
+}

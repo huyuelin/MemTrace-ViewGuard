@@ -1,0 +1,17 @@
+\begin{table}[t]
+\caption{High-accuracy stress test on \cBIRDM\ ($N{=}300$, 17 seen BIRD DBs, 90.7\%--93.0\% base EX). Retiring legacy Stage-1 \texttt{explicit\_withdrawal} (S1~EW) eliminates all three significant regressions ($p{<}.05$) under unified \vg.}
+\label{tab:c7}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{@{}l l r r c r c r@{}}
+\toprule
+Model & Pipe & Base & Naive & V10 (w/ EW) & S1 EW & \textbf{Unified (no-EW)} & $p_{\text{uni}}$ \\
+\midrule
+\model & \texttt{1-shot} & 279 & \textbf{281} & 275 ($+3$:$-7$) & $-6$ & \textbf{280 ($+3$:$-2$)} & 1.00 \\
+\model & \texttt{mtsql} & 279 & \textbf{279} & 272 ($+1$:$-8$)$^\ast$ & $-6$ & \textbf{279 ($+1$:$-1$)} & 1.00 \\
+Qwen3.5 & \texttt{1-shot} & 278 & \textbf{279} & 270 ($+2$:$-10$)$^\ast$ & $-7$ & \textbf{277 ($+2$:$-3$)$^\dagger$} & 1.00 \\
+Qwen3.5 & \texttt{mtsql} & 272 & \textbf{272} & 264 ($+1$:$-9$)$^\ast$ & $-7$ & \textbf{271 ($+1$:$-2$)$^\dagger$} & 1.00 \\
+\bottomrule
+\end{tabular}
+\\[1pt]\footnotesize{$^\ast$Significant regression with legacy EW ($p{=}.039, .039, .021$); legacy V9 scored 277/275/269/263. $^\dagger$\model\ Unified ran fresh end-to-end on GPU; Qwen3.5 Unified is an exact deterministic replay (0/7 and 0/8 retired S1 cases trigger Stage~2, leaving Stage-3 inputs invariant).}
+\end{table}

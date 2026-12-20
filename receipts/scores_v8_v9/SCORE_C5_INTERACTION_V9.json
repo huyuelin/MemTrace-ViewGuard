@@ -1,0 +1,63 @@
+{
+  "utc": "2026-11-27T16:12:28.672178+00:00",
+  "noguard": {
+    "QM": {
+      "ok": 769,
+      "total": 1203,
+      "pct": 63.92
+    },
+    "Followup_QM": {
+      "ok": 489,
+      "total": 781,
+      "pct": 62.61
+    },
+    "IM": {
+      "ok": 171,
+      "total": 422,
+      "pct": 40.52
+    },
+    "stratified_by_prev_turn": {
+      "prev_err_cur_ok": 123,
+      "prev_ok_cur_ok": 366,
+      "prev_err_cur_fail": 171,
+      "prev_ok_cur_fail": 121
+    },
+    "live_guard_edits": 0,
+    "runtime_rejected": 0
+  },
+  "guard": {
+    "QM": {
+      "ok": 778,
+      "total": 1203,
+      "pct": 64.67
+    },
+    "Followup_QM": {
+      "ok": 498,
+      "total": 781,
+      "pct": 63.76
+    },
+    "IM": {
+      "ok": 179,
+      "total": 422,
+      "pct": 42.42
+    },
+    "stratified_by_prev_turn": {
+      "prev_err_cur_ok": 122,
+      "prev_ok_cur_ok": 376,
+      "prev_err_cur_fail": 168,
+      "prev_ok_cur_fail": 115
+    },
+    "live_guard_edits": 24,
+    "runtime_rejected": 11
+  },
+  "paired_IM": {
+    "wins": 9,
+    "losses": 1,
+    "net": 8
+  },
+  "paired_followup_QM": {
+    "wins": 15,
+    "losses": 6,
+    "net": 9
+  }
+}

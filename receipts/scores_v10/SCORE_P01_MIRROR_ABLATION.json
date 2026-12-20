@@ -1,0 +1,4975 @@
+{
+  "utc": "2026-11-27T18:08:54.232474+00:00",
+  "role": "P0-1 Mirror Ablation (\"照妖镜\"): Base vs Naive Exec+Empty Retry vs Witness-Free Blind Retry vs ViewGuard V9 (C1+C2+C3 = 1,851 follow-ups x 4 = 7,404 queries)",
+  "pooled_1851_by_pipe": {
+    "one_shot": {
+      "N": 1851,
+      "base_ex": 1352,
+      "stage1_ex": 1360,
+      "naive_exec_empty_ex": 1361,
+      "blind_same_subset_ex": 1368,
+      "viewguard_v9_ex": 1379,
+      "base_ts": 1338,
+      "naive_ts": 1347,
+      "blind_ts": 1356,
+      "vg9_ts": 1366,
+      "naive_calls": 112,
+      "blind_calls": 157,
+      "vg9_calls": 157,
+      "avg_calls_naive": 1.061,
+      "avg_calls_blind": 1.085,
+      "avg_calls_vg9": 1.085,
+      "total_tokens_base": 1302247,
+      "total_tokens_naive": 1390968,
+      "total_tokens_blind": 1416367,
+      "total_tokens_vg9": 1481839,
+      "naive_vs_base": {
+        "fixes": 16,
+        "regressions": 7,
+        "net": 9,
+        "gain_dbs": [
+          "battle_death",
+          "body_builder",
+          "car_1",
+          "concert_singer",
+          "course_teach",
+          "museum_visit",
+          "network_1",
+          "pets_1",
+          "student_transcripts_tracking",
+          "workshop_paper",
+          "world_1"
+        ],
+        "loss_dbs": [
+          "body_builder",
+          "flight_2",
+          "flight_company",
+          "wedding"
+        ],
+        "exact_McNemar_p": 0.0931396484375,
+        "db_cluster_ci95_pct": [
+          -0.25,
+          1.1
+        ],
+        "fix_ids": [
+          "c1_v8c1_250",
+          "c1_v8c1_312",
+          "c2_sdev_0071",
+          "c2_sdev_0285",
+          "c2_sdev_0326",
+          "c2_sdev_0512",
+          "c2_sdev_0609",
+          "c2_sdev_0625",
+          "c3_cdev_0017",
+          "c3_cdev_0076",
+          "c3_cdev_0084",
+          "c3_cdev_0309",
+          "c3_cdev_0321",
+          "c3_cdev_0400",
+          "c3_cdev_0637",
+          "c3_cdev_0644"
+        ],
+        "reg_ids": [
+          "c1_v8c1_178",
+          "c1_v8c1_221",
+          "c1_v8c1_248",
+          "c2_sdev_0010",
+          "c2_sdev_0027",
+          "c2_sdev_0030",
+          "c2_sdev_0045"
+        ]
+      },
+      "blind_vs_base": {
+        "fixes": 20,
+        "regressions": 4,
+        "net": 16,
+        "gain_dbs": [
+          "battle_death",
+          "concert_singer",
+          "course_teach",
+          "cre_Doc_Template_Mgt",
+          "local_govt_and_lot",
+          "museum_visit",
+          "network_1",
+          "pets_1",
+          "phone_1",
+          "product_catalog",
+          "university_basketball",
+          "voter_1",
+          "workshop_paper"
+        ],
+        "loss_dbs": [
+          "dog_kennels",
+          "flight_2",
+          "orchestra",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 0.001543879508972168,
+        "db_cluster_ci95_pct": [
+          0.25,
+          1.61
+        ],
+        "fix_ids": [
+          "c1_v8c1_046",
+          "c1_v8c1_076",
+          "c1_v8c1_228",
+          "c1_v8c1_312",
+          "c1_v8c1_343",
+          "c2_sdev_0071",
+          "c2_sdev_0075",
+          "c2_sdev_0233",
+          "c2_sdev_0413",
+          "c2_sdev_0433",
+          "c2_sdev_0499",
+          "c2_sdev_0512",
+          "c2_sdev_0520",
+          "c2_sdev_0609",
+          "c2_sdev_0625",
+          "c2_sdev_0688",
+          "c3_cdev_0076",
+          "c3_cdev_0084",
+          "c3_cdev_0446",
+          "c3_cdev_0644"
+        ],
+        "reg_ids": [
+          "c2_sdev_0045",
+          "c2_sdev_0404",
+          "c3_cdev_0070",
+          "c3_cdev_0211"
+        ]
+      },
+      "blind_vs_s1": {
+        "fixes": 9,
+        "regressions": 1,
+        "net": 8,
+        "gain_dbs": [
+          "concert_singer",
+          "course_teach",
+          "museum_visit",
+          "network_1",
+          "pets_1",
+          "phone_1",
+          "workshop_paper"
+        ],
+        "loss_dbs": [
+          "flight_2"
+        ],
+        "exact_McNemar_p": 0.021484375,
+        "db_cluster_ci95_pct": [
+          0.07,
+          0.91
+        ],
+        "fix_ids": [
+          "c1_v8c1_312",
+          "c1_v8c1_343",
+          "c2_sdev_0071",
+          "c2_sdev_0512",
+          "c2_sdev_0609",
+          "c2_sdev_0625",
+          "c3_cdev_0076",
+          "c3_cdev_0084",
+          "c3_cdev_0644"
+        ],
+        "reg_ids": [
+          "c2_sdev_0045"
+        ]
+      },
+      "vg9_vs_s1": {
+        "fixes": 21,
+        "regressions": 2,
+        "net": 19,
+        "gain_dbs": [
+          "battle_death",
+          "car_1",
+          "concert_singer",
+          "course_teach",
+          "dog_kennels",
+          "flight_2",
+          "museum_visit",
+          "network_1",
+          "pets_1",
+          "student_assessment",
+          "student_transcripts_tracking",
+          "workshop_paper",
+          "world_1"
+        ],
+        "loss_dbs": [
+          "course_teach",
+          "flight_2"
+        ],
+        "exact_McNemar_p": 6.604194641113281e-05,
+        "db_cluster_ci95_pct": [
+          0.52,
+          1.65
+        ],
+        "fix_ids": [
+          "c1_v8c1_189",
+          "c1_v8c1_312",
+          "c2_sdev_0021",
+          "c2_sdev_0064",
+          "c2_sdev_0071",
+          "c2_sdev_0326",
+          "c2_sdev_0502",
+          "c2_sdev_0512",
+          "c2_sdev_0609",
+          "c2_sdev_0618",
+          "c2_sdev_0625",
+          "c3_cdev_0015",
+          "c3_cdev_0016",
+          "c3_cdev_0076",
+          "c3_cdev_0084",
+          "c3_cdev_0309",
+          "c3_cdev_0321",
+          "c3_cdev_0400",
+          "c3_cdev_0637",
+          "c3_cdev_0644",
+          "c3_cdev_0672"
+        ],
+        "reg_ids": [
+          "c2_sdev_0010",
+          "c3_cdev_0694"
+        ]
+      },
+      "vg9_vs_base": {
+        "fixes": 32,
+        "regressions": 5,
+        "net": 27,
+        "gain_dbs": [
+          "battle_death",
+          "car_1",
+          "concert_singer",
+          "course_teach",
+          "cre_Doc_Template_Mgt",
+          "dog_kennels",
+          "flight_2",
+          "local_govt_and_lot",
+          "museum_visit",
+          "network_1",
+          "pets_1",
+          "product_catalog",
+          "student_assessment",
+          "student_transcripts_tracking",
+          "university_basketball",
+          "voter_1",
+          "workshop_paper",
+          "world_1"
+        ],
+        "loss_dbs": [
+          "course_teach",
+          "dog_kennels",
+          "flight_2",
+          "orchestra",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 7.427530363202095e-06,
+        "db_cluster_ci95_pct": [
+          0.72,
+          2.35
+        ],
+        "fix_ids": [
+          "c1_v8c1_046",
+          "c1_v8c1_076",
+          "c1_v8c1_189",
+          "c1_v8c1_228",
+          "c1_v8c1_312",
+          "c2_sdev_0021",
+          "c2_sdev_0064",
+          "c2_sdev_0071",
+          "c2_sdev_0075",
+          "c2_sdev_0233",
+          "c2_sdev_0326",
+          "c2_sdev_0413",
+          "c2_sdev_0433",
+          "c2_sdev_0499",
+          "c2_sdev_0502",
+          "c2_sdev_0512",
+          "c2_sdev_0520",
+          "c2_sdev_0609",
+          "c2_sdev_0618",
+          "c2_sdev_0625",
+          "c2_sdev_0688",
+          "c3_cdev_0015",
+          "c3_cdev_0016",
+          "c3_cdev_0076",
+          "c3_cdev_0084",
+          "c3_cdev_0309",
+          "c3_cdev_0321",
+          "c3_cdev_0400",
+          "c3_cdev_0446",
+          "c3_cdev_0637",
+          "c3_cdev_0644",
+          "c3_cdev_0672"
+        ],
+        "reg_ids": [
+          "c2_sdev_0010",
+          "c2_sdev_0404",
+          "c3_cdev_0070",
+          "c3_cdev_0211",
+          "c3_cdev_0694"
+        ]
+      },
+      "vg9_vs_naive": {
+        "fixes": 25,
+        "regressions": 7,
+        "net": 18,
+        "gain_dbs": [
+          "battle_death",
+          "body_builder",
+          "concert_singer",
+          "cre_Doc_Template_Mgt",
+          "dog_kennels",
+          "flight_2",
+          "flight_company",
+          "local_govt_and_lot",
+          "museum_visit",
+          "network_1",
+          "pets_1",
+          "product_catalog",
+          "student_assessment",
+          "university_basketball",
+          "voter_1",
+          "wedding"
+        ],
+        "loss_dbs": [
+          "battle_death",
+          "body_builder",
+          "car_1",
+          "course_teach",
+          "dog_kennels",
+          "orchestra",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 0.0021024015732109547,
+        "db_cluster_ci95_pct": [
+          0.32,
+          1.77
+        ],
+        "fix_ids": [
+          "c1_v8c1_046",
+          "c1_v8c1_076",
+          "c1_v8c1_178",
+          "c1_v8c1_189",
+          "c1_v8c1_221",
+          "c1_v8c1_228",
+          "c1_v8c1_248",
+          "c2_sdev_0021",
+          "c2_sdev_0027",
+          "c2_sdev_0030",
+          "c2_sdev_0045",
+          "c2_sdev_0064",
+          "c2_sdev_0075",
+          "c2_sdev_0233",
+          "c2_sdev_0413",
+          "c2_sdev_0433",
+          "c2_sdev_0499",
+          "c2_sdev_0502",
+          "c2_sdev_0520",
+          "c2_sdev_0618",
+          "c2_sdev_0688",
+          "c3_cdev_0015",
+          "c3_cdev_0016",
+          "c3_cdev_0446",
+          "c3_cdev_0672"
+        ],
+        "reg_ids": [
+          "c1_v8c1_250",
+          "c2_sdev_0285",
+          "c2_sdev_0404",
+          "c3_cdev_0017",
+          "c3_cdev_0070",
+          "c3_cdev_0211",
+          "c3_cdev_0694"
+        ]
+      },
+      "vg9_vs_blind": {
+        "fixes": 14,
+        "regressions": 3,
+        "net": 11,
+        "gain_dbs": [
+          "battle_death",
+          "car_1",
+          "concert_singer",
+          "dog_kennels",
+          "flight_2",
+          "network_1",
+          "pets_1",
+          "student_assessment",
+          "student_transcripts_tracking",
+          "world_1"
+        ],
+        "loss_dbs": [
+          "course_teach",
+          "flight_2",
+          "phone_1"
+        ],
+        "exact_McNemar_p": 0.012725830078125,
+        "db_cluster_ci95_pct": [
+          0.18,
+          1.04
+        ],
+        "fix_ids": [
+          "c1_v8c1_189",
+          "c2_sdev_0021",
+          "c2_sdev_0045",
+          "c2_sdev_0064",
+          "c2_sdev_0326",
+          "c2_sdev_0502",
+          "c2_sdev_0618",
+          "c3_cdev_0015",
+          "c3_cdev_0016",
+          "c3_cdev_0309",
+          "c3_cdev_0321",
+          "c3_cdev_0400",
+          "c3_cdev_0637",
+          "c3_cdev_0672"
+        ],
+        "reg_ids": [
+          "c1_v8c1_343",
+          "c2_sdev_0010",
+          "c3_cdev_0694"
+        ]
+      },
+      "vg9_vs_naive_ts": {
+        "fixes": 27,
+        "regressions": 8,
+        "net": 19,
+        "gain_dbs": [
+          "battle_death",
+          "body_builder",
+          "concert_singer",
+          "cre_Doc_Template_Mgt",
+          "dog_kennels",
+          "flight_2",
+          "flight_company",
+          "local_govt_and_lot",
+          "museum_visit",
+          "network_1",
+          "pets_1",
+          "product_catalog",
+          "store_1",
+          "student_assessment",
+          "university_basketball",
+          "voter_1",
+          "wedding"
+        ],
+        "loss_dbs": [
+          "battle_death",
+          "body_builder",
+          "car_1",
+          "course_teach",
+          "dog_kennels",
+          "orchestra",
+          "party_people",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 0.001878225477412343,
+        "db_cluster_ci95_pct": [
+          0.33,
+          1.88
+        ],
+        "fix_ids": [
+          "c1_v8c1_046",
+          "c1_v8c1_076",
+          "c1_v8c1_139",
+          "c1_v8c1_178",
+          "c1_v8c1_189",
+          "c1_v8c1_199",
+          "c1_v8c1_221",
+          "c1_v8c1_228",
+          "c1_v8c1_248",
+          "c2_sdev_0021",
+          "c2_sdev_0027",
+          "c2_sdev_0030",
+          "c2_sdev_0045",
+          "c2_sdev_0064",
+          "c2_sdev_0075",
+          "c2_sdev_0233",
+          "c2_sdev_0413",
+          "c2_sdev_0433",
+          "c2_sdev_0499",
+          "c2_sdev_0502",
+          "c2_sdev_0520",
+          "c2_sdev_0618",
+          "c2_sdev_0688",
+          "c3_cdev_0015",
+          "c3_cdev_0016",
+          "c3_cdev_0446",
+          "c3_cdev_0672"
+        ],
+        "reg_ids": [
+          "c1_v8c1_250",
+          "c1_v8c1_345",
+          "c2_sdev_0285",
+          "c2_sdev_0404",
+          "c3_cdev_0017",
+          "c3_cdev_0070",
+          "c3_cdev_0211",
+          "c3_cdev_0694"
+        ]
+      },
+      "vg9_vs_blind_ts": {
+        "fixes": 15,
+        "regressions": 5,
+        "net": 10,
+        "gain_dbs": [
+          "battle_death",
+          "car_1",
+          "concert_singer",
+          "dog_kennels",
+          "flight_2",
+          "network_1",
+          "pets_1",
+          "store_1",
+          "student_assessment",
+          "student_transcripts_tracking",
+          "world_1"
+        ],
+        "loss_dbs": [
+          "course_teach",
+          "flight_2",
+          "network_1",
+          "party_people",
+          "phone_1"
+        ],
+        "exact_McNemar_p": 0.04138946533203125,
+        "db_cluster_ci95_pct": [
+          0.08,
+          1.02
+        ],
+        "fix_ids": [
+          "c1_v8c1_139",
+          "c1_v8c1_189",
+          "c2_sdev_0021",
+          "c2_sdev_0045",
+          "c2_sdev_0064",
+          "c2_sdev_0326",
+          "c2_sdev_0502",
+          "c2_sdev_0618",
+          "c3_cdev_0015",
+          "c3_cdev_0016",
+          "c3_cdev_0309",
+          "c3_cdev_0321",
+          "c3_cdev_0400",
+          "c3_cdev_0637",
+          "c3_cdev_0672"
+        ],
+        "reg_ids": [
+          "c1_v8c1_343",
+          "c1_v8c1_345",
+          "c2_sdev_0010",
+          "c2_sdev_0597",
+          "c3_cdev_0694"
+        ]
+      }
+    },
+    "mtsql_selfcheck": {
+      "N": 1851,
+      "base_ex": 1364,
+      "stage1_ex": 1372,
+      "naive_exec_empty_ex": 1365,
+      "blind_same_subset_ex": 1375,
+      "viewguard_v9_ex": 1378,
+      "base_ts": 1351,
+      "naive_ts": 1352,
+      "blind_ts": 1365,
+      "vg9_ts": 1366,
+      "naive_calls": 89,
+      "blind_calls": 133,
+      "vg9_calls": 133,
+      "avg_calls_naive": 2.048,
+      "avg_calls_blind": 2.072,
+      "avg_calls_vg9": 2.072,
+      "total_tokens_base": 3131081,
+      "total_tokens_naive": 3197877,
+      "total_tokens_blind": 3223492,
+      "total_tokens_vg9": 3280793,
+      "naive_vs_base": {
+        "fixes": 5,
+        "regressions": 4,
+        "net": 1,
+        "gain_dbs": [
+          "battle_death",
+          "body_builder",
+          "car_1",
+          "concert_singer",
+          "student_transcripts_tracking"
+        ],
+        "loss_dbs": [
+          "body_builder",
+          "flight_2",
+          "wedding"
+        ],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          -0.3,
+          0.35
+        ],
+        "fix_ids": [
+          "c1_v8c1_250",
+          "c2_sdev_0285",
+          "c2_sdev_0512",
+          "c3_cdev_0017",
+          "c3_cdev_0637"
+        ],
+        "reg_ids": [
+          "c1_v8c1_180",
+          "c1_v8c1_248",
+          "c2_sdev_0030",
+          "c2_sdev_0032"
+        ]
+      },
+      "blind_vs_base": {
+        "fixes": 14,
+        "regressions": 3,
+        "net": 11,
+        "gain_dbs": [
+          "battle_death",
+          "concert_singer",
+          "cre_Doc_Template_Mgt",
+          "local_govt_and_lot",
+          "museum_visit",
+          "pets_1",
+          "phone_1",
+          "product_catalog",
+          "university_basketball",
+          "voter_1"
+        ],
+        "loss_dbs": [
+          "dog_kennels",
+          "orchestra",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 0.012725830078125,
+        "db_cluster_ci95_pct": [
+          0.1,
+          1.2
+        ],
+        "fix_ids": [
+          "c1_v8c1_046",
+          "c1_v8c1_076",
+          "c1_v8c1_228",
+          "c1_v8c1_343",
+          "c2_sdev_0075",
+          "c2_sdev_0233",
+          "c2_sdev_0413",
+          "c2_sdev_0433",
+          "c2_sdev_0499",
+          "c2_sdev_0512",
+          "c2_sdev_0520",
+          "c2_sdev_0688",
+          "c3_cdev_0309",
+          "c3_cdev_0446"
+        ],
+        "reg_ids": [
+          "c2_sdev_0404",
+          "c3_cdev_0070",
+          "c3_cdev_0211"
+        ]
+      },
+      "blind_vs_s1": {
+        "fixes": 3,
+        "regressions": 0,
+        "net": 3,
+        "gain_dbs": [
+          "battle_death",
+          "concert_singer",
+          "phone_1"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 0.25,
+        "db_cluster_ci95_pct": [
+          0.0,
+          0.38
+        ],
+        "fix_ids": [
+          "c1_v8c1_343",
+          "c2_sdev_0512",
+          "c3_cdev_0309"
+        ],
+        "reg_ids": []
+      },
+      "vg9_vs_s1": {
+        "fixes": 7,
+        "regressions": 1,
+        "net": 6,
+        "gain_dbs": [
+          "battle_death",
+          "concert_singer",
+          "flight_2",
+          "student_transcripts_tracking",
+          "world_1"
+        ],
+        "loss_dbs": [
+          "world_1"
+        ],
+        "exact_McNemar_p": 0.0703125,
+        "db_cluster_ci95_pct": [
+          0.06,
+          0.68
+        ],
+        "fix_ids": [
+          "c2_sdev_0021",
+          "c2_sdev_0502",
+          "c2_sdev_0512",
+          "c3_cdev_0016",
+          "c3_cdev_0173",
+          "c3_cdev_0309",
+          "c3_cdev_0637"
+        ],
+        "reg_ids": [
+          "c3_cdev_0397"
+        ]
+      },
+      "vg9_vs_base": {
+        "fixes": 18,
+        "regressions": 4,
+        "net": 14,
+        "gain_dbs": [
+          "battle_death",
+          "concert_singer",
+          "cre_Doc_Template_Mgt",
+          "flight_2",
+          "local_govt_and_lot",
+          "museum_visit",
+          "pets_1",
+          "product_catalog",
+          "student_transcripts_tracking",
+          "university_basketball",
+          "voter_1",
+          "world_1"
+        ],
+        "loss_dbs": [
+          "dog_kennels",
+          "orchestra",
+          "world_1",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 0.004343509674072266,
+        "db_cluster_ci95_pct": [
+          0.18,
+          1.47
+        ],
+        "fix_ids": [
+          "c1_v8c1_046",
+          "c1_v8c1_076",
+          "c1_v8c1_228",
+          "c2_sdev_0021",
+          "c2_sdev_0075",
+          "c2_sdev_0233",
+          "c2_sdev_0413",
+          "c2_sdev_0433",
+          "c2_sdev_0499",
+          "c2_sdev_0502",
+          "c2_sdev_0512",
+          "c2_sdev_0520",
+          "c2_sdev_0688",
+          "c3_cdev_0016",
+          "c3_cdev_0173",
+          "c3_cdev_0309",
+          "c3_cdev_0446",
+          "c3_cdev_0637"
+        ],
+        "reg_ids": [
+          "c2_sdev_0404",
+          "c3_cdev_0070",
+          "c3_cdev_0211",
+          "c3_cdev_0397"
+        ]
+      },
+      "vg9_vs_naive": {
+        "fixes": 20,
+        "regressions": 7,
+        "net": 13,
+        "gain_dbs": [
+          "battle_death",
+          "body_builder",
+          "concert_singer",
+          "cre_Doc_Template_Mgt",
+          "flight_2",
+          "local_govt_and_lot",
+          "museum_visit",
+          "pets_1",
+          "product_catalog",
+          "university_basketball",
+          "voter_1",
+          "wedding",
+          "world_1"
+        ],
+        "loss_dbs": [
+          "battle_death",
+          "body_builder",
+          "car_1",
+          "dog_kennels",
+          "orchestra",
+          "world_1",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 0.0191572904586792,
+        "db_cluster_ci95_pct": [
+          0.12,
+          1.4
+        ],
+        "fix_ids": [
+          "c1_v8c1_046",
+          "c1_v8c1_076",
+          "c1_v8c1_180",
+          "c1_v8c1_228",
+          "c1_v8c1_248",
+          "c2_sdev_0021",
+          "c2_sdev_0030",
+          "c2_sdev_0032",
+          "c2_sdev_0075",
+          "c2_sdev_0233",
+          "c2_sdev_0413",
+          "c2_sdev_0433",
+          "c2_sdev_0499",
+          "c2_sdev_0502",
+          "c2_sdev_0520",
+          "c2_sdev_0688",
+          "c3_cdev_0016",
+          "c3_cdev_0173",
+          "c3_cdev_0309",
+          "c3_cdev_0446"
+        ],
+        "reg_ids": [
+          "c1_v8c1_250",
+          "c2_sdev_0285",
+          "c2_sdev_0404",
+          "c3_cdev_0017",
+          "c3_cdev_0070",
+          "c3_cdev_0211",
+          "c3_cdev_0397"
+        ]
+      },
+      "vg9_vs_blind": {
+        "fixes": 5,
+        "regressions": 2,
+        "net": 3,
+        "gain_dbs": [
+          "battle_death",
+          "concert_singer",
+          "flight_2",
+          "student_transcripts_tracking",
+          "world_1"
+        ],
+        "loss_dbs": [
+          "phone_1",
+          "world_1"
+        ],
+        "exact_McNemar_p": 0.453125,
+        "db_cluster_ci95_pct": [
+          -0.06,
+          0.39
+        ],
+        "fix_ids": [
+          "c2_sdev_0021",
+          "c2_sdev_0502",
+          "c3_cdev_0016",
+          "c3_cdev_0173",
+          "c3_cdev_0637"
+        ],
+        "reg_ids": [
+          "c1_v8c1_343",
+          "c3_cdev_0397"
+        ]
+      },
+      "vg9_vs_naive_ts": {
+        "fixes": 22,
+        "regressions": 8,
+        "net": 14,
+        "gain_dbs": [
+          "battle_death",
+          "body_builder",
+          "concert_singer",
+          "cre_Doc_Template_Mgt",
+          "flight_2",
+          "local_govt_and_lot",
+          "museum_visit",
+          "pets_1",
+          "product_catalog",
+          "store_1",
+          "student_assessment",
+          "university_basketball",
+          "voter_1",
+          "wedding",
+          "world_1"
+        ],
+        "loss_dbs": [
+          "battle_death",
+          "body_builder",
+          "car_1",
+          "dog_kennels",
+          "orchestra",
+          "party_people",
+          "world_1",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 0.016124801710247993,
+        "db_cluster_ci95_pct": [
+          0.15,
+          1.5
+        ],
+        "fix_ids": [
+          "c1_v8c1_046",
+          "c1_v8c1_076",
+          "c1_v8c1_139",
+          "c1_v8c1_180",
+          "c1_v8c1_199",
+          "c1_v8c1_228",
+          "c1_v8c1_248",
+          "c2_sdev_0021",
+          "c2_sdev_0030",
+          "c2_sdev_0032",
+          "c2_sdev_0075",
+          "c2_sdev_0233",
+          "c2_sdev_0413",
+          "c2_sdev_0433",
+          "c2_sdev_0499",
+          "c2_sdev_0502",
+          "c2_sdev_0520",
+          "c2_sdev_0688",
+          "c3_cdev_0016",
+          "c3_cdev_0173",
+          "c3_cdev_0309",
+          "c3_cdev_0446"
+        ],
+        "reg_ids": [
+          "c1_v8c1_250",
+          "c1_v8c1_345",
+          "c2_sdev_0285",
+          "c2_sdev_0404",
+          "c3_cdev_0017",
+          "c3_cdev_0070",
+          "c3_cdev_0211",
+          "c3_cdev_0397"
+        ]
+      },
+      "vg9_vs_blind_ts": {
+        "fixes": 5,
+        "regressions": 4,
+        "net": 1,
+        "gain_dbs": [
+          "battle_death",
+          "concert_singer",
+          "flight_2",
+          "student_transcripts_tracking",
+          "world_1"
+        ],
+        "loss_dbs": [
+          "network_1",
+          "party_people",
+          "phone_1",
+          "world_1"
+        ],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          -0.25,
+          0.33
+        ],
+        "fix_ids": [
+          "c2_sdev_0021",
+          "c2_sdev_0502",
+          "c3_cdev_0016",
+          "c3_cdev_0173",
+          "c3_cdev_0637"
+        ],
+        "reg_ids": [
+          "c1_v8c1_343",
+          "c1_v8c1_345",
+          "c2_sdev_0597",
+          "c3_cdev_0397"
+        ]
+      }
+    },
+    "cqr_rewrite": {
+      "N": 1851,
+      "base_ex": 1190,
+      "stage1_ex": 1193,
+      "naive_exec_empty_ex": 1227,
+      "blind_same_subset_ex": 1205,
+      "viewguard_v9_ex": 1236,
+      "base_ts": 1181,
+      "naive_ts": 1218,
+      "blind_ts": 1195,
+      "vg9_ts": 1226,
+      "naive_calls": 160,
+      "blind_calls": 197,
+      "vg9_calls": 197,
+      "avg_calls_naive": 2.086,
+      "avg_calls_blind": 2.106,
+      "avg_calls_vg9": 2.106,
+      "total_tokens_base": 2151867,
+      "total_tokens_naive": 2284045,
+      "total_tokens_blind": 2306576,
+      "total_tokens_vg9": 2385244,
+      "naive_vs_base": {
+        "fixes": 43,
+        "regressions": 6,
+        "net": 37,
+        "gain_dbs": [
+          "battle_death",
+          "body_builder",
+          "car_1",
+          "course_teach",
+          "customers_and_addresses",
+          "dog_kennels",
+          "flight_2",
+          "local_govt_and_lot",
+          "museum_visit",
+          "network_1",
+          "pets_1",
+          "station_weather",
+          "student_assessment",
+          "student_transcripts_tracking",
+          "tvshow",
+          "wedding",
+          "world_1"
+        ],
+        "loss_dbs": [
+          "body_builder",
+          "flight_2",
+          "flight_company",
+          "local_govt_and_lot",
+          "wedding"
+        ],
+        "exact_McNemar_p": 5.7277652842913085e-08,
+        "db_cluster_ci95_pct": [
+          0.68,
+          3.44
+        ],
+        "fix_ids": [
+          "c1_v8c1_014",
+          "c1_v8c1_036",
+          "c1_v8c1_149",
+          "c1_v8c1_186",
+          "c1_v8c1_189",
+          "c1_v8c1_248",
+          "c2_sdev_0071",
+          "c2_sdev_0092",
+          "c2_sdev_0179",
+          "c2_sdev_0271",
+          "c2_sdev_0285",
+          "c2_sdev_0286",
+          "c2_sdev_0295",
+          "c2_sdev_0307",
+          "c2_sdev_0315",
+          "c2_sdev_0316",
+          "c2_sdev_0564",
+          "c2_sdev_0704",
+          "c2_sdev_0706",
+          "c2_sdev_0765",
+          "c3_cdev_0015",
+          "c3_cdev_0017",
+          "c3_cdev_0100",
+          "c3_cdev_0208",
+          "c3_cdev_0210",
+          "c3_cdev_0228",
+          "c3_cdev_0258",
+          "c3_cdev_0309",
+          "c3_cdev_0311",
+          "c3_cdev_0312",
+          "c3_cdev_0334",
+          "c3_cdev_0335",
+          "c3_cdev_0414",
+          "c3_cdev_0458",
+          "c3_cdev_0460",
+          "c3_cdev_0544",
+          "c3_cdev_0606",
+          "c3_cdev_0607",
+          "c3_cdev_0621",
+          "c3_cdev_0623",
+          "c3_cdev_0637",
+          "c3_cdev_0695",
+          "c3_cdev_0697"
+        ],
+        "reg_ids": [
+          "c1_v8c1_044",
+          "c1_v8c1_180",
+          "c1_v8c1_221",
+          "c1_v8c1_255",
+          "c2_sdev_0010",
+          "c2_sdev_0037"
+        ]
+      },
+      "blind_vs_base": {
+        "fixes": 20,
+        "regressions": 5,
+        "net": 15,
+        "gain_dbs": [
+          "body_builder",
+          "car_1",
+          "concert_singer",
+          "dog_kennels",
+          "museum_visit",
+          "network_1",
+          "party_people",
+          "pets_1",
+          "product_catalog",
+          "station_weather",
+          "student_transcripts_tracking",
+          "tvshow",
+          "wedding",
+          "world_1"
+        ],
+        "loss_dbs": [
+          "body_builder",
+          "dog_kennels",
+          "local_govt_and_lot",
+          "orchestra",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 0.004077315330505371,
+        "db_cluster_ci95_pct": [
+          0.21,
+          1.45
+        ],
+        "fix_ids": [
+          "c1_v8c1_076",
+          "c1_v8c1_149",
+          "c1_v8c1_186",
+          "c1_v8c1_248",
+          "c1_v8c1_345",
+          "c2_sdev_0075",
+          "c2_sdev_0179",
+          "c2_sdev_0271",
+          "c2_sdev_0295",
+          "c2_sdev_0307",
+          "c2_sdev_0316",
+          "c2_sdev_0329",
+          "c2_sdev_0499",
+          "c2_sdev_0520",
+          "c2_sdev_0564",
+          "c2_sdev_0765",
+          "c3_cdev_0258",
+          "c3_cdev_0607",
+          "c3_cdev_0623",
+          "c3_cdev_0698"
+        ],
+        "reg_ids": [
+          "c1_v8c1_044",
+          "c1_v8c1_255",
+          "c2_sdev_0404",
+          "c3_cdev_0070",
+          "c3_cdev_0211"
+        ]
+      },
+      "blind_vs_s1": {
+        "fixes": 14,
+        "regressions": 2,
+        "net": 12,
+        "gain_dbs": [
+          "body_builder",
+          "car_1",
+          "dog_kennels",
+          "museum_visit",
+          "network_1",
+          "party_people",
+          "station_weather",
+          "student_transcripts_tracking",
+          "tvshow",
+          "wedding",
+          "world_1"
+        ],
+        "loss_dbs": [
+          "body_builder",
+          "local_govt_and_lot"
+        ],
+        "exact_McNemar_p": 0.004180908203125,
+        "db_cluster_ci95_pct": [
+          0.25,
+          1.06
+        ],
+        "fix_ids": [
+          "c1_v8c1_149",
+          "c1_v8c1_186",
+          "c1_v8c1_248",
+          "c1_v8c1_345",
+          "c2_sdev_0179",
+          "c2_sdev_0271",
+          "c2_sdev_0295",
+          "c2_sdev_0316",
+          "c2_sdev_0564",
+          "c2_sdev_0765",
+          "c3_cdev_0258",
+          "c3_cdev_0607",
+          "c3_cdev_0623",
+          "c3_cdev_0698"
+        ],
+        "reg_ids": [
+          "c1_v8c1_044",
+          "c1_v8c1_255"
+        ]
+      },
+      "vg9_vs_s1": {
+        "fixes": 46,
+        "regressions": 3,
+        "net": 43,
+        "gain_dbs": [
+          "battle_death",
+          "car_1",
+          "concert_singer",
+          "course_teach",
+          "customers_and_addresses",
+          "dog_kennels",
+          "flight_company",
+          "museum_visit",
+          "network_1",
+          "pets_1",
+          "station_weather",
+          "store_1",
+          "student_assessment",
+          "student_transcripts_tracking",
+          "tvshow",
+          "wedding",
+          "world_1"
+        ],
+        "loss_dbs": [
+          "flight_2",
+          "local_govt_and_lot",
+          "world_1"
+        ],
+        "exact_McNemar_p": 6.981082378842984e-11,
+        "db_cluster_ci95_pct": [
+          0.88,
+          3.96
+        ],
+        "fix_ids": [
+          "c1_v8c1_014",
+          "c1_v8c1_132",
+          "c1_v8c1_149",
+          "c1_v8c1_186",
+          "c1_v8c1_189",
+          "c1_v8c1_219",
+          "c2_sdev_0071",
+          "c2_sdev_0092",
+          "c2_sdev_0179",
+          "c2_sdev_0271",
+          "c2_sdev_0273",
+          "c2_sdev_0285",
+          "c2_sdev_0286",
+          "c2_sdev_0295",
+          "c2_sdev_0314",
+          "c2_sdev_0316",
+          "c2_sdev_0502",
+          "c2_sdev_0564",
+          "c2_sdev_0618",
+          "c2_sdev_0704",
+          "c2_sdev_0706",
+          "c2_sdev_0765",
+          "c3_cdev_0015",
+          "c3_cdev_0016",
+          "c3_cdev_0017",
+          "c3_cdev_0037",
+          "c3_cdev_0100",
+          "c3_cdev_0208",
+          "c3_cdev_0258",
+          "c3_cdev_0309",
+          "c3_cdev_0312",
+          "c3_cdev_0334",
+          "c3_cdev_0335",
+          "c3_cdev_0414",
+          "c3_cdev_0460",
+          "c3_cdev_0538",
+          "c3_cdev_0606",
+          "c3_cdev_0607",
+          "c3_cdev_0623",
+          "c3_cdev_0624",
+          "c3_cdev_0637",
+          "c3_cdev_0695",
+          "c3_cdev_0696",
+          "c3_cdev_0697",
+          "c3_cdev_0698",
+          "c3_cdev_0703"
+        ],
+        "reg_ids": [
+          "c1_v8c1_044",
+          "c2_sdev_0010",
+          "c3_cdev_0397"
+        ]
+      },
+      "vg9_vs_base": {
+        "fixes": 52,
+        "regressions": 6,
+        "net": 46,
+        "gain_dbs": [
+          "battle_death",
+          "car_1",
+          "concert_singer",
+          "course_teach",
+          "customers_and_addresses",
+          "dog_kennels",
+          "flight_company",
+          "museum_visit",
+          "network_1",
+          "pets_1",
+          "product_catalog",
+          "station_weather",
+          "store_1",
+          "student_assessment",
+          "student_transcripts_tracking",
+          "tvshow",
+          "wedding",
+          "world_1"
+        ],
+        "loss_dbs": [
+          "dog_kennels",
+          "flight_2",
+          "local_govt_and_lot",
+          "orchestra",
+          "world_1",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 3.158189820773316e-10,
+        "db_cluster_ci95_pct": [
+          0.84,
+          4.35
+        ],
+        "fix_ids": [
+          "c1_v8c1_014",
+          "c1_v8c1_076",
+          "c1_v8c1_132",
+          "c1_v8c1_149",
+          "c1_v8c1_186",
+          "c1_v8c1_189",
+          "c1_v8c1_219",
+          "c2_sdev_0071",
+          "c2_sdev_0075",
+          "c2_sdev_0092",
+          "c2_sdev_0179",
+          "c2_sdev_0271",
+          "c2_sdev_0273",
+          "c2_sdev_0285",
+          "c2_sdev_0286",
+          "c2_sdev_0295",
+          "c2_sdev_0307",
+          "c2_sdev_0314",
+          "c2_sdev_0316",
+          "c2_sdev_0329",
+          "c2_sdev_0499",
+          "c2_sdev_0502",
+          "c2_sdev_0520",
+          "c2_sdev_0564",
+          "c2_sdev_0618",
+          "c2_sdev_0704",
+          "c2_sdev_0706",
+          "c2_sdev_0765",
+          "c3_cdev_0015",
+          "c3_cdev_0016",
+          "c3_cdev_0017",
+          "c3_cdev_0037",
+          "c3_cdev_0100",
+          "c3_cdev_0208",
+          "c3_cdev_0258",
+          "c3_cdev_0309",
+          "c3_cdev_0312",
+          "c3_cdev_0334",
+          "c3_cdev_0335",
+          "c3_cdev_0414",
+          "c3_cdev_0460",
+          "c3_cdev_0538",
+          "c3_cdev_0606",
+          "c3_cdev_0607",
+          "c3_cdev_0623",
+          "c3_cdev_0624",
+          "c3_cdev_0637",
+          "c3_cdev_0695",
+          "c3_cdev_0696",
+          "c3_cdev_0697",
+          "c3_cdev_0698",
+          "c3_cdev_0703"
+        ],
+        "reg_ids": [
+          "c1_v8c1_044",
+          "c2_sdev_0010",
+          "c2_sdev_0404",
+          "c3_cdev_0070",
+          "c3_cdev_0211",
+          "c3_cdev_0397"
+        ]
+      },
+      "vg9_vs_naive": {
+        "fixes": 22,
+        "regressions": 13,
+        "net": 9,
+        "gain_dbs": [
+          "battle_death",
+          "body_builder",
+          "car_1",
+          "concert_singer",
+          "flight_2",
+          "flight_company",
+          "network_1",
+          "pets_1",
+          "product_catalog",
+          "store_1",
+          "student_transcripts_tracking",
+          "wedding"
+        ],
+        "loss_dbs": [
+          "battle_death",
+          "body_builder",
+          "car_1",
+          "dog_kennels",
+          "flight_2",
+          "local_govt_and_lot",
+          "orchestra",
+          "pets_1",
+          "world_1",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 0.17546524899080396,
+        "db_cluster_ci95_pct": [
+          -0.11,
+          1.14
+        ],
+        "fix_ids": [
+          "c1_v8c1_076",
+          "c1_v8c1_132",
+          "c1_v8c1_180",
+          "c1_v8c1_219",
+          "c1_v8c1_221",
+          "c1_v8c1_255",
+          "c2_sdev_0037",
+          "c2_sdev_0075",
+          "c2_sdev_0273",
+          "c2_sdev_0314",
+          "c2_sdev_0329",
+          "c2_sdev_0499",
+          "c2_sdev_0502",
+          "c2_sdev_0520",
+          "c2_sdev_0618",
+          "c3_cdev_0016",
+          "c3_cdev_0037",
+          "c3_cdev_0538",
+          "c3_cdev_0624",
+          "c3_cdev_0696",
+          "c3_cdev_0698",
+          "c3_cdev_0703"
+        ],
+        "reg_ids": [
+          "c1_v8c1_036",
+          "c1_v8c1_248",
+          "c2_sdev_0315",
+          "c2_sdev_0404",
+          "c3_cdev_0070",
+          "c3_cdev_0210",
+          "c3_cdev_0211",
+          "c3_cdev_0228",
+          "c3_cdev_0311",
+          "c3_cdev_0397",
+          "c3_cdev_0458",
+          "c3_cdev_0544",
+          "c3_cdev_0621"
+        ]
+      },
+      "vg9_vs_blind": {
+        "fixes": 35,
+        "regressions": 4,
+        "net": 31,
+        "gain_dbs": [
+          "battle_death",
+          "body_builder",
+          "car_1",
+          "concert_singer",
+          "course_teach",
+          "customers_and_addresses",
+          "flight_company",
+          "network_1",
+          "pets_1",
+          "store_1",
+          "student_assessment",
+          "student_transcripts_tracking",
+          "world_1"
+        ],
+        "loss_dbs": [
+          "body_builder",
+          "flight_2",
+          "party_people",
+          "world_1"
+        ],
+        "exact_McNemar_p": 3.353161446284503e-07,
+        "db_cluster_ci95_pct": [
+          0.44,
+          3.03
+        ],
+        "fix_ids": [
+          "c1_v8c1_014",
+          "c1_v8c1_132",
+          "c1_v8c1_189",
+          "c1_v8c1_219",
+          "c1_v8c1_255",
+          "c2_sdev_0071",
+          "c2_sdev_0092",
+          "c2_sdev_0273",
+          "c2_sdev_0285",
+          "c2_sdev_0286",
+          "c2_sdev_0314",
+          "c2_sdev_0502",
+          "c2_sdev_0618",
+          "c2_sdev_0704",
+          "c2_sdev_0706",
+          "c3_cdev_0015",
+          "c3_cdev_0016",
+          "c3_cdev_0017",
+          "c3_cdev_0037",
+          "c3_cdev_0100",
+          "c3_cdev_0208",
+          "c3_cdev_0309",
+          "c3_cdev_0312",
+          "c3_cdev_0334",
+          "c3_cdev_0335",
+          "c3_cdev_0414",
+          "c3_cdev_0460",
+          "c3_cdev_0538",
+          "c3_cdev_0606",
+          "c3_cdev_0624",
+          "c3_cdev_0637",
+          "c3_cdev_0695",
+          "c3_cdev_0696",
+          "c3_cdev_0697",
+          "c3_cdev_0703"
+        ],
+        "reg_ids": [
+          "c1_v8c1_248",
+          "c1_v8c1_345",
+          "c2_sdev_0010",
+          "c3_cdev_0397"
+        ]
+      },
+      "vg9_vs_naive_ts": {
+        "fixes": 21,
+        "regressions": 13,
+        "net": 8,
+        "gain_dbs": [
+          "battle_death",
+          "body_builder",
+          "car_1",
+          "concert_singer",
+          "flight_2",
+          "flight_company",
+          "network_1",
+          "product_catalog",
+          "store_1",
+          "student_transcripts_tracking",
+          "wedding"
+        ],
+        "loss_dbs": [
+          "battle_death",
+          "body_builder",
+          "car_1",
+          "dog_kennels",
+          "flight_2",
+          "local_govt_and_lot",
+          "orchestra",
+          "pets_1",
+          "world_1",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 0.22948101302608848,
+        "db_cluster_ci95_pct": [
+          -0.18,
+          1.11
+        ],
+        "fix_ids": [
+          "c1_v8c1_076",
+          "c1_v8c1_132",
+          "c1_v8c1_180",
+          "c1_v8c1_219",
+          "c1_v8c1_221",
+          "c1_v8c1_255",
+          "c2_sdev_0037",
+          "c2_sdev_0273",
+          "c2_sdev_0314",
+          "c2_sdev_0329",
+          "c2_sdev_0499",
+          "c2_sdev_0502",
+          "c2_sdev_0520",
+          "c2_sdev_0618",
+          "c3_cdev_0016",
+          "c3_cdev_0037",
+          "c3_cdev_0538",
+          "c3_cdev_0624",
+          "c3_cdev_0696",
+          "c3_cdev_0698",
+          "c3_cdev_0703"
+        ],
+        "reg_ids": [
+          "c1_v8c1_036",
+          "c1_v8c1_248",
+          "c2_sdev_0315",
+          "c2_sdev_0404",
+          "c3_cdev_0070",
+          "c3_cdev_0210",
+          "c3_cdev_0211",
+          "c3_cdev_0228",
+          "c3_cdev_0311",
+          "c3_cdev_0397",
+          "c3_cdev_0458",
+          "c3_cdev_0544",
+          "c3_cdev_0621"
+        ]
+      },
+      "vg9_vs_blind_ts": {
+        "fixes": 35,
+        "regressions": 4,
+        "net": 31,
+        "gain_dbs": [
+          "battle_death",
+          "body_builder",
+          "car_1",
+          "concert_singer",
+          "course_teach",
+          "customers_and_addresses",
+          "flight_company",
+          "network_1",
+          "pets_1",
+          "store_1",
+          "student_assessment",
+          "student_transcripts_tracking",
+          "world_1"
+        ],
+        "loss_dbs": [
+          "body_builder",
+          "flight_2",
+          "party_people",
+          "world_1"
+        ],
+        "exact_McNemar_p": 3.353161446284503e-07,
+        "db_cluster_ci95_pct": [
+          0.44,
+          3.03
+        ],
+        "fix_ids": [
+          "c1_v8c1_014",
+          "c1_v8c1_132",
+          "c1_v8c1_189",
+          "c1_v8c1_219",
+          "c1_v8c1_255",
+          "c2_sdev_0071",
+          "c2_sdev_0092",
+          "c2_sdev_0273",
+          "c2_sdev_0285",
+          "c2_sdev_0286",
+          "c2_sdev_0314",
+          "c2_sdev_0502",
+          "c2_sdev_0618",
+          "c2_sdev_0704",
+          "c2_sdev_0706",
+          "c3_cdev_0015",
+          "c3_cdev_0016",
+          "c3_cdev_0017",
+          "c3_cdev_0037",
+          "c3_cdev_0100",
+          "c3_cdev_0208",
+          "c3_cdev_0309",
+          "c3_cdev_0312",
+          "c3_cdev_0334",
+          "c3_cdev_0335",
+          "c3_cdev_0414",
+          "c3_cdev_0460",
+          "c3_cdev_0538",
+          "c3_cdev_0606",
+          "c3_cdev_0624",
+          "c3_cdev_0637",
+          "c3_cdev_0695",
+          "c3_cdev_0696",
+          "c3_cdev_0697",
+          "c3_cdev_0703"
+        ],
+        "reg_ids": [
+          "c1_v8c1_248",
+          "c1_v8c1_345",
+          "c2_sdev_0010",
+          "c3_cdev_0397"
+        ]
+      }
+    },
+    "coe_edit": {
+      "N": 1851,
+      "base_ex": 1303,
+      "stage1_ex": 1306,
+      "naive_exec_empty_ex": 1310,
+      "blind_same_subset_ex": 1314,
+      "viewguard_v9_ex": 1326,
+      "base_ts": 1293,
+      "naive_ts": 1300,
+      "blind_ts": 1306,
+      "vg9_ts": 1316,
+      "naive_calls": 109,
+      "blind_calls": 163,
+      "vg9_calls": 163,
+      "avg_calls_naive": 2.059,
+      "avg_calls_blind": 2.088,
+      "avg_calls_vg9": 2.088,
+      "total_tokens_base": 2662479,
+      "total_tokens_naive": 2749818,
+      "total_tokens_blind": 2782253,
+      "total_tokens_vg9": 2850666,
+      "naive_vs_base": {
+        "fixes": 14,
+        "regressions": 7,
+        "net": 7,
+        "gain_dbs": [
+          "battle_death",
+          "car_1",
+          "cre_Doc_Template_Mgt",
+          "cre_Doc_Tracking_DB",
+          "customers_and_invoices",
+          "dog_kennels",
+          "flight_2",
+          "pets_1",
+          "student_transcripts_tracking",
+          "world_1"
+        ],
+        "loss_dbs": [
+          "body_builder",
+          "flight_2",
+          "flight_company",
+          "local_govt_and_lot"
+        ],
+        "exact_McNemar_p": 0.18924713134765625,
+        "db_cluster_ci95_pct": [
+          -0.26,
+          0.95
+        ],
+        "fix_ids": [
+          "c1_v8c1_071",
+          "c1_v8c1_201",
+          "c2_sdev_0068",
+          "c2_sdev_0285",
+          "c2_sdev_0306",
+          "c2_sdev_0726",
+          "c3_cdev_0016",
+          "c3_cdev_0017",
+          "c3_cdev_0273",
+          "c3_cdev_0290",
+          "c3_cdev_0309",
+          "c3_cdev_0400",
+          "c3_cdev_0440",
+          "c3_cdev_0637"
+        ],
+        "reg_ids": [
+          "c1_v8c1_044",
+          "c1_v8c1_221",
+          "c1_v8c1_248",
+          "c2_sdev_0010",
+          "c2_sdev_0030",
+          "c2_sdev_0032",
+          "c2_sdev_0045"
+        ]
+      },
+      "blind_vs_base": {
+        "fixes": 18,
+        "regressions": 7,
+        "net": 11,
+        "gain_dbs": [
+          "allergy_1",
+          "battle_death",
+          "concert_singer",
+          "cre_Doc_Template_Mgt",
+          "cre_Doc_Tracking_DB",
+          "customers_and_invoices",
+          "employee_hire_evaluation",
+          "flight_2",
+          "local_govt_and_lot",
+          "museum_visit",
+          "pets_1",
+          "product_catalog",
+          "student_assessment",
+          "voter_1",
+          "workshop_paper",
+          "world_1"
+        ],
+        "loss_dbs": [
+          "dog_kennels",
+          "flight_2",
+          "local_govt_and_lot",
+          "network_1",
+          "orchestra",
+          "pets_1",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 0.043285250663757324,
+        "db_cluster_ci95_pct": [
+          0.14,
+          1.14
+        ],
+        "fix_ids": [
+          "c1_v8c1_046",
+          "c1_v8c1_071",
+          "c1_v8c1_076",
+          "c1_v8c1_199",
+          "c1_v8c1_201",
+          "c1_v8c1_315",
+          "c1_v8c1_327",
+          "c2_sdev_0040",
+          "c2_sdev_0075",
+          "c2_sdev_0116",
+          "c2_sdev_0233",
+          "c2_sdev_0520",
+          "c2_sdev_0548",
+          "c3_cdev_0205",
+          "c3_cdev_0273",
+          "c3_cdev_0290",
+          "c3_cdev_0416",
+          "c3_cdev_0651"
+        ],
+        "reg_ids": [
+          "c1_v8c1_044",
+          "c2_sdev_0045",
+          "c2_sdev_0070",
+          "c2_sdev_0404",
+          "c2_sdev_0602",
+          "c3_cdev_0070",
+          "c3_cdev_0211"
+        ]
+      },
+      "blind_vs_s1": {
+        "fixes": 12,
+        "regressions": 4,
+        "net": 8,
+        "gain_dbs": [
+          "allergy_1",
+          "cre_Doc_Template_Mgt",
+          "cre_Doc_Tracking_DB",
+          "customers_and_invoices",
+          "employee_hire_evaluation",
+          "flight_2",
+          "museum_visit",
+          "student_assessment",
+          "voter_1",
+          "workshop_paper"
+        ],
+        "loss_dbs": [
+          "flight_2",
+          "local_govt_and_lot",
+          "network_1",
+          "pets_1"
+        ],
+        "exact_McNemar_p": 0.076812744140625,
+        "db_cluster_ci95_pct": [
+          0.05,
+          0.92
+        ],
+        "fix_ids": [
+          "c1_v8c1_071",
+          "c1_v8c1_199",
+          "c1_v8c1_201",
+          "c1_v8c1_315",
+          "c1_v8c1_327",
+          "c2_sdev_0040",
+          "c2_sdev_0548",
+          "c3_cdev_0205",
+          "c3_cdev_0273",
+          "c3_cdev_0290",
+          "c3_cdev_0416",
+          "c3_cdev_0651"
+        ],
+        "reg_ids": [
+          "c1_v8c1_044",
+          "c2_sdev_0045",
+          "c2_sdev_0070",
+          "c2_sdev_0602"
+        ]
+      },
+      "vg9_vs_s1": {
+        "fixes": 23,
+        "regressions": 3,
+        "net": 20,
+        "gain_dbs": [
+          "allergy_1",
+          "battle_death",
+          "car_1",
+          "cre_Doc_Template_Mgt",
+          "cre_Doc_Tracking_DB",
+          "customers_and_invoices",
+          "department_management",
+          "dog_kennels",
+          "flight_2",
+          "museum_visit",
+          "pets_1",
+          "phone_1",
+          "store_1",
+          "student_assessment",
+          "student_transcripts_tracking",
+          "workshop_paper",
+          "world_1"
+        ],
+        "loss_dbs": [
+          "local_govt_and_lot",
+          "network_1",
+          "world_1"
+        ],
+        "exact_McNemar_p": 8.797645568847656e-05,
+        "db_cluster_ci95_pct": [
+          0.54,
+          1.67
+        ],
+        "fix_ids": [
+          "c1_v8c1_031",
+          "c1_v8c1_071",
+          "c1_v8c1_132",
+          "c1_v8c1_199",
+          "c1_v8c1_201",
+          "c1_v8c1_315",
+          "c1_v8c1_327",
+          "c1_v8c1_329",
+          "c1_v8c1_340",
+          "c2_sdev_0040",
+          "c2_sdev_0068",
+          "c2_sdev_0297",
+          "c2_sdev_0306",
+          "c2_sdev_0726",
+          "c3_cdev_0038",
+          "c3_cdev_0205",
+          "c3_cdev_0273",
+          "c3_cdev_0290",
+          "c3_cdev_0309",
+          "c3_cdev_0400",
+          "c3_cdev_0557",
+          "c3_cdev_0637",
+          "c3_cdev_0651"
+        ],
+        "reg_ids": [
+          "c1_v8c1_044",
+          "c2_sdev_0602",
+          "c3_cdev_0397"
+        ]
+      },
+      "vg9_vs_base": {
+        "fixes": 29,
+        "regressions": 6,
+        "net": 23,
+        "gain_dbs": [
+          "allergy_1",
+          "battle_death",
+          "car_1",
+          "concert_singer",
+          "cre_Doc_Template_Mgt",
+          "cre_Doc_Tracking_DB",
+          "customers_and_invoices",
+          "department_management",
+          "dog_kennels",
+          "flight_2",
+          "local_govt_and_lot",
+          "museum_visit",
+          "pets_1",
+          "phone_1",
+          "product_catalog",
+          "store_1",
+          "student_assessment",
+          "student_transcripts_tracking",
+          "workshop_paper",
+          "world_1"
+        ],
+        "loss_dbs": [
+          "dog_kennels",
+          "local_govt_and_lot",
+          "network_1",
+          "orchestra",
+          "world_1",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 0.0001168418675661087,
+        "db_cluster_ci95_pct": [
+          0.63,
+          1.91
+        ],
+        "fix_ids": [
+          "c1_v8c1_031",
+          "c1_v8c1_046",
+          "c1_v8c1_071",
+          "c1_v8c1_076",
+          "c1_v8c1_132",
+          "c1_v8c1_199",
+          "c1_v8c1_201",
+          "c1_v8c1_315",
+          "c1_v8c1_327",
+          "c1_v8c1_329",
+          "c1_v8c1_340",
+          "c2_sdev_0040",
+          "c2_sdev_0068",
+          "c2_sdev_0075",
+          "c2_sdev_0116",
+          "c2_sdev_0233",
+          "c2_sdev_0297",
+          "c2_sdev_0306",
+          "c2_sdev_0520",
+          "c2_sdev_0726",
+          "c3_cdev_0038",
+          "c3_cdev_0205",
+          "c3_cdev_0273",
+          "c3_cdev_0290",
+          "c3_cdev_0309",
+          "c3_cdev_0400",
+          "c3_cdev_0557",
+          "c3_cdev_0637",
+          "c3_cdev_0651"
+        ],
+        "reg_ids": [
+          "c1_v8c1_044",
+          "c2_sdev_0404",
+          "c2_sdev_0602",
+          "c3_cdev_0070",
+          "c3_cdev_0211",
+          "c3_cdev_0397"
+        ]
+      },
+      "vg9_vs_naive": {
+        "fixes": 25,
+        "regressions": 9,
+        "net": 16,
+        "gain_dbs": [
+          "allergy_1",
+          "battle_death",
+          "body_builder",
+          "car_1",
+          "concert_singer",
+          "cre_Doc_Template_Mgt",
+          "department_management",
+          "flight_2",
+          "flight_company",
+          "local_govt_and_lot",
+          "museum_visit",
+          "pets_1",
+          "phone_1",
+          "product_catalog",
+          "store_1",
+          "student_assessment",
+          "workshop_paper",
+          "world_1"
+        ],
+        "loss_dbs": [
+          "battle_death",
+          "car_1",
+          "dog_kennels",
+          "network_1",
+          "orchestra",
+          "pets_1",
+          "world_1",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 0.00904118549078703,
+        "db_cluster_ci95_pct": [
+          0.18,
+          1.8
+        ],
+        "fix_ids": [
+          "c1_v8c1_031",
+          "c1_v8c1_046",
+          "c1_v8c1_076",
+          "c1_v8c1_132",
+          "c1_v8c1_199",
+          "c1_v8c1_221",
+          "c1_v8c1_248",
+          "c1_v8c1_315",
+          "c1_v8c1_327",
+          "c1_v8c1_329",
+          "c1_v8c1_340",
+          "c2_sdev_0010",
+          "c2_sdev_0030",
+          "c2_sdev_0032",
+          "c2_sdev_0040",
+          "c2_sdev_0045",
+          "c2_sdev_0075",
+          "c2_sdev_0116",
+          "c2_sdev_0233",
+          "c2_sdev_0297",
+          "c2_sdev_0520",
+          "c3_cdev_0038",
+          "c3_cdev_0205",
+          "c3_cdev_0557",
+          "c3_cdev_0651"
+        ],
+        "reg_ids": [
+          "c2_sdev_0285",
+          "c2_sdev_0404",
+          "c2_sdev_0602",
+          "c3_cdev_0016",
+          "c3_cdev_0017",
+          "c3_cdev_0070",
+          "c3_cdev_0211",
+          "c3_cdev_0397",
+          "c3_cdev_0440"
+        ]
+      },
+      "vg9_vs_blind": {
+        "fixes": 15,
+        "regressions": 3,
+        "net": 12,
+        "gain_dbs": [
+          "allergy_1",
+          "battle_death",
+          "car_1",
+          "cre_Doc_Template_Mgt",
+          "department_management",
+          "dog_kennels",
+          "flight_2",
+          "pets_1",
+          "phone_1",
+          "store_1",
+          "student_transcripts_tracking",
+          "world_1"
+        ],
+        "loss_dbs": [
+          "employee_hire_evaluation",
+          "voter_1",
+          "world_1"
+        ],
+        "exact_McNemar_p": 0.007537841796875,
+        "db_cluster_ci95_pct": [
+          0.22,
+          1.09
+        ],
+        "fix_ids": [
+          "c1_v8c1_031",
+          "c1_v8c1_132",
+          "c1_v8c1_329",
+          "c1_v8c1_340",
+          "c2_sdev_0045",
+          "c2_sdev_0068",
+          "c2_sdev_0070",
+          "c2_sdev_0297",
+          "c2_sdev_0306",
+          "c2_sdev_0726",
+          "c3_cdev_0038",
+          "c3_cdev_0309",
+          "c3_cdev_0400",
+          "c3_cdev_0557",
+          "c3_cdev_0637"
+        ],
+        "reg_ids": [
+          "c2_sdev_0548",
+          "c3_cdev_0397",
+          "c3_cdev_0416"
+        ]
+      },
+      "vg9_vs_naive_ts": {
+        "fixes": 25,
+        "regressions": 9,
+        "net": 16,
+        "gain_dbs": [
+          "allergy_1",
+          "battle_death",
+          "body_builder",
+          "car_1",
+          "concert_singer",
+          "cre_Doc_Template_Mgt",
+          "department_management",
+          "flight_2",
+          "flight_company",
+          "local_govt_and_lot",
+          "museum_visit",
+          "pets_1",
+          "phone_1",
+          "product_catalog",
+          "store_1",
+          "workshop_paper",
+          "world_1"
+        ],
+        "loss_dbs": [
+          "battle_death",
+          "car_1",
+          "dog_kennels",
+          "network_1",
+          "orchestra",
+          "pets_1",
+          "world_1",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 0.00904118549078703,
+        "db_cluster_ci95_pct": [
+          0.16,
+          1.8
+        ],
+        "fix_ids": [
+          "c1_v8c1_031",
+          "c1_v8c1_046",
+          "c1_v8c1_076",
+          "c1_v8c1_132",
+          "c1_v8c1_139",
+          "c1_v8c1_221",
+          "c1_v8c1_248",
+          "c1_v8c1_315",
+          "c1_v8c1_327",
+          "c1_v8c1_329",
+          "c1_v8c1_340",
+          "c2_sdev_0010",
+          "c2_sdev_0030",
+          "c2_sdev_0032",
+          "c2_sdev_0040",
+          "c2_sdev_0045",
+          "c2_sdev_0075",
+          "c2_sdev_0116",
+          "c2_sdev_0233",
+          "c2_sdev_0297",
+          "c2_sdev_0520",
+          "c3_cdev_0038",
+          "c3_cdev_0205",
+          "c3_cdev_0557",
+          "c3_cdev_0651"
+        ],
+        "reg_ids": [
+          "c2_sdev_0285",
+          "c2_sdev_0404",
+          "c2_sdev_0602",
+          "c3_cdev_0016",
+          "c3_cdev_0017",
+          "c3_cdev_0070",
+          "c3_cdev_0211",
+          "c3_cdev_0397",
+          "c3_cdev_0440"
+        ]
+      },
+      "vg9_vs_blind_ts": {
+        "fixes": 15,
+        "regressions": 5,
+        "net": 10,
+        "gain_dbs": [
+          "allergy_1",
+          "battle_death",
+          "car_1",
+          "cre_Doc_Template_Mgt",
+          "department_management",
+          "dog_kennels",
+          "flight_2",
+          "pets_1",
+          "phone_1",
+          "store_1",
+          "student_transcripts_tracking",
+          "world_1"
+        ],
+        "loss_dbs": [
+          "employee_hire_evaluation",
+          "network_1",
+          "student_assessment",
+          "voter_1",
+          "world_1"
+        ],
+        "exact_McNemar_p": 0.04138946533203125,
+        "db_cluster_ci95_pct": [
+          0.06,
+          1.01
+        ],
+        "fix_ids": [
+          "c1_v8c1_031",
+          "c1_v8c1_132",
+          "c1_v8c1_329",
+          "c1_v8c1_340",
+          "c2_sdev_0045",
+          "c2_sdev_0068",
+          "c2_sdev_0070",
+          "c2_sdev_0297",
+          "c2_sdev_0306",
+          "c2_sdev_0726",
+          "c3_cdev_0038",
+          "c3_cdev_0309",
+          "c3_cdev_0400",
+          "c3_cdev_0557",
+          "c3_cdev_0637"
+        ],
+        "reg_ids": [
+          "c1_v8c1_199",
+          "c2_sdev_0548",
+          "c2_sdev_0597",
+          "c3_cdev_0397",
+          "c3_cdev_0416"
+        ]
+      }
+    }
+  },
+  "pooled_all_7404": {
+    "N": 7404,
+    "base_ex": 5209,
+    "stage1_ex": 5231,
+    "naive_exec_empty_ex": 5263,
+    "blind_same_subset_ex": 5262,
+    "viewguard_v9_ex": 5319,
+    "naive_vs_base": {
+      "fixes": 78,
+      "regressions": 24,
+      "net": 54,
+      "gain_dbs": [
+        "battle_death",
+        "body_builder",
+        "car_1",
+        "concert_singer",
+        "course_teach",
+        "cre_Doc_Template_Mgt",
+        "cre_Doc_Tracking_DB",
+        "customers_and_addresses",
+        "customers_and_invoices",
+        "dog_kennels",
+        "flight_2",
+        "local_govt_and_lot",
+        "museum_visit",
+        "network_1",
+        "pets_1",
+        "station_weather",
+        "student_assessment",
+        "student_transcripts_tracking",
+        "tvshow",
+        "wedding",
+        "workshop_paper",
+        "world_1"
+      ],
+      "loss_dbs": [
+        "body_builder",
+        "flight_2",
+        "flight_company",
+        "local_govt_and_lot",
+        "wedding"
+      ],
+      "exact_McNemar_p": 7.679430153026994e-08,
+      "db_cluster_ci95_pct": [
+        0.07,
+        1.34
+      ],
+      "fix_ids": [
+        "c1_v8c1_250",
+        "c1_v8c1_312",
+        "c2_sdev_0071",
+        "c2_sdev_0285",
+        "c2_sdev_0326",
+        "c2_sdev_0512",
+        "c2_sdev_0609",
+        "c2_sdev_0625",
+        "c3_cdev_0017",
+        "c3_cdev_0076",
+        "c3_cdev_0084",
+        "c3_cdev_0309",
+        "c3_cdev_0321",
+        "c3_cdev_0400",
+        "c3_cdev_0637",
+        "c3_cdev_0644",
+        "c1_v8c1_250",
+        "c2_sdev_0285",
+        "c2_sdev_0512",
+        "c3_cdev_0017",
+        "c3_cdev_0637",
+        "c1_v8c1_014",
+        "c1_v8c1_036",
+        "c1_v8c1_149",
+        "c1_v8c1_186",
+        "c1_v8c1_189",
+        "c1_v8c1_248",
+        "c2_sdev_0071",
+        "c2_sdev_0092",
+        "c2_sdev_0179",
+        "c2_sdev_0271",
+        "c2_sdev_0285",
+        "c2_sdev_0286",
+        "c2_sdev_0295",
+        "c2_sdev_0307",
+        "c2_sdev_0315",
+        "c2_sdev_0316",
+        "c2_sdev_0564",
+        "c2_sdev_0704",
+        "c2_sdev_0706",
+        "c2_sdev_0765",
+        "c3_cdev_0015",
+        "c3_cdev_0017",
+        "c3_cdev_0100",
+        "c3_cdev_0208",
+        "c3_cdev_0210",
+        "c3_cdev_0228",
+        "c3_cdev_0258",
+        "c3_cdev_0309",
+        "c3_cdev_0311",
+        "c3_cdev_0312",
+        "c3_cdev_0334",
+        "c3_cdev_0335",
+        "c3_cdev_0414",
+        "c3_cdev_0458",
+        "c3_cdev_0460",
+        "c3_cdev_0544",
+        "c3_cdev_0606",
+        "c3_cdev_0607",
+        "c3_cdev_0621",
+        "c3_cdev_0623",
+        "c3_cdev_0637",
+        "c3_cdev_0695",
+        "c3_cdev_0697",
+        "c1_v8c1_071",
+        "c1_v8c1_201",
+        "c2_sdev_0068",
+        "c2_sdev_0285",
+        "c2_sdev_0306",
+        "c2_sdev_0726",
+        "c3_cdev_0016",
+        "c3_cdev_0017",
+        "c3_cdev_0273",
+        "c3_cdev_0290",
+        "c3_cdev_0309",
+        "c3_cdev_0400",
+        "c3_cdev_0440",
+        "c3_cdev_0637"
+      ],
+      "reg_ids": [
+        "c1_v8c1_178",
+        "c1_v8c1_221",
+        "c1_v8c1_248",
+        "c2_sdev_0010",
+        "c2_sdev_0027",
+        "c2_sdev_0030",
+        "c2_sdev_0045",
+        "c1_v8c1_180",
+        "c1_v8c1_248",
+        "c2_sdev_0030",
+        "c2_sdev_0032",
+        "c1_v8c1_044",
+        "c1_v8c1_180",
+        "c1_v8c1_221",
+        "c1_v8c1_255",
+        "c2_sdev_0010",
+        "c2_sdev_0037",
+        "c1_v8c1_044",
+        "c1_v8c1_221",
+        "c1_v8c1_248",
+        "c2_sdev_0010",
+        "c2_sdev_0030",
+        "c2_sdev_0032",
+        "c2_sdev_0045"
+      ]
+    },
+    "blind_vs_s1": {
+      "fixes": 38,
+      "regressions": 7,
+      "net": 31,
+      "gain_dbs": [
+        "allergy_1",
+        "battle_death",
+        "body_builder",
+        "car_1",
+        "concert_singer",
+        "course_teach",
+        "cre_Doc_Template_Mgt",
+        "cre_Doc_Tracking_DB",
+        "customers_and_invoices",
+        "dog_kennels",
+        "employee_hire_evaluation",
+        "flight_2",
+        "museum_visit",
+        "network_1",
+        "party_people",
+        "pets_1",
+        "phone_1",
+        "station_weather",
+        "student_assessment",
+        "student_transcripts_tracking",
+        "tvshow",
+        "voter_1",
+        "wedding",
+        "workshop_paper",
+        "world_1"
+      ],
+      "loss_dbs": [
+        "body_builder",
+        "flight_2",
+        "local_govt_and_lot",
+        "network_1",
+        "pets_1"
+      ],
+      "exact_McNemar_p": 3.1213096463034162e-06,
+      "db_cluster_ci95_pct": [
+        0.26,
+        0.6
+      ],
+      "fix_ids": [
+        "c1_v8c1_312",
+        "c1_v8c1_343",
+        "c2_sdev_0071",
+        "c2_sdev_0512",
+        "c2_sdev_0609",
+        "c2_sdev_0625",
+        "c3_cdev_0076",
+        "c3_cdev_0084",
+        "c3_cdev_0644",
+        "c1_v8c1_343",
+        "c2_sdev_0512",
+        "c3_cdev_0309",
+        "c1_v8c1_149",
+        "c1_v8c1_186",
+        "c1_v8c1_248",
+        "c1_v8c1_345",
+        "c2_sdev_0179",
+        "c2_sdev_0271",
+        "c2_sdev_0295",
+        "c2_sdev_0316",
+        "c2_sdev_0564",
+        "c2_sdev_0765",
+        "c3_cdev_0258",
+        "c3_cdev_0607",
+        "c3_cdev_0623",
+        "c3_cdev_0698",
+        "c1_v8c1_071",
+        "c1_v8c1_199",
+        "c1_v8c1_201",
+        "c1_v8c1_315",
+        "c1_v8c1_327",
+        "c2_sdev_0040",
+        "c2_sdev_0548",
+        "c3_cdev_0205",
+        "c3_cdev_0273",
+        "c3_cdev_0290",
+        "c3_cdev_0416",
+        "c3_cdev_0651"
+      ],
+      "reg_ids": [
+        "c2_sdev_0045",
+        "c1_v8c1_044",
+        "c1_v8c1_255",
+        "c1_v8c1_044",
+        "c2_sdev_0045",
+        "c2_sdev_0070",
+        "c2_sdev_0602"
+      ]
+    },
+    "vg9_vs_s1": {
+      "fixes": 97,
+      "regressions": 9,
+      "net": 88,
+      "gain_dbs": [
+        "allergy_1",
+        "battle_death",
+        "car_1",
+        "concert_singer",
+        "course_teach",
+        "cre_Doc_Template_Mgt",
+        "cre_Doc_Tracking_DB",
+        "customers_and_addresses",
+        "customers_and_invoices",
+        "department_management",
+        "dog_kennels",
+        "flight_2",
+        "flight_company",
+        "museum_visit",
+        "network_1",
+        "pets_1",
+        "phone_1",
+        "station_weather",
+        "store_1",
+        "student_assessment",
+        "student_transcripts_tracking",
+        "tvshow",
+        "wedding",
+        "workshop_paper",
+        "world_1"
+      ],
+      "loss_dbs": [
+        "course_teach",
+        "flight_2",
+        "local_govt_and_lot",
+        "network_1",
+        "world_1"
+      ],
+      "exact_McNemar_p": 8.903352154294226e-20,
+      "db_cluster_ci95_pct": [
+        0.68,
+        1.74
+      ],
+      "fix_ids": [
+        "c1_v8c1_189",
+        "c1_v8c1_312",
+        "c2_sdev_0021",
+        "c2_sdev_0064",
+        "c2_sdev_0071",
+        "c2_sdev_0326",
+        "c2_sdev_0502",
+        "c2_sdev_0512",
+        "c2_sdev_0609",
+        "c2_sdev_0618",
+        "c2_sdev_0625",
+        "c3_cdev_0015",
+        "c3_cdev_0016",
+        "c3_cdev_0076",
+        "c3_cdev_0084",
+        "c3_cdev_0309",
+        "c3_cdev_0321",
+        "c3_cdev_0400",
+        "c3_cdev_0637",
+        "c3_cdev_0644",
+        "c3_cdev_0672",
+        "c2_sdev_0021",
+        "c2_sdev_0502",
+        "c2_sdev_0512",
+        "c3_cdev_0016",
+        "c3_cdev_0173",
+        "c3_cdev_0309",
+        "c3_cdev_0637",
+        "c1_v8c1_014",
+        "c1_v8c1_132",
+        "c1_v8c1_149",
+        "c1_v8c1_186",
+        "c1_v8c1_189",
+        "c1_v8c1_219",
+        "c2_sdev_0071",
+        "c2_sdev_0092",
+        "c2_sdev_0179",
+        "c2_sdev_0271",
+        "c2_sdev_0273",
+        "c2_sdev_0285",
+        "c2_sdev_0286",
+        "c2_sdev_0295",
+        "c2_sdev_0314",
+        "c2_sdev_0316",
+        "c2_sdev_0502",
+        "c2_sdev_0564",
+        "c2_sdev_0618",
+        "c2_sdev_0704",
+        "c2_sdev_0706",
+        "c2_sdev_0765",
+        "c3_cdev_0015",
+        "c3_cdev_0016",
+        "c3_cdev_0017",
+        "c3_cdev_0037",
+        "c3_cdev_0100",
+        "c3_cdev_0208",
+        "c3_cdev_0258",
+        "c3_cdev_0309",
+        "c3_cdev_0312",
+        "c3_cdev_0334",
+        "c3_cdev_0335",
+        "c3_cdev_0414",
+        "c3_cdev_0460",
+        "c3_cdev_0538",
+        "c3_cdev_0606",
+        "c3_cdev_0607",
+        "c3_cdev_0623",
+        "c3_cdev_0624",
+        "c3_cdev_0637",
+        "c3_cdev_0695",
+        "c3_cdev_0696",
+        "c3_cdev_0697",
+        "c3_cdev_0698",
+        "c3_cdev_0703",
+        "c1_v8c1_031",
+        "c1_v8c1_071",
+        "c1_v8c1_132",
+        "c1_v8c1_199",
+        "c1_v8c1_201",
+        "c1_v8c1_315",
+        "c1_v8c1_327",
+        "c1_v8c1_329",
+        "c1_v8c1_340",
+        "c2_sdev_0040",
+        "c2_sdev_0068",
+        "c2_sdev_0297",
+        "c2_sdev_0306",
+        "c2_sdev_0726",
+        "c3_cdev_0038",
+        "c3_cdev_0205",
+        "c3_cdev_0273",
+        "c3_cdev_0290",
+        "c3_cdev_0309",
+        "c3_cdev_0400",
+        "c3_cdev_0557",
+        "c3_cdev_0637",
+        "c3_cdev_0651"
+      ],
+      "reg_ids": [
+        "c2_sdev_0010",
+        "c3_cdev_0694",
+        "c3_cdev_0397",
+        "c1_v8c1_044",
+        "c2_sdev_0010",
+        "c3_cdev_0397",
+        "c1_v8c1_044",
+        "c2_sdev_0602",
+        "c3_cdev_0397"
+      ]
+    },
+    "vg9_vs_naive": {
+      "fixes": 92,
+      "regressions": 36,
+      "net": 56,
+      "gain_dbs": [
+        "allergy_1",
+        "battle_death",
+        "body_builder",
+        "car_1",
+        "concert_singer",
+        "cre_Doc_Template_Mgt",
+        "department_management",
+        "dog_kennels",
+        "flight_2",
+        "flight_company",
+        "local_govt_and_lot",
+        "museum_visit",
+        "network_1",
+        "pets_1",
+        "phone_1",
+        "product_catalog",
+        "store_1",
+        "student_assessment",
+        "student_transcripts_tracking",
+        "university_basketball",
+        "voter_1",
+        "wedding",
+        "workshop_paper",
+        "world_1"
+      ],
+      "loss_dbs": [
+        "battle_death",
+        "body_builder",
+        "car_1",
+        "course_teach",
+        "dog_kennels",
+        "flight_2",
+        "local_govt_and_lot",
+        "network_1",
+        "orchestra",
+        "pets_1",
+        "world_1",
+        "wta_1"
+      ],
+      "exact_McNemar_p": 7.881599522005472e-07,
+      "db_cluster_ci95_pct": [
+        0.27,
+        1.35
+      ],
+      "fix_ids": [
+        "c1_v8c1_046",
+        "c1_v8c1_076",
+        "c1_v8c1_178",
+        "c1_v8c1_189",
+        "c1_v8c1_221",
+        "c1_v8c1_228",
+        "c1_v8c1_248",
+        "c2_sdev_0021",
+        "c2_sdev_0027",
+        "c2_sdev_0030",
+        "c2_sdev_0045",
+        "c2_sdev_0064",
+        "c2_sdev_0075",
+        "c2_sdev_0233",
+        "c2_sdev_0413",
+        "c2_sdev_0433",
+        "c2_sdev_0499",
+        "c2_sdev_0502",
+        "c2_sdev_0520",
+        "c2_sdev_0618",
+        "c2_sdev_0688",
+        "c3_cdev_0015",
+        "c3_cdev_0016",
+        "c3_cdev_0446",
+        "c3_cdev_0672",
+        "c1_v8c1_046",
+        "c1_v8c1_076",
+        "c1_v8c1_180",
+        "c1_v8c1_228",
+        "c1_v8c1_248",
+        "c2_sdev_0021",
+        "c2_sdev_0030",
+        "c2_sdev_0032",
+        "c2_sdev_0075",
+        "c2_sdev_0233",
+        "c2_sdev_0413",
+        "c2_sdev_0433",
+        "c2_sdev_0499",
+        "c2_sdev_0502",
+        "c2_sdev_0520",
+        "c2_sdev_0688",
+        "c3_cdev_0016",
+        "c3_cdev_0173",
+        "c3_cdev_0309",
+        "c3_cdev_0446",
+        "c1_v8c1_076",
+        "c1_v8c1_132",
+        "c1_v8c1_180",
+        "c1_v8c1_219",
+        "c1_v8c1_221",
+        "c1_v8c1_255",
+        "c2_sdev_0037",
+        "c2_sdev_0075",
+        "c2_sdev_0273",
+        "c2_sdev_0314",
+        "c2_sdev_0329",
+        "c2_sdev_0499",
+        "c2_sdev_0502",
+        "c2_sdev_0520",
+        "c2_sdev_0618",
+        "c3_cdev_0016",
+        "c3_cdev_0037",
+        "c3_cdev_0538",
+        "c3_cdev_0624",
+        "c3_cdev_0696",
+        "c3_cdev_0698",
+        "c3_cdev_0703",
+        "c1_v8c1_031",
+        "c1_v8c1_046",
+        "c1_v8c1_076",
+        "c1_v8c1_132",
+        "c1_v8c1_199",
+        "c1_v8c1_221",
+        "c1_v8c1_248",
+        "c1_v8c1_315",
+        "c1_v8c1_327",
+        "c1_v8c1_329",
+        "c1_v8c1_340",
+        "c2_sdev_0010",
+        "c2_sdev_0030",
+        "c2_sdev_0032",
+        "c2_sdev_0040",
+        "c2_sdev_0045",
+        "c2_sdev_0075",
+        "c2_sdev_0116",
+        "c2_sdev_0233",
+        "c2_sdev_0297",
+        "c2_sdev_0520",
+        "c3_cdev_0038",
+        "c3_cdev_0205",
+        "c3_cdev_0557",
+        "c3_cdev_0651"
+      ],
+      "reg_ids": [
+        "c1_v8c1_250",
+        "c2_sdev_0285",
+        "c2_sdev_0404",
+        "c3_cdev_0017",
+        "c3_cdev_0070",
+        "c3_cdev_0211",
+        "c3_cdev_0694",
+        "c1_v8c1_250",
+        "c2_sdev_0285",
+        "c2_sdev_0404",
+        "c3_cdev_0017",
+        "c3_cdev_0070",
+        "c3_cdev_0211",
+        "c3_cdev_0397",
+        "c1_v8c1_036",
+        "c1_v8c1_248",
+        "c2_sdev_0315",
+        "c2_sdev_0404",
+        "c3_cdev_0070",
+        "c3_cdev_0210",
+        "c3_cdev_0211",
+        "c3_cdev_0228",
+        "c3_cdev_0311",
+        "c3_cdev_0397",
+        "c3_cdev_0458",
+        "c3_cdev_0544",
+        "c3_cdev_0621",
+        "c2_sdev_0285",
+        "c2_sdev_0404",
+        "c2_sdev_0602",
+        "c3_cdev_0016",
+        "c3_cdev_0017",
+        "c3_cdev_0070",
+        "c3_cdev_0211",
+        "c3_cdev_0397",
+        "c3_cdev_0440"
+      ]
+    },
+    "vg9_vs_blind": {
+      "fixes": 69,
+      "regressions": 12,
+      "net": 57,
+      "gain_dbs": [
+        "allergy_1",
+        "battle_death",
+        "body_builder",
+        "car_1",
+        "concert_singer",
+        "course_teach",
+        "cre_Doc_Template_Mgt",
+        "customers_and_addresses",
+        "department_management",
+        "dog_kennels",
+        "flight_2",
+        "flight_company",
+        "network_1",
+        "pets_1",
+        "phone_1",
+        "store_1",
+        "student_assessment",
+        "student_transcripts_tracking",
+        "world_1"
+      ],
+      "loss_dbs": [
+        "body_builder",
+        "course_teach",
+        "employee_hire_evaluation",
+        "flight_2",
+        "party_people",
+        "phone_1",
+        "voter_1",
+        "world_1"
+      ],
+      "exact_McNemar_p": 7.03300083476893e-11,
+      "db_cluster_ci95_pct": [
+        0.3,
+        1.25
+      ],
+      "fix_ids": [
+        "c1_v8c1_189",
+        "c2_sdev_0021",
+        "c2_sdev_0045",
+        "c2_sdev_0064",
+        "c2_sdev_0326",
+        "c2_sdev_0502",
+        "c2_sdev_0618",
+        "c3_cdev_0015",
+        "c3_cdev_0016",
+        "c3_cdev_0309",
+        "c3_cdev_0321",
+        "c3_cdev_0400",
+        "c3_cdev_0637",
+        "c3_cdev_0672",
+        "c2_sdev_0021",
+        "c2_sdev_0502",
+        "c3_cdev_0016",
+        "c3_cdev_0173",
+        "c3_cdev_0637",
+        "c1_v8c1_014",
+        "c1_v8c1_132",
+        "c1_v8c1_189",
+        "c1_v8c1_219",
+        "c1_v8c1_255",
+        "c2_sdev_0071",
+        "c2_sdev_0092",
+        "c2_sdev_0273",
+        "c2_sdev_0285",
+        "c2_sdev_0286",
+        "c2_sdev_0314",
+        "c2_sdev_0502",
+        "c2_sdev_0618",
+        "c2_sdev_0704",
+        "c2_sdev_0706",
+        "c3_cdev_0015",
+        "c3_cdev_0016",
+        "c3_cdev_0017",
+        "c3_cdev_0037",
+        "c3_cdev_0100",
+        "c3_cdev_0208",
+        "c3_cdev_0309",
+        "c3_cdev_0312",
+        "c3_cdev_0334",
+        "c3_cdev_0335",
+        "c3_cdev_0414",
+        "c3_cdev_0460",
+        "c3_cdev_0538",
+        "c3_cdev_0606",
+        "c3_cdev_0624",
+        "c3_cdev_0637",
+        "c3_cdev_0695",
+        "c3_cdev_0696",
+        "c3_cdev_0697",
+        "c3_cdev_0703",
+        "c1_v8c1_031",
+        "c1_v8c1_132",
+        "c1_v8c1_329",
+        "c1_v8c1_340",
+        "c2_sdev_0045",
+        "c2_sdev_0068",
+        "c2_sdev_0070",
+        "c2_sdev_0297",
+        "c2_sdev_0306",
+        "c2_sdev_0726",
+        "c3_cdev_0038",
+        "c3_cdev_0309",
+        "c3_cdev_0400",
+        "c3_cdev_0557",
+        "c3_cdev_0637"
+      ],
+      "reg_ids": [
+        "c1_v8c1_343",
+        "c2_sdev_0010",
+        "c3_cdev_0694",
+        "c1_v8c1_343",
+        "c3_cdev_0397",
+        "c1_v8c1_248",
+        "c1_v8c1_345",
+        "c2_sdev_0010",
+        "c3_cdev_0397",
+        "c2_sdev_0548",
+        "c3_cdev_0397",
+        "c3_cdev_0416"
+      ]
+    }
+  },
+  "per_witness_causal_vg9_vs_blind": {
+    "DISJOINT_BASE_TABLES": {
+      "flagged": 248,
+      "blind_fix": 8,
+      "blind_beats_vg9": 8,
+      "vg9_fix": 10,
+      "vg9_beats_blind": 6,
+      "vg9_reg": 5,
+      "blind_reg": 1
+    },
+    "EMPTY_COLLAPSE": {
+      "flagged": 320,
+      "vg9_fix": 67,
+      "vg9_beats_blind": 51,
+      "vg9_reg": 4,
+      "blind_reg": 5,
+      "blind_fix": 20,
+      "blind_beats_vg9": 3
+    },
+    "EXEC_ERROR": {
+      "flagged": 39,
+      "vg9_fix": 15,
+      "vg9_beats_blind": 8,
+      "blind_fix": 7
+    },
+    "MULTI_FK_JOIN_EDGE_DRIFT": {
+      "flagged": 8,
+      "vg9_fix": 2,
+      "vg9_beats_blind": 2
+    },
+    "SCALAR_AGG_COLLAPSE": {
+      "flagged": 28,
+      "vg9_fix": 1,
+      "vg9_beats_blind": 1
+    },
+    "SETOP_COMPOSITION_WITNESS": {
+      "flagged": 24,
+      "blind_fix": 2,
+      "blind_beats_vg9": 1,
+      "vg9_fix": 5,
+      "vg9_beats_blind": 5,
+      "blind_reg": 1
+    },
+    "STRICT_OUT_OF_VIEW_LEAKAGE": {
+      "flagged": 2,
+      "vg9_fix": 1,
+      "blind_fix": 1
+    }
+  },
+  "per_split": {
+    "c1": {
+      "one_shot": {
+        "N": 356,
+        "base_ex": 270,
+        "stage1_ex": 273,
+        "naive_exec_empty_ex": 269,
+        "blind_same_subset_ex": 275,
+        "viewguard_v9_ex": 275,
+        "vg9_vs_naive": {
+          "fixes": 7,
+          "regressions": 1,
+          "net": 6,
+          "gain_dbs": [
+            "body_builder",
+            "flight_company",
+            "local_govt_and_lot",
+            "product_catalog",
+            "student_assessment",
+            "university_basketball",
+            "wedding"
+          ],
+          "loss_dbs": [
+            "body_builder"
+          ],
+          "exact_McNemar_p": 0.0703125,
+          "db_cluster_ci95_pct": [
+            0.56,
+            2.91
+          ],
+          "fix_ids": [
+            "c1_v8c1_046",
+            "c1_v8c1_076",
+            "c1_v8c1_178",
+            "c1_v8c1_189",
+            "c1_v8c1_221",
+            "c1_v8c1_228",
+            "c1_v8c1_248"
+          ],
+          "reg_ids": [
+            "c1_v8c1_250"
+          ]
+        },
+        "vg9_vs_blind": {
+          "fixes": 1,
+          "regressions": 1,
+          "net": 0,
+          "gain_dbs": [
+            "student_assessment"
+          ],
+          "loss_dbs": [
+            "phone_1"
+          ],
+          "exact_McNemar_p": 1.0,
+          "db_cluster_ci95_pct": [
+            -0.84,
+            0.83
+          ],
+          "fix_ids": [
+            "c1_v8c1_189"
+          ],
+          "reg_ids": [
+            "c1_v8c1_343"
+          ]
+        },
+        "naive_vs_base": {
+          "fixes": 2,
+          "regressions": 3,
+          "net": -1,
+          "gain_dbs": [
+            "body_builder",
+            "workshop_paper"
+          ],
+          "loss_dbs": [
+            "body_builder",
+            "flight_company",
+            "wedding"
+          ],
+          "exact_McNemar_p": 1.0,
+          "db_cluster_ci95_pct": [
+            -1.39,
+            0.57
+          ],
+          "fix_ids": [
+            "c1_v8c1_250",
+            "c1_v8c1_312"
+          ],
+          "reg_ids": [
+            "c1_v8c1_178",
+            "c1_v8c1_221",
+            "c1_v8c1_248"
+          ]
+        },
+        "blind_vs_s1": {
+          "fixes": 2,
+          "regressions": 0,
+          "net": 2,
+          "gain_dbs": [
+            "phone_1",
+            "workshop_paper"
+          ],
+          "loss_dbs": [],
+          "exact_McNemar_p": 0.5,
+          "db_cluster_ci95_pct": [
+            0.0,
+            1.4
+          ],
+          "fix_ids": [
+            "c1_v8c1_312",
+            "c1_v8c1_343"
+          ],
+          "reg_ids": []
+        },
+        "vg9_vs_s1": {
+          "fixes": 2,
+          "regressions": 0,
+          "net": 2,
+          "gain_dbs": [
+            "student_assessment",
+            "workshop_paper"
+          ],
+          "loss_dbs": [],
+          "exact_McNemar_p": 0.5,
+          "db_cluster_ci95_pct": [
+            0.0,
+            1.4
+          ],
+          "fix_ids": [
+            "c1_v8c1_189",
+            "c1_v8c1_312"
+          ],
+          "reg_ids": []
+        }
+      },
+      "mtsql_selfcheck": {
+        "N": 356,
+        "base_ex": 273,
+        "stage1_ex": 276,
+        "naive_exec_empty_ex": 272,
+        "blind_same_subset_ex": 277,
+        "viewguard_v9_ex": 276,
+        "vg9_vs_naive": {
+          "fixes": 5,
+          "regressions": 1,
+          "net": 4,
+          "gain_dbs": [
+            "body_builder",
+            "local_govt_and_lot",
+            "product_catalog",
+            "university_basketball",
+            "wedding"
+          ],
+          "loss_dbs": [
+            "body_builder"
+          ],
+          "exact_McNemar_p": 0.21875,
+          "db_cluster_ci95_pct": [
+            0.28,
+            2.25
+          ],
+          "fix_ids": [
+            "c1_v8c1_046",
+            "c1_v8c1_076",
+            "c1_v8c1_180",
+            "c1_v8c1_228",
+            "c1_v8c1_248"
+          ],
+          "reg_ids": [
+            "c1_v8c1_250"
+          ]
+        },
+        "vg9_vs_blind": {
+          "fixes": 0,
+          "regressions": 1,
+          "net": -1,
+          "gain_dbs": [],
+          "loss_dbs": [
+            "phone_1"
+          ],
+          "exact_McNemar_p": 1.0,
+          "db_cluster_ci95_pct": [
+            -0.85,
+            0.0
+          ],
+          "fix_ids": [],
+          "reg_ids": [
+            "c1_v8c1_343"
+          ]
+        },
+        "naive_vs_base": {
+          "fixes": 1,
+          "regressions": 2,
+          "net": -1,
+          "gain_dbs": [
+            "body_builder"
+          ],
+          "loss_dbs": [
+            "body_builder",
+            "wedding"
+          ],
+          "exact_McNemar_p": 1.0,
+          "db_cluster_ci95_pct": [
+            -0.85,
+            0.0
+          ],
+          "fix_ids": [
+            "c1_v8c1_250"
+          ],
+          "reg_ids": [
+            "c1_v8c1_180",
+            "c1_v8c1_248"
+          ]
+        },
+        "blind_vs_s1": {
+          "fixes": 1,
+          "regressions": 0,
+          "net": 1,
+          "gain_dbs": [
+            "phone_1"
+          ],
+          "loss_dbs": [],
+          "exact_McNemar_p": 1.0,
+          "db_cluster_ci95_pct": [
+            0.0,
+            0.85
+          ],
+          "fix_ids": [
+            "c1_v8c1_343"
+          ],
+          "reg_ids": []
+        },
+        "vg9_vs_s1": {
+          "fixes": 0,
+          "regressions": 0,
+          "net": 0,
+          "gain_dbs": [],
+          "loss_dbs": [],
+          "exact_McNemar_p": 1.0,
+          "db_cluster_ci95_pct": [
+            0.0,
+            0.0
+          ],
+          "fix_ids": [],
+          "reg_ids": []
+        }
+      },
+      "cqr_rewrite": {
+        "N": 356,
+        "base_ex": 243,
+        "stage1_ex": 244,
+        "naive_exec_empty_ex": 245,
+        "blind_same_subset_ex": 246,
+        "viewguard_v9_ex": 249,
+        "vg9_vs_naive": {
+          "fixes": 6,
+          "regressions": 2,
+          "net": 4,
+          "gain_dbs": [
+            "body_builder",
+            "flight_company",
+            "product_catalog",
+            "store_1",
+            "wedding"
+          ],
+          "loss_dbs": [
+            "body_builder",
+            "local_govt_and_lot"
+          ],
+          "exact_McNemar_p": 0.2890625,
+          "db_cluster_ci95_pct": [
+            -0.28,
+            2.81
+          ],
+          "fix_ids": [
+            "c1_v8c1_076",
+            "c1_v8c1_132",
+            "c1_v8c1_180",
+            "c1_v8c1_219",
+            "c1_v8c1_221",
+            "c1_v8c1_255"
+          ],
+          "reg_ids": [
+            "c1_v8c1_036",
+            "c1_v8c1_248"
+          ]
+        },
+        "vg9_vs_blind": {
+          "fixes": 5,
+          "regressions": 2,
+          "net": 3,
+          "gain_dbs": [
+            "body_builder",
+            "customers_and_addresses",
+            "flight_company",
+            "store_1",
+            "student_assessment"
+          ],
+          "loss_dbs": [
+            "body_builder",
+            "party_people"
+          ],
+          "exact_McNemar_p": 0.453125,
+          "db_cluster_ci95_pct": [
+            -0.28,
+            1.99
+          ],
+          "fix_ids": [
+            "c1_v8c1_014",
+            "c1_v8c1_132",
+            "c1_v8c1_189",
+            "c1_v8c1_219",
+            "c1_v8c1_255"
+          ],
+          "reg_ids": [
+            "c1_v8c1_248",
+            "c1_v8c1_345"
+          ]
+        },
+        "naive_vs_base": {
+          "fixes": 6,
+          "regressions": 4,
+          "net": 2,
+          "gain_dbs": [
+            "body_builder",
+            "customers_and_addresses",
+            "local_govt_and_lot",
+            "station_weather",
+            "student_assessment",
+            "wedding"
+          ],
+          "loss_dbs": [
+            "body_builder",
+            "flight_company",
+            "local_govt_and_lot",
+            "wedding"
+          ],
+          "exact_McNemar_p": 0.75390625,
+          "db_cluster_ci95_pct": [
+            -0.56,
+            1.69
+          ],
+          "fix_ids": [
+            "c1_v8c1_014",
+            "c1_v8c1_036",
+            "c1_v8c1_149",
+            "c1_v8c1_186",
+            "c1_v8c1_189",
+            "c1_v8c1_248"
+          ],
+          "reg_ids": [
+            "c1_v8c1_044",
+            "c1_v8c1_180",
+            "c1_v8c1_221",
+            "c1_v8c1_255"
+          ]
+        },
+        "blind_vs_s1": {
+          "fixes": 4,
+          "regressions": 2,
+          "net": 2,
+          "gain_dbs": [
+            "body_builder",
+            "party_people",
+            "station_weather",
+            "wedding"
+          ],
+          "loss_dbs": [
+            "body_builder",
+            "local_govt_and_lot"
+          ],
+          "exact_McNemar_p": 0.6875,
+          "db_cluster_ci95_pct": [
+            -0.56,
+            1.69
+          ],
+          "fix_ids": [
+            "c1_v8c1_149",
+            "c1_v8c1_186",
+            "c1_v8c1_248",
+            "c1_v8c1_345"
+          ],
+          "reg_ids": [
+            "c1_v8c1_044",
+            "c1_v8c1_255"
+          ]
+        },
+        "vg9_vs_s1": {
+          "fixes": 6,
+          "regressions": 1,
+          "net": 5,
+          "gain_dbs": [
+            "customers_and_addresses",
+            "flight_company",
+            "station_weather",
+            "store_1",
+            "student_assessment",
+            "wedding"
+          ],
+          "loss_dbs": [
+            "local_govt_and_lot"
+          ],
+          "exact_McNemar_p": 0.125,
+          "db_cluster_ci95_pct": [
+            0.0,
+            2.81
+          ],
+          "fix_ids": [
+            "c1_v8c1_014",
+            "c1_v8c1_132",
+            "c1_v8c1_149",
+            "c1_v8c1_186",
+            "c1_v8c1_189",
+            "c1_v8c1_219"
+          ],
+          "reg_ids": [
+            "c1_v8c1_044"
+          ]
+        }
+      },
+      "coe_edit": {
+        "N": 356,
+        "base_ex": 250,
+        "stage1_ex": 252,
+        "naive_exec_empty_ex": 249,
+        "blind_same_subset_ex": 256,
+        "viewguard_v9_ex": 260,
+        "vg9_vs_naive": {
+          "fixes": 11,
+          "regressions": 0,
+          "net": 11,
+          "gain_dbs": [
+            "allergy_1",
+            "body_builder",
+            "department_management",
+            "flight_company",
+            "local_govt_and_lot",
+            "phone_1",
+            "product_catalog",
+            "store_1",
+            "student_assessment",
+            "workshop_paper"
+          ],
+          "loss_dbs": [],
+          "exact_McNemar_p": 0.0009765625,
+          "db_cluster_ci95_pct": [
+            1.44,
+            4.78
+          ],
+          "fix_ids": [
+            "c1_v8c1_031",
+            "c1_v8c1_046",
+            "c1_v8c1_076",
+            "c1_v8c1_132",
+            "c1_v8c1_199",
+            "c1_v8c1_221",
+            "c1_v8c1_248",
+            "c1_v8c1_315",
+            "c1_v8c1_327",
+            "c1_v8c1_329",
+            "c1_v8c1_340"
+          ],
+          "reg_ids": []
+        },
+        "vg9_vs_blind": {
+          "fixes": 4,
+          "regressions": 0,
+          "net": 4,
+          "gain_dbs": [
+            "allergy_1",
+            "department_management",
+            "phone_1",
+            "store_1"
+          ],
+          "loss_dbs": [],
+          "exact_McNemar_p": 0.125,
+          "db_cluster_ci95_pct": [
+            0.28,
+            2.25
+          ],
+          "fix_ids": [
+            "c1_v8c1_031",
+            "c1_v8c1_132",
+            "c1_v8c1_329",
+            "c1_v8c1_340"
+          ],
+          "reg_ids": []
+        },
+        "naive_vs_base": {
+          "fixes": 2,
+          "regressions": 3,
+          "net": -1,
+          "gain_dbs": [
+            "cre_Doc_Tracking_DB",
+            "customers_and_invoices"
+          ],
+          "loss_dbs": [
+            "body_builder",
+            "flight_company",
+            "local_govt_and_lot"
+          ],
+          "exact_McNemar_p": 1.0,
+          "db_cluster_ci95_pct": [
+            -1.44,
+            0.85
+          ],
+          "fix_ids": [
+            "c1_v8c1_071",
+            "c1_v8c1_201"
+          ],
+          "reg_ids": [
+            "c1_v8c1_044",
+            "c1_v8c1_221",
+            "c1_v8c1_248"
+          ]
+        },
+        "blind_vs_s1": {
+          "fixes": 5,
+          "regressions": 1,
+          "net": 4,
+          "gain_dbs": [
+            "allergy_1",
+            "cre_Doc_Tracking_DB",
+            "customers_and_invoices",
+            "student_assessment",
+            "workshop_paper"
+          ],
+          "loss_dbs": [
+            "local_govt_and_lot"
+          ],
+          "exact_McNemar_p": 0.21875,
+          "db_cluster_ci95_pct": [
+            0.0,
+            2.5
+          ],
+          "fix_ids": [
+            "c1_v8c1_071",
+            "c1_v8c1_199",
+            "c1_v8c1_201",
+            "c1_v8c1_315",
+            "c1_v8c1_327"
+          ],
+          "reg_ids": [
+            "c1_v8c1_044"
+          ]
+        },
+        "vg9_vs_s1": {
+          "fixes": 9,
+          "regressions": 1,
+          "net": 8,
+          "gain_dbs": [
+            "allergy_1",
+            "cre_Doc_Tracking_DB",
+            "customers_and_invoices",
+            "department_management",
+            "phone_1",
+            "store_1",
+            "student_assessment",
+            "workshop_paper"
+          ],
+          "loss_dbs": [
+            "local_govt_and_lot"
+          ],
+          "exact_McNemar_p": 0.021484375,
+          "db_cluster_ci95_pct": [
+            0.56,
+            4.02
+          ],
+          "fix_ids": [
+            "c1_v8c1_031",
+            "c1_v8c1_071",
+            "c1_v8c1_132",
+            "c1_v8c1_199",
+            "c1_v8c1_201",
+            "c1_v8c1_315",
+            "c1_v8c1_327",
+            "c1_v8c1_329",
+            "c1_v8c1_340"
+          ],
+          "reg_ids": [
+            "c1_v8c1_044"
+          ]
+        }
+      }
+    },
+    "c2": {
+      "one_shot": {
+        "N": 781,
+        "base_ex": 575,
+        "stage1_ex": 581,
+        "naive_exec_empty_ex": 577,
+        "blind_same_subset_ex": 584,
+        "viewguard_v9_ex": 589,
+        "vg9_vs_naive": {
+          "fixes": 14,
+          "regressions": 2,
+          "net": 12,
+          "gain_dbs": [
+            "battle_death",
+            "concert_singer",
+            "cre_Doc_Template_Mgt",
+            "flight_2",
+            "network_1",
+            "pets_1",
+            "voter_1"
+          ],
+          "loss_dbs": [
+            "car_1",
+            "orchestra"
+          ],
+          "exact_McNemar_p": 0.004180908203125,
+          "db_cluster_ci95_pct": [
+            0.24,
+            3.1
+          ],
+          "fix_ids": [
+            "c2_sdev_0021",
+            "c2_sdev_0027",
+            "c2_sdev_0030",
+            "c2_sdev_0045",
+            "c2_sdev_0064",
+            "c2_sdev_0075",
+            "c2_sdev_0233",
+            "c2_sdev_0413",
+            "c2_sdev_0433",
+            "c2_sdev_0499",
+            "c2_sdev_0502",
+            "c2_sdev_0520",
+            "c2_sdev_0618",
+            "c2_sdev_0688"
+          ],
+          "reg_ids": [
+            "c2_sdev_0285",
+            "c2_sdev_0404"
+          ]
+        },
+        "vg9_vs_blind": {
+          "fixes": 6,
+          "regressions": 1,
+          "net": 5,
+          "gain_dbs": [
+            "car_1",
+            "concert_singer",
+            "flight_2",
+            "network_1",
+            "pets_1"
+          ],
+          "loss_dbs": [
+            "flight_2"
+          ],
+          "exact_McNemar_p": 0.125,
+          "db_cluster_ci95_pct": [
+            0.21,
+            1.12
+          ],
+          "fix_ids": [
+            "c2_sdev_0021",
+            "c2_sdev_0045",
+            "c2_sdev_0064",
+            "c2_sdev_0326",
+            "c2_sdev_0502",
+            "c2_sdev_0618"
+          ],
+          "reg_ids": [
+            "c2_sdev_0010"
+          ]
+        },
+        "naive_vs_base": {
+          "fixes": 6,
+          "regressions": 4,
+          "net": 2,
+          "gain_dbs": [
+            "car_1",
+            "concert_singer",
+            "network_1",
+            "pets_1"
+          ],
+          "loss_dbs": [
+            "flight_2"
+          ],
+          "exact_McNemar_p": 0.75390625,
+          "db_cluster_ci95_pct": [
+            -1.22,
+            1.35
+          ],
+          "fix_ids": [
+            "c2_sdev_0071",
+            "c2_sdev_0285",
+            "c2_sdev_0326",
+            "c2_sdev_0512",
+            "c2_sdev_0609",
+            "c2_sdev_0625"
+          ],
+          "reg_ids": [
+            "c2_sdev_0010",
+            "c2_sdev_0027",
+            "c2_sdev_0030",
+            "c2_sdev_0045"
+          ]
+        },
+        "blind_vs_s1": {
+          "fixes": 4,
+          "regressions": 1,
+          "net": 3,
+          "gain_dbs": [
+            "concert_singer",
+            "network_1",
+            "pets_1"
+          ],
+          "loss_dbs": [
+            "flight_2"
+          ],
+          "exact_McNemar_p": 0.375,
+          "db_cluster_ci95_pct": [
+            -0.2,
+            1.13
+          ],
+          "fix_ids": [
+            "c2_sdev_0071",
+            "c2_sdev_0512",
+            "c2_sdev_0609",
+            "c2_sdev_0625"
+          ],
+          "reg_ids": [
+            "c2_sdev_0045"
+          ]
+        },
+        "vg9_vs_s1": {
+          "fixes": 9,
+          "regressions": 1,
+          "net": 8,
+          "gain_dbs": [
+            "car_1",
+            "concert_singer",
+            "flight_2",
+            "network_1",
+            "pets_1"
+          ],
+          "loss_dbs": [
+            "flight_2"
+          ],
+          "exact_McNemar_p": 0.021484375,
+          "db_cluster_ci95_pct": [
+            0.16,
+            2.13
+          ],
+          "fix_ids": [
+            "c2_sdev_0021",
+            "c2_sdev_0064",
+            "c2_sdev_0071",
+            "c2_sdev_0326",
+            "c2_sdev_0502",
+            "c2_sdev_0512",
+            "c2_sdev_0609",
+            "c2_sdev_0618",
+            "c2_sdev_0625"
+          ],
+          "reg_ids": [
+            "c2_sdev_0010"
+          ]
+        }
+      },
+      "mtsql_selfcheck": {
+        "N": 781,
+        "base_ex": 576,
+        "stage1_ex": 582,
+        "naive_exec_empty_ex": 576,
+        "blind_same_subset_ex": 583,
+        "viewguard_v9_ex": 585,
+        "vg9_vs_naive": {
+          "fixes": 11,
+          "regressions": 2,
+          "net": 9,
+          "gain_dbs": [
+            "battle_death",
+            "concert_singer",
+            "cre_Doc_Template_Mgt",
+            "flight_2",
+            "pets_1",
+            "voter_1"
+          ],
+          "loss_dbs": [
+            "car_1",
+            "orchestra"
+          ],
+          "exact_McNemar_p": 0.0224609375,
+          "db_cluster_ci95_pct": [
+            0.0,
+            2.5
+          ],
+          "fix_ids": [
+            "c2_sdev_0021",
+            "c2_sdev_0030",
+            "c2_sdev_0032",
+            "c2_sdev_0075",
+            "c2_sdev_0233",
+            "c2_sdev_0413",
+            "c2_sdev_0433",
+            "c2_sdev_0499",
+            "c2_sdev_0502",
+            "c2_sdev_0520",
+            "c2_sdev_0688"
+          ],
+          "reg_ids": [
+            "c2_sdev_0285",
+            "c2_sdev_0404"
+          ]
+        },
+        "vg9_vs_blind": {
+          "fixes": 2,
+          "regressions": 0,
+          "net": 2,
+          "gain_dbs": [
+            "concert_singer",
+            "flight_2"
+          ],
+          "loss_dbs": [],
+          "exact_McNemar_p": 0.5,
+          "db_cluster_ci95_pct": [
+            0.0,
+            0.65
+          ],
+          "fix_ids": [
+            "c2_sdev_0021",
+            "c2_sdev_0502"
+          ],
+          "reg_ids": []
+        },
+        "naive_vs_base": {
+          "fixes": 2,
+          "regressions": 2,
+          "net": 0,
+          "gain_dbs": [
+            "car_1",
+            "concert_singer"
+          ],
+          "loss_dbs": [
+            "flight_2"
+          ],
+          "exact_McNemar_p": 1.0,
+          "db_cluster_ci95_pct": [
+            -0.72,
+            0.52
+          ],
+          "fix_ids": [
+            "c2_sdev_0285",
+            "c2_sdev_0512"
+          ],
+          "reg_ids": [
+            "c2_sdev_0030",
+            "c2_sdev_0032"
+          ]
+        },
+        "blind_vs_s1": {
+          "fixes": 1,
+          "regressions": 0,
+          "net": 1,
+          "gain_dbs": [
+            "concert_singer"
+          ],
+          "loss_dbs": [],
+          "exact_McNemar_p": 1.0,
+          "db_cluster_ci95_pct": [
+            0.0,
+            0.43
+          ],
+          "fix_ids": [
+            "c2_sdev_0512"
+          ],
+          "reg_ids": []
+        },
+        "vg9_vs_s1": {
+          "fixes": 3,
+          "regressions": 0,
+          "net": 3,
+          "gain_dbs": [
+            "concert_singer",
+            "flight_2"
+          ],
+          "loss_dbs": [],
+          "exact_McNemar_p": 0.25,
+          "db_cluster_ci95_pct": [
+            0.0,
+            1.03
+          ],
+          "fix_ids": [
+            "c2_sdev_0021",
+            "c2_sdev_0502",
+            "c2_sdev_0512"
+          ],
+          "reg_ids": []
+        }
+      },
+      "cqr_rewrite": {
+        "N": 781,
+        "base_ex": 512,
+        "stage1_ex": 516,
+        "naive_exec_empty_ex": 524,
+        "blind_same_subset_ex": 522,
+        "viewguard_v9_ex": 531,
+        "vg9_vs_naive": {
+          "fixes": 9,
+          "regressions": 2,
+          "net": 7,
+          "gain_dbs": [
+            "car_1",
+            "concert_singer",
+            "flight_2",
+            "network_1",
+            "pets_1"
+          ],
+          "loss_dbs": [
+            "car_1",
+            "orchestra"
+          ],
+          "exact_McNemar_p": 0.0654296875,
+          "db_cluster_ci95_pct": [
+            0.0,
+            1.88
+          ],
+          "fix_ids": [
+            "c2_sdev_0037",
+            "c2_sdev_0075",
+            "c2_sdev_0273",
+            "c2_sdev_0314",
+            "c2_sdev_0329",
+            "c2_sdev_0499",
+            "c2_sdev_0502",
+            "c2_sdev_0520",
+            "c2_sdev_0618"
+          ],
+          "reg_ids": [
+            "c2_sdev_0315",
+            "c2_sdev_0404"
+          ]
+        },
+        "vg9_vs_blind": {
+          "fixes": 10,
+          "regressions": 1,
+          "net": 9,
+          "gain_dbs": [
+            "car_1",
+            "concert_singer",
+            "network_1",
+            "pets_1",
+            "student_transcripts_tracking",
+            "world_1"
+          ],
+          "loss_dbs": [
+            "flight_2"
+          ],
+          "exact_McNemar_p": 0.01171875,
+          "db_cluster_ci95_pct": [
+            0.14,
+            2.17
+          ],
+          "fix_ids": [
+            "c2_sdev_0071",
+            "c2_sdev_0092",
+            "c2_sdev_0273",
+            "c2_sdev_0285",
+            "c2_sdev_0286",
+            "c2_sdev_0314",
+            "c2_sdev_0502",
+            "c2_sdev_0618",
+            "c2_sdev_0704",
+            "c2_sdev_0706"
+          ],
+          "reg_ids": [
+            "c2_sdev_0010"
+          ]
+        },
+        "naive_vs_base": {
+          "fixes": 14,
+          "regressions": 2,
+          "net": 12,
+          "gain_dbs": [
+            "car_1",
+            "dog_kennels",
+            "museum_visit",
+            "pets_1",
+            "student_transcripts_tracking",
+            "tvshow",
+            "world_1"
+          ],
+          "loss_dbs": [
+            "flight_2"
+          ],
+          "exact_McNemar_p": 0.004180908203125,
+          "db_cluster_ci95_pct": [
+            0.0,
+            3.2
+          ],
+          "fix_ids": [
+            "c2_sdev_0071",
+            "c2_sdev_0092",
+            "c2_sdev_0179",
+            "c2_sdev_0271",
+            "c2_sdev_0285",
+            "c2_sdev_0286",
+            "c2_sdev_0295",
+            "c2_sdev_0307",
+            "c2_sdev_0315",
+            "c2_sdev_0316",
+            "c2_sdev_0564",
+            "c2_sdev_0704",
+            "c2_sdev_0706",
+            "c2_sdev_0765"
+          ],
+          "reg_ids": [
+            "c2_sdev_0010",
+            "c2_sdev_0037"
+          ]
+        },
+        "blind_vs_s1": {
+          "fixes": 6,
+          "regressions": 0,
+          "net": 6,
+          "gain_dbs": [
+            "car_1",
+            "dog_kennels",
+            "museum_visit",
+            "tvshow"
+          ],
+          "loss_dbs": [],
+          "exact_McNemar_p": 0.03125,
+          "db_cluster_ci95_pct": [
+            0.13,
+            1.47
+          ],
+          "fix_ids": [
+            "c2_sdev_0179",
+            "c2_sdev_0271",
+            "c2_sdev_0295",
+            "c2_sdev_0316",
+            "c2_sdev_0564",
+            "c2_sdev_0765"
+          ],
+          "reg_ids": []
+        },
+        "vg9_vs_s1": {
+          "fixes": 16,
+          "regressions": 1,
+          "net": 15,
+          "gain_dbs": [
+            "car_1",
+            "concert_singer",
+            "dog_kennels",
+            "museum_visit",
+            "network_1",
+            "pets_1",
+            "student_transcripts_tracking",
+            "tvshow",
+            "world_1"
+          ],
+          "loss_dbs": [
+            "flight_2"
+          ],
+          "exact_McNemar_p": 0.000274658203125,
+          "db_cluster_ci95_pct": [
+            0.54,
+            3.44
+          ],
+          "fix_ids": [
+            "c2_sdev_0071",
+            "c2_sdev_0092",
+            "c2_sdev_0179",
+            "c2_sdev_0271",
+            "c2_sdev_0273",
+            "c2_sdev_0285",
+            "c2_sdev_0286",
+            "c2_sdev_0295",
+            "c2_sdev_0314",
+            "c2_sdev_0316",
+            "c2_sdev_0502",
+            "c2_sdev_0564",
+            "c2_sdev_0618",
+            "c2_sdev_0704",
+            "c2_sdev_0706",
+            "c2_sdev_0765"
+          ],
+          "reg_ids": [
+            "c2_sdev_0010"
+          ]
+        }
+      },
+      "coe_edit": {
+        "N": 781,
+        "base_ex": 553,
+        "stage1_ex": 556,
+        "naive_exec_empty_ex": 553,
+        "blind_same_subset_ex": 555,
+        "viewguard_v9_ex": 560,
+        "vg9_vs_naive": {
+          "fixes": 10,
+          "regressions": 3,
+          "net": 7,
+          "gain_dbs": [
+            "battle_death",
+            "car_1",
+            "concert_singer",
+            "flight_2",
+            "pets_1",
+            "world_1"
+          ],
+          "loss_dbs": [
+            "car_1",
+            "network_1",
+            "orchestra"
+          ],
+          "exact_McNemar_p": 0.09228515625,
+          "db_cluster_ci95_pct": [
+            -0.18,
+            2.46
+          ],
+          "fix_ids": [
+            "c2_sdev_0010",
+            "c2_sdev_0030",
+            "c2_sdev_0032",
+            "c2_sdev_0040",
+            "c2_sdev_0045",
+            "c2_sdev_0075",
+            "c2_sdev_0116",
+            "c2_sdev_0233",
+            "c2_sdev_0297",
+            "c2_sdev_0520"
+          ],
+          "reg_ids": [
+            "c2_sdev_0285",
+            "c2_sdev_0404",
+            "c2_sdev_0602"
+          ]
+        },
+        "vg9_vs_blind": {
+          "fixes": 6,
+          "regressions": 1,
+          "net": 5,
+          "gain_dbs": [
+            "car_1",
+            "dog_kennels",
+            "flight_2",
+            "pets_1"
+          ],
+          "loss_dbs": [
+            "employee_hire_evaluation"
+          ],
+          "exact_McNemar_p": 0.125,
+          "db_cluster_ci95_pct": [
+            -0.13,
+            1.35
+          ],
+          "fix_ids": [
+            "c2_sdev_0045",
+            "c2_sdev_0068",
+            "c2_sdev_0070",
+            "c2_sdev_0297",
+            "c2_sdev_0306",
+            "c2_sdev_0726"
+          ],
+          "reg_ids": [
+            "c2_sdev_0548"
+          ]
+        },
+        "naive_vs_base": {
+          "fixes": 4,
+          "regressions": 4,
+          "net": 0,
+          "gain_dbs": [
+            "car_1",
+            "dog_kennels",
+            "pets_1"
+          ],
+          "loss_dbs": [
+            "flight_2"
+          ],
+          "exact_McNemar_p": 1.0,
+          "db_cluster_ci95_pct": [
+            -1.43,
+            0.93
+          ],
+          "fix_ids": [
+            "c2_sdev_0068",
+            "c2_sdev_0285",
+            "c2_sdev_0306",
+            "c2_sdev_0726"
+          ],
+          "reg_ids": [
+            "c2_sdev_0010",
+            "c2_sdev_0030",
+            "c2_sdev_0032",
+            "c2_sdev_0045"
+          ]
+        },
+        "blind_vs_s1": {
+          "fixes": 2,
+          "regressions": 3,
+          "net": -1,
+          "gain_dbs": [
+            "employee_hire_evaluation",
+            "flight_2"
+          ],
+          "loss_dbs": [
+            "flight_2",
+            "network_1",
+            "pets_1"
+          ],
+          "exact_McNemar_p": 1.0,
+          "db_cluster_ci95_pct": [
+            -0.59,
+            0.32
+          ],
+          "fix_ids": [
+            "c2_sdev_0040",
+            "c2_sdev_0548"
+          ],
+          "reg_ids": [
+            "c2_sdev_0045",
+            "c2_sdev_0070",
+            "c2_sdev_0602"
+          ]
+        },
+        "vg9_vs_s1": {
+          "fixes": 5,
+          "regressions": 1,
+          "net": 4,
+          "gain_dbs": [
+            "car_1",
+            "dog_kennels",
+            "flight_2",
+            "pets_1"
+          ],
+          "loss_dbs": [
+            "network_1"
+          ],
+          "exact_McNemar_p": 0.21875,
+          "db_cluster_ci95_pct": [
+            -0.14,
+            1.1
+          ],
+          "fix_ids": [
+            "c2_sdev_0040",
+            "c2_sdev_0068",
+            "c2_sdev_0297",
+            "c2_sdev_0306",
+            "c2_sdev_0726"
+          ],
+          "reg_ids": [
+            "c2_sdev_0602"
+          ]
+        }
+      }
+    },
+    "c3": {
+      "one_shot": {
+        "N": 714,
+        "base_ex": 507,
+        "stage1_ex": 506,
+        "naive_exec_empty_ex": 515,
+        "blind_same_subset_ex": 509,
+        "viewguard_v9_ex": 515,
+        "vg9_vs_naive": {
+          "fixes": 4,
+          "regressions": 4,
+          "net": 0,
+          "gain_dbs": [
+            "battle_death",
+            "dog_kennels",
+            "museum_visit"
+          ],
+          "loss_dbs": [
+            "battle_death",
+            "course_teach",
+            "dog_kennels",
+            "wta_1"
+          ],
+          "exact_McNemar_p": 1.0,
+          "db_cluster_ci95_pct": [
+            -0.59,
+            0.58
+          ],
+          "fix_ids": [
+            "c3_cdev_0015",
+            "c3_cdev_0016",
+            "c3_cdev_0446",
+            "c3_cdev_0672"
+          ],
+          "reg_ids": [
+            "c3_cdev_0017",
+            "c3_cdev_0070",
+            "c3_cdev_0211",
+            "c3_cdev_0694"
+          ]
+        },
+        "vg9_vs_blind": {
+          "fixes": 7,
+          "regressions": 1,
+          "net": 6,
+          "gain_dbs": [
+            "battle_death",
+            "dog_kennels",
+            "student_transcripts_tracking",
+            "world_1"
+          ],
+          "loss_dbs": [
+            "course_teach"
+          ],
+          "exact_McNemar_p": 0.0703125,
+          "db_cluster_ci95_pct": [
+            -0.15,
+            1.98
+          ],
+          "fix_ids": [
+            "c3_cdev_0015",
+            "c3_cdev_0016",
+            "c3_cdev_0309",
+            "c3_cdev_0321",
+            "c3_cdev_0400",
+            "c3_cdev_0637",
+            "c3_cdev_0672"
+          ],
+          "reg_ids": [
+            "c3_cdev_0694"
+          ]
+        },
+        "naive_vs_base": {
+          "fixes": 8,
+          "regressions": 0,
+          "net": 8,
+          "gain_dbs": [
+            "battle_death",
+            "course_teach",
+            "museum_visit",
+            "network_1",
+            "student_transcripts_tracking",
+            "world_1"
+          ],
+          "loss_dbs": [],
+          "exact_McNemar_p": 0.0078125,
+          "db_cluster_ci95_pct": [
+            0.4,
+            2.08
+          ],
+          "fix_ids": [
+            "c3_cdev_0017",
+            "c3_cdev_0076",
+            "c3_cdev_0084",
+            "c3_cdev_0309",
+            "c3_cdev_0321",
+            "c3_cdev_0400",
+            "c3_cdev_0637",
+            "c3_cdev_0644"
+          ],
+          "reg_ids": []
+        },
+        "blind_vs_s1": {
+          "fixes": 3,
+          "regressions": 0,
+          "net": 3,
+          "gain_dbs": [
+            "course_teach",
+            "museum_visit",
+            "network_1"
+          ],
+          "loss_dbs": [],
+          "exact_McNemar_p": 0.25,
+          "db_cluster_ci95_pct": [
+            0.0,
+            1.0
+          ],
+          "fix_ids": [
+            "c3_cdev_0076",
+            "c3_cdev_0084",
+            "c3_cdev_0644"
+          ],
+          "reg_ids": []
+        },
+        "vg9_vs_s1": {
+          "fixes": 10,
+          "regressions": 1,
+          "net": 9,
+          "gain_dbs": [
+            "battle_death",
+            "course_teach",
+            "dog_kennels",
+            "museum_visit",
+            "network_1",
+            "student_transcripts_tracking",
+            "world_1"
+          ],
+          "loss_dbs": [
+            "course_teach"
+          ],
+          "exact_McNemar_p": 0.01171875,
+          "db_cluster_ci95_pct": [
+            0.43,
+            2.42
+          ],
+          "fix_ids": [
+            "c3_cdev_0015",
+            "c3_cdev_0016",
+            "c3_cdev_0076",
+            "c3_cdev_0084",
+            "c3_cdev_0309",
+            "c3_cdev_0321",
+            "c3_cdev_0400",
+            "c3_cdev_0637",
+            "c3_cdev_0644",
+            "c3_cdev_0672"
+          ],
+          "reg_ids": [
+            "c3_cdev_0694"
+          ]
+        }
+      },
+      "mtsql_selfcheck": {
+        "N": 714,
+        "base_ex": 515,
+        "stage1_ex": 514,
+        "naive_exec_empty_ex": 517,
+        "blind_same_subset_ex": 515,
+        "viewguard_v9_ex": 517,
+        "vg9_vs_naive": {
+          "fixes": 4,
+          "regressions": 4,
+          "net": 0,
+          "gain_dbs": [
+            "battle_death",
+            "museum_visit",
+            "world_1"
+          ],
+          "loss_dbs": [
+            "battle_death",
+            "dog_kennels",
+            "world_1",
+            "wta_1"
+          ],
+          "exact_McNemar_p": 1.0,
+          "db_cluster_ci95_pct": [
+            -0.53,
+            0.62
+          ],
+          "fix_ids": [
+            "c3_cdev_0016",
+            "c3_cdev_0173",
+            "c3_cdev_0309",
+            "c3_cdev_0446"
+          ],
+          "reg_ids": [
+            "c3_cdev_0017",
+            "c3_cdev_0070",
+            "c3_cdev_0211",
+            "c3_cdev_0397"
+          ]
+        },
+        "vg9_vs_blind": {
+          "fixes": 3,
+          "regressions": 1,
+          "net": 2,
+          "gain_dbs": [
+            "battle_death",
+            "student_transcripts_tracking",
+            "world_1"
+          ],
+          "loss_dbs": [
+            "world_1"
+          ],
+          "exact_McNemar_p": 0.625,
+          "db_cluster_ci95_pct": [
+            0.0,
+            0.73
+          ],
+          "fix_ids": [
+            "c3_cdev_0016",
+            "c3_cdev_0173",
+            "c3_cdev_0637"
+          ],
+          "reg_ids": [
+            "c3_cdev_0397"
+          ]
+        },
+        "naive_vs_base": {
+          "fixes": 2,
+          "regressions": 0,
+          "net": 2,
+          "gain_dbs": [
+            "battle_death",
+            "student_transcripts_tracking"
+          ],
+          "loss_dbs": [],
+          "exact_McNemar_p": 0.5,
+          "db_cluster_ci95_pct": [
+            0.0,
+            0.73
+          ],
+          "fix_ids": [
+            "c3_cdev_0017",
+            "c3_cdev_0637"
+          ],
+          "reg_ids": []
+        },
+        "blind_vs_s1": {
+          "fixes": 1,
+          "regressions": 0,
+          "net": 1,
+          "gain_dbs": [
+            "battle_death"
+          ],
+          "loss_dbs": [],
+          "exact_McNemar_p": 1.0,
+          "db_cluster_ci95_pct": [
+            0.0,
+            0.51
+          ],
+          "fix_ids": [
+            "c3_cdev_0309"
+          ],
+          "reg_ids": []
+        },
+        "vg9_vs_s1": {
+          "fixes": 4,
+          "regressions": 1,
+          "net": 3,
+          "gain_dbs": [
+            "battle_death",
+            "student_transcripts_tracking",
+            "world_1"
+          ],
+          "loss_dbs": [
+            "world_1"
+          ],
+          "exact_McNemar_p": 0.375,
+          "db_cluster_ci95_pct": [
+            0.0,
+            1.2
+          ],
+          "fix_ids": [
+            "c3_cdev_0016",
+            "c3_cdev_0173",
+            "c3_cdev_0309",
+            "c3_cdev_0637"
+          ],
+          "reg_ids": [
+            "c3_cdev_0397"
+          ]
+        }
+      },
+      "cqr_rewrite": {
+        "N": 714,
+        "base_ex": 435,
+        "stage1_ex": 433,
+        "naive_exec_empty_ex": 458,
+        "blind_same_subset_ex": 437,
+        "viewguard_v9_ex": 456,
+        "vg9_vs_naive": {
+          "fixes": 7,
+          "regressions": 9,
+          "net": -2,
+          "gain_dbs": [
+            "battle_death",
+            "car_1",
+            "student_transcripts_tracking"
+          ],
+          "loss_dbs": [
+            "battle_death",
+            "car_1",
+            "dog_kennels",
+            "flight_2",
+            "pets_1",
+            "world_1",
+            "wta_1"
+          ],
+          "exact_McNemar_p": 0.803619384765625,
+          "db_cluster_ci95_pct": [
+            -1.09,
+            0.58
+          ],
+          "fix_ids": [
+            "c3_cdev_0016",
+            "c3_cdev_0037",
+            "c3_cdev_0538",
+            "c3_cdev_0624",
+            "c3_cdev_0696",
+            "c3_cdev_0698",
+            "c3_cdev_0703"
+          ],
+          "reg_ids": [
+            "c3_cdev_0070",
+            "c3_cdev_0210",
+            "c3_cdev_0211",
+            "c3_cdev_0228",
+            "c3_cdev_0311",
+            "c3_cdev_0397",
+            "c3_cdev_0458",
+            "c3_cdev_0544",
+            "c3_cdev_0621"
+          ]
+        },
+        "vg9_vs_blind": {
+          "fixes": 20,
+          "regressions": 1,
+          "net": 19,
+          "gain_dbs": [
+            "battle_death",
+            "car_1",
+            "course_teach",
+            "network_1",
+            "pets_1",
+            "student_transcripts_tracking"
+          ],
+          "loss_dbs": [
+            "world_1"
+          ],
+          "exact_McNemar_p": 2.09808349609375e-05,
+          "db_cluster_ci95_pct": [
+            0.37,
+            5.62
+          ],
+          "fix_ids": [
+            "c3_cdev_0015",
+            "c3_cdev_0016",
+            "c3_cdev_0017",
+            "c3_cdev_0037",
+            "c3_cdev_0100",
+            "c3_cdev_0208",
+            "c3_cdev_0309",
+            "c3_cdev_0312",
+            "c3_cdev_0334",
+            "c3_cdev_0335",
+            "c3_cdev_0414",
+            "c3_cdev_0460",
+            "c3_cdev_0538",
+            "c3_cdev_0606",
+            "c3_cdev_0624",
+            "c3_cdev_0637",
+            "c3_cdev_0695",
+            "c3_cdev_0696",
+            "c3_cdev_0697",
+            "c3_cdev_0703"
+          ],
+          "reg_ids": [
+            "c3_cdev_0397"
+          ]
+        },
+        "naive_vs_base": {
+          "fixes": 23,
+          "regressions": 0,
+          "net": 23,
+          "gain_dbs": [
+            "battle_death",
+            "car_1",
+            "course_teach",
+            "flight_2",
+            "network_1",
+            "pets_1",
+            "student_transcripts_tracking",
+            "world_1"
+          ],
+          "loss_dbs": [],
+          "exact_McNemar_p": 2.384185791015625e-07,
+          "db_cluster_ci95_pct": [
+            1.15,
+            5.87
+          ],
+          "fix_ids": [
+            "c3_cdev_0015",
+            "c3_cdev_0017",
+            "c3_cdev_0100",
+            "c3_cdev_0208",
+            "c3_cdev_0210",
+            "c3_cdev_0228",
+            "c3_cdev_0258",
+            "c3_cdev_0309",
+            "c3_cdev_0311",
+            "c3_cdev_0312",
+            "c3_cdev_0334",
+            "c3_cdev_0335",
+            "c3_cdev_0414",
+            "c3_cdev_0458",
+            "c3_cdev_0460",
+            "c3_cdev_0544",
+            "c3_cdev_0606",
+            "c3_cdev_0607",
+            "c3_cdev_0621",
+            "c3_cdev_0623",
+            "c3_cdev_0637",
+            "c3_cdev_0695",
+            "c3_cdev_0697"
+          ],
+          "reg_ids": []
+        },
+        "blind_vs_s1": {
+          "fixes": 4,
+          "regressions": 0,
+          "net": 4,
+          "gain_dbs": [
+            "car_1",
+            "network_1",
+            "student_transcripts_tracking",
+            "world_1"
+          ],
+          "loss_dbs": [],
+          "exact_McNemar_p": 0.125,
+          "db_cluster_ci95_pct": [
+            0.15,
+            0.94
+          ],
+          "fix_ids": [
+            "c3_cdev_0258",
+            "c3_cdev_0607",
+            "c3_cdev_0623",
+            "c3_cdev_0698"
+          ],
+          "reg_ids": []
+        },
+        "vg9_vs_s1": {
+          "fixes": 24,
+          "regressions": 1,
+          "net": 23,
+          "gain_dbs": [
+            "battle_death",
+            "car_1",
+            "course_teach",
+            "network_1",
+            "pets_1",
+            "student_transcripts_tracking",
+            "world_1"
+          ],
+          "loss_dbs": [
+            "world_1"
+          ],
+          "exact_McNemar_p": 1.5497207641601562e-06,
+          "db_cluster_ci95_pct": [
+            0.75,
+            6.28
+          ],
+          "fix_ids": [
+            "c3_cdev_0015",
+            "c3_cdev_0016",
+            "c3_cdev_0017",
+            "c3_cdev_0037",
+            "c3_cdev_0100",
+            "c3_cdev_0208",
+            "c3_cdev_0258",
+            "c3_cdev_0309",
+            "c3_cdev_0312",
+            "c3_cdev_0334",
+            "c3_cdev_0335",
+            "c3_cdev_0414",
+            "c3_cdev_0460",
+            "c3_cdev_0538",
+            "c3_cdev_0606",
+            "c3_cdev_0607",
+            "c3_cdev_0623",
+            "c3_cdev_0624",
+            "c3_cdev_0637",
+            "c3_cdev_0695",
+            "c3_cdev_0696",
+            "c3_cdev_0697",
+            "c3_cdev_0698",
+            "c3_cdev_0703"
+          ],
+          "reg_ids": [
+            "c3_cdev_0397"
+          ]
+        }
+      },
+      "coe_edit": {
+        "N": 714,
+        "base_ex": 500,
+        "stage1_ex": 498,
+        "naive_exec_empty_ex": 508,
+        "blind_same_subset_ex": 503,
+        "viewguard_v9_ex": 506,
+        "vg9_vs_naive": {
+          "fixes": 4,
+          "regressions": 6,
+          "net": -2,
+          "gain_dbs": [
+            "car_1",
+            "cre_Doc_Template_Mgt",
+            "flight_2",
+            "museum_visit"
+          ],
+          "loss_dbs": [
+            "battle_death",
+            "dog_kennels",
+            "pets_1",
+            "world_1",
+            "wta_1"
+          ],
+          "exact_McNemar_p": 0.75390625,
+          "db_cluster_ci95_pct": [
+            -1.28,
+            0.66
+          ],
+          "fix_ids": [
+            "c3_cdev_0038",
+            "c3_cdev_0205",
+            "c3_cdev_0557",
+            "c3_cdev_0651"
+          ],
+          "reg_ids": [
+            "c3_cdev_0016",
+            "c3_cdev_0017",
+            "c3_cdev_0070",
+            "c3_cdev_0211",
+            "c3_cdev_0397",
+            "c3_cdev_0440"
+          ]
+        },
+        "vg9_vs_blind": {
+          "fixes": 5,
+          "regressions": 2,
+          "net": 3,
+          "gain_dbs": [
+            "battle_death",
+            "car_1",
+            "cre_Doc_Template_Mgt",
+            "student_transcripts_tracking",
+            "world_1"
+          ],
+          "loss_dbs": [
+            "voter_1",
+            "world_1"
+          ],
+          "exact_McNemar_p": 0.453125,
+          "db_cluster_ci95_pct": [
+            -0.17,
+            0.99
+          ],
+          "fix_ids": [
+            "c3_cdev_0038",
+            "c3_cdev_0309",
+            "c3_cdev_0400",
+            "c3_cdev_0557",
+            "c3_cdev_0637"
+          ],
+          "reg_ids": [
+            "c3_cdev_0397",
+            "c3_cdev_0416"
+          ]
+        },
+        "naive_vs_base": {
+          "fixes": 8,
+          "regressions": 0,
+          "net": 8,
+          "gain_dbs": [
+            "battle_death",
+            "cre_Doc_Template_Mgt",
+            "flight_2",
+            "pets_1",
+            "student_transcripts_tracking",
+            "world_1"
+          ],
+          "loss_dbs": [],
+          "exact_McNemar_p": 0.0078125,
+          "db_cluster_ci95_pct": [
+            0.34,
+            2.26
+          ],
+          "fix_ids": [
+            "c3_cdev_0016",
+            "c3_cdev_0017",
+            "c3_cdev_0273",
+            "c3_cdev_0290",
+            "c3_cdev_0309",
+            "c3_cdev_0400",
+            "c3_cdev_0440",
+            "c3_cdev_0637"
+          ],
+          "reg_ids": []
+        },
+        "blind_vs_s1": {
+          "fixes": 5,
+          "regressions": 0,
+          "net": 5,
+          "gain_dbs": [
+            "cre_Doc_Template_Mgt",
+            "flight_2",
+            "museum_visit",
+            "voter_1"
+          ],
+          "loss_dbs": [],
+          "exact_McNemar_p": 0.0625,
+          "db_cluster_ci95_pct": [
+            0.13,
+            1.58
+          ],
+          "fix_ids": [
+            "c3_cdev_0205",
+            "c3_cdev_0273",
+            "c3_cdev_0290",
+            "c3_cdev_0416",
+            "c3_cdev_0651"
+          ],
+          "reg_ids": []
+        },
+        "vg9_vs_s1": {
+          "fixes": 9,
+          "regressions": 1,
+          "net": 8,
+          "gain_dbs": [
+            "battle_death",
+            "car_1",
+            "cre_Doc_Template_Mgt",
+            "flight_2",
+            "museum_visit",
+            "student_transcripts_tracking",
+            "world_1"
+          ],
+          "loss_dbs": [
+            "world_1"
+          ],
+          "exact_McNemar_p": 0.021484375,
+          "db_cluster_ci95_pct": [
+            0.37,
+            2.06
+          ],
+          "fix_ids": [
+            "c3_cdev_0038",
+            "c3_cdev_0205",
+            "c3_cdev_0273",
+            "c3_cdev_0290",
+            "c3_cdev_0309",
+            "c3_cdev_0400",
+            "c3_cdev_0557",
+            "c3_cdev_0637",
+            "c3_cdev_0651"
+          ],
+          "reg_ids": [
+            "c3_cdev_0397"
+          ]
+        }
+      }
+    }
+  }
+}

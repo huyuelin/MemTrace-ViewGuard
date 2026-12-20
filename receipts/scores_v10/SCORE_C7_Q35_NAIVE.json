@@ -1,0 +1,141 @@
+{
+  "utc": "2026-11-27T18:55:24.374723+00:00",
+  "N": 300,
+  "DBs": 17,
+  "pipelines": {
+    "one_shot": {
+      "N": 300,
+      "base_exact": 278,
+      "naive_exact": 279,
+      "naive_calls": 8,
+      "base_tokens": 239625,
+      "extra_tokens": 7981,
+      "total_tokens": 247606,
+      "paired": {
+        "fixes": 1,
+        "regressions": 0,
+        "net": 1,
+        "gain_dbs": [
+          "computer_student"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          0.0,
+          1.03
+        ],
+        "fix_ids": [
+          "v10bird_110"
+        ],
+        "reg_ids": []
+      },
+      "stratified": {
+        "chain_additive_proj": {
+          "N": 40,
+          "base_exact": 39,
+          "naive_exact": 40,
+          "fixes": 1,
+          "regs": 0,
+          "net": 1
+        },
+        "chain_refinement": {
+          "N": 80,
+          "base_exact": 79,
+          "naive_exact": 79,
+          "fixes": 0,
+          "regs": 0,
+          "net": 0
+        },
+        "intent_drift_replacement": {
+          "N": 60,
+          "base_exact": 57,
+          "naive_exact": 57,
+          "fixes": 0,
+          "regs": 0,
+          "net": 0
+        },
+        "intent_drift_retraction": {
+          "N": 60,
+          "base_exact": 58,
+          "naive_exact": 58,
+          "fixes": 0,
+          "regs": 0,
+          "net": 0
+        },
+        "intent_drift_topic_switch": {
+          "N": 60,
+          "base_exact": 45,
+          "naive_exact": 45,
+          "fixes": 0,
+          "regs": 0,
+          "net": 0
+        }
+      }
+    },
+    "mtsql_selfcheck": {
+      "N": 300,
+      "base_exact": 272,
+      "naive_exact": 272,
+      "naive_calls": 6,
+      "base_tokens": 572740,
+      "extra_tokens": 6850,
+      "total_tokens": 579590,
+      "paired": {
+        "fixes": 0,
+        "regressions": 0,
+        "net": 0,
+        "gain_dbs": [],
+        "loss_dbs": [],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          0.0,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": []
+      },
+      "stratified": {
+        "chain_additive_proj": {
+          "N": 40,
+          "base_exact": 39,
+          "naive_exact": 39,
+          "fixes": 0,
+          "regs": 0,
+          "net": 0
+        },
+        "chain_refinement": {
+          "N": 80,
+          "base_exact": 78,
+          "naive_exact": 78,
+          "fixes": 0,
+          "regs": 0,
+          "net": 0
+        },
+        "intent_drift_replacement": {
+          "N": 60,
+          "base_exact": 55,
+          "naive_exact": 55,
+          "fixes": 0,
+          "regs": 0,
+          "net": 0
+        },
+        "intent_drift_retraction": {
+          "N": 60,
+          "base_exact": 55,
+          "naive_exact": 55,
+          "fixes": 0,
+          "regs": 0,
+          "net": 0
+        },
+        "intent_drift_topic_switch": {
+          "N": 60,
+          "base_exact": 45,
+          "naive_exact": 45,
+          "fixes": 0,
+          "regs": 0,
+          "net": 0
+        }
+      }
+    }
+  }
+}

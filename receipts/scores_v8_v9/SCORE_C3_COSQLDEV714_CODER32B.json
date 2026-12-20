@@ -1,0 +1,341 @@
+{
+  "utc": "2026-11-27T16:08:29.967805+00:00",
+  "guard_v8_frozen_sha256": "86b03eb2cbcd1ddf211ad7949f11c3335a7be3bcd835c31914e15bf75e860c20",
+  "N": 714,
+  "DBs": 20,
+  "testsuite_perturbed_instances": 3,
+  "pipelines": {
+    "mtsql_selfcheck": {
+      "N": 714,
+      "base_exact": 479,
+      "carry_exact": 478,
+      "guard_primary_exact": 477,
+      "guard_policy_exact": 477,
+      "base_col_ins": 490,
+      "guard_primary_col_ins": 488,
+      "base_testsuite": 472,
+      "guard_primary_testsuite": 470,
+      "guard_policy_testsuite": 470,
+      "base_submitted": 712,
+      "guard_submitted": 712,
+      "runtime_rejected": 0,
+      "denominators": {
+        "all": 714,
+        "supported_fragment": 670,
+        "explicit_obligation": 648,
+        "edited": 3
+      },
+      "guard_cpu_seconds": 0.3652,
+      "cost": {
+        "calls": 1428,
+        "input_tokens": 1142200,
+        "output_tokens": 43869,
+        "gpu_seconds": 744.8
+      },
+      "paired_vs_base": {
+        "fixes": 0,
+        "regressions": 2,
+        "net": -2,
+        "gain_dbs": [],
+        "loss_dbs": [
+          "dog_kennels",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 0.5,
+        "db_cluster_ci95_pct": [
+          -0.67,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": [
+          "cdev_0070",
+          "cdev_0211"
+        ]
+      },
+      "paired_policy_vs_base": {
+        "fixes": 0,
+        "regressions": 2,
+        "net": -2,
+        "gain_dbs": [],
+        "loss_dbs": [
+          "dog_kennels",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 0.5,
+        "db_cluster_ci95_pct": [
+          -0.67,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": [
+          "cdev_0070",
+          "cdev_0211"
+        ]
+      },
+      "paired_carry_vs_base": {
+        "fixes": 0,
+        "regressions": 1,
+        "net": -1,
+        "gain_dbs": [],
+        "loss_dbs": [
+          "dog_kennels"
+        ],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          -0.43,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": [
+          "cdev_0211"
+        ]
+      },
+      "paired_guard_vs_carry": {
+        "fixes": 0,
+        "regressions": 1,
+        "net": -1,
+        "gain_dbs": [],
+        "loss_dbs": [
+          "wta_1"
+        ],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          -0.47,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": [
+          "cdev_0070"
+        ]
+      },
+      "paired_testsuite": {
+        "fixes": 0,
+        "regressions": 2,
+        "net": -2,
+        "gain_dbs": [],
+        "loss_dbs": [
+          "dog_kennels",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 0.5,
+        "db_cluster_ci95_pct": [
+          -0.67,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": [
+          "cdev_0070",
+          "cdev_0211"
+        ]
+      },
+      "paired_col_ins": {
+        "fixes": 0,
+        "regressions": 2,
+        "net": -2,
+        "gain_dbs": [],
+        "loss_dbs": [
+          "dog_kennels",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 0.5,
+        "db_cluster_ci95_pct": [
+          -0.67,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": [
+          "cdev_0070",
+          "cdev_0211"
+        ]
+      },
+      "per_contract": {
+        "AddProj:schema_certified": {
+          "total": 1,
+          "fixes": 0,
+          "regressions": 1
+        },
+        "ViewContain:agg_to_detail_unfold": {
+          "total": 1,
+          "fixes": 0,
+          "regressions": 1
+        },
+        "ViewContain:frame_edge": {
+          "total": 1,
+          "fixes": 0,
+          "regressions": 0
+        }
+      }
+    },
+    "one_shot": {
+      "N": 714,
+      "base_exact": 474,
+      "carry_exact": 473,
+      "guard_primary_exact": 471,
+      "guard_policy_exact": 471,
+      "base_col_ins": 484,
+      "guard_primary_col_ins": 481,
+      "base_testsuite": 467,
+      "guard_primary_testsuite": 464,
+      "guard_policy_testsuite": 464,
+      "base_submitted": 706,
+      "guard_submitted": 706,
+      "runtime_rejected": 0,
+      "denominators": {
+        "all": 714,
+        "supported_fragment": 670,
+        "explicit_obligation": 648,
+        "edited": 4
+      },
+      "guard_cpu_seconds": 0.3716,
+      "cost": {
+        "calls": 714,
+        "input_tokens": 475444,
+        "output_tokens": 23430,
+        "gpu_seconds": 359.7
+      },
+      "paired_vs_base": {
+        "fixes": 0,
+        "regressions": 3,
+        "net": -3,
+        "gain_dbs": [],
+        "loss_dbs": [
+          "dog_kennels",
+          "pets_1",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 0.25,
+        "db_cluster_ci95_pct": [
+          -0.9,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": [
+          "cdev_0070",
+          "cdev_0211",
+          "cdev_0689"
+        ]
+      },
+      "paired_policy_vs_base": {
+        "fixes": 0,
+        "regressions": 3,
+        "net": -3,
+        "gain_dbs": [],
+        "loss_dbs": [
+          "dog_kennels",
+          "pets_1",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 0.25,
+        "db_cluster_ci95_pct": [
+          -0.9,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": [
+          "cdev_0070",
+          "cdev_0211",
+          "cdev_0689"
+        ]
+      },
+      "paired_carry_vs_base": {
+        "fixes": 0,
+        "regressions": 1,
+        "net": -1,
+        "gain_dbs": [],
+        "loss_dbs": [
+          "dog_kennels"
+        ],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          -0.43,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": [
+          "cdev_0211"
+        ]
+      },
+      "paired_guard_vs_carry": {
+        "fixes": 0,
+        "regressions": 2,
+        "net": -2,
+        "gain_dbs": [],
+        "loss_dbs": [
+          "pets_1",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 0.5,
+        "db_cluster_ci95_pct": [
+          -0.73,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": [
+          "cdev_0070",
+          "cdev_0689"
+        ]
+      },
+      "paired_testsuite": {
+        "fixes": 0,
+        "regressions": 3,
+        "net": -3,
+        "gain_dbs": [],
+        "loss_dbs": [
+          "dog_kennels",
+          "pets_1",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 0.25,
+        "db_cluster_ci95_pct": [
+          -0.9,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": [
+          "cdev_0070",
+          "cdev_0211",
+          "cdev_0689"
+        ]
+      },
+      "paired_col_ins": {
+        "fixes": 0,
+        "regressions": 3,
+        "net": -3,
+        "gain_dbs": [],
+        "loss_dbs": [
+          "dog_kennels",
+          "pets_1",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 0.25,
+        "db_cluster_ci95_pct": [
+          -0.9,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": [
+          "cdev_0070",
+          "cdev_0211",
+          "cdev_0689"
+        ]
+      },
+      "per_contract": {
+        "AddProj:schema_certified": {
+          "total": 1,
+          "fixes": 0,
+          "regressions": 1
+        },
+        "ViewContain:agg_to_detail_unfold": {
+          "total": 1,
+          "fixes": 0,
+          "regressions": 1
+        },
+        "ViewContain:frame_edge": {
+          "total": 2,
+          "fixes": 0,
+          "regressions": 1
+        }
+      }
+    }
+  }
+}

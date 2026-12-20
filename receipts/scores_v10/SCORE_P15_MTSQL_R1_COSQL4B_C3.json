@@ -1,0 +1,61 @@
+{
+  "utc": "2026-11-27T18:38:15.659540+00:00",
+  "N": 714,
+  "DBs": 20,
+  "pipelines": {
+    "mtsql_r1_turn1": {
+      "N": 714,
+      "base_exact": 490,
+      "base_exact_pct": 68.63,
+      "base_testsuite": 483,
+      "base_col_ins": 501,
+      "exec_valid": 688,
+      "truncated_count": 49,
+      "total_tokens": 788035,
+      "v10_stage1_exact": 490,
+      "v10_stage1_edits": 0,
+      "v10_stage1_paired": {
+        "fixes": 0,
+        "regressions": 0,
+        "net": 0,
+        "gain_dbs": [],
+        "loss_dbs": [],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          0.0,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": []
+      },
+      "v10_stage2_flagged": 81
+    },
+    "mtsql_r1_2step": {
+      "N": 714,
+      "base_exact": 501,
+      "base_exact_pct": 70.17,
+      "base_testsuite": 494,
+      "base_col_ins": 512,
+      "exec_valid": 704,
+      "truncated_count": 7,
+      "total_tokens": 1605549,
+      "v10_stage1_exact": 501,
+      "v10_stage1_edits": 0,
+      "v10_stage1_paired": {
+        "fixes": 0,
+        "regressions": 0,
+        "net": 0,
+        "gain_dbs": [],
+        "loss_dbs": [],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          0.0,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": []
+      },
+      "v10_stage2_flagged": 66
+    }
+  }
+}

@@ -1,0 +1,359 @@
+{
+  "utc": "2026-11-27T16:00:51.179958+00:00",
+  "N": 356,
+  "DBs": 30,
+  "probe_seconds": 0.8742,
+  "pipelines": {
+    "mtsql_selfcheck": {
+      "N": 356,
+      "base_exact": 257,
+      "stage1_exact": 258,
+      "viewguard_exact": 260,
+      "base_testsuite": 256,
+      "viewguard_testsuite": 259,
+      "base_col_ins": 268,
+      "viewguard_col_ins": 271,
+      "avg_llm_calls": 2.056,
+      "witness_trigger_rate_pct": 5.62,
+      "stage1_edits": 3,
+      "stage3_edits": 9,
+      "runtime_rejected": 0,
+      "base_tokens": 624120,
+      "extra_witness_tokens": 22143,
+      "total_tokens": 646263,
+      "paired_stage1_vs_base": {
+        "fixes": 2,
+        "regressions": 1,
+        "net": 1,
+        "gain_dbs": [
+          "local_govt_and_lot",
+          "product_catalog"
+        ],
+        "loss_dbs": [
+          "station_weather"
+        ],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          -0.57,
+          1.15
+        ],
+        "fix_ids": [
+          "v8c1_046",
+          "v8c1_076"
+        ],
+        "reg_ids": [
+          "v8c1_140"
+        ]
+      },
+      "paired_stage3_vs_stage1": {
+        "fixes": 2,
+        "regressions": 0,
+        "net": 2,
+        "gain_dbs": [
+          "flight_company",
+          "wedding"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 0.5,
+        "db_cluster_ci95_pct": [
+          0.0,
+          1.4
+        ],
+        "fix_ids": [
+          "v8c1_176",
+          "v8c1_219"
+        ],
+        "reg_ids": []
+      },
+      "paired_viewguard_vs_base": {
+        "fixes": 4,
+        "regressions": 1,
+        "net": 3,
+        "gain_dbs": [
+          "flight_company",
+          "local_govt_and_lot",
+          "product_catalog",
+          "wedding"
+        ],
+        "loss_dbs": [
+          "station_weather"
+        ],
+        "exact_McNemar_p": 0.375,
+        "db_cluster_ci95_pct": [
+          -0.28,
+          1.99
+        ],
+        "fix_ids": [
+          "v8c1_046",
+          "v8c1_076",
+          "v8c1_176",
+          "v8c1_219"
+        ],
+        "reg_ids": [
+          "v8c1_140"
+        ]
+      },
+      "paired_testsuite": {
+        "fixes": 5,
+        "regressions": 2,
+        "net": 3,
+        "gain_dbs": [
+          "flight_company",
+          "local_govt_and_lot",
+          "product_catalog",
+          "store_1",
+          "wedding"
+        ],
+        "loss_dbs": [
+          "party_people",
+          "station_weather"
+        ],
+        "exact_McNemar_p": 0.453125,
+        "db_cluster_ci95_pct": [
+          -0.56,
+          2.25
+        ],
+        "fix_ids": [
+          "v8c1_046",
+          "v8c1_076",
+          "v8c1_139",
+          "v8c1_176",
+          "v8c1_219"
+        ],
+        "reg_ids": [
+          "v8c1_140",
+          "v8c1_345"
+        ]
+      },
+      "paired_col_ins": {
+        "fixes": 4,
+        "regressions": 1,
+        "net": 3,
+        "gain_dbs": [
+          "flight_company",
+          "local_govt_and_lot",
+          "product_catalog",
+          "wedding"
+        ],
+        "loss_dbs": [
+          "station_weather"
+        ],
+        "exact_McNemar_p": 0.375,
+        "db_cluster_ci95_pct": [
+          -0.28,
+          1.99
+        ],
+        "fix_ids": [
+          "v8c1_046",
+          "v8c1_076",
+          "v8c1_176",
+          "v8c1_219"
+        ],
+        "reg_ids": [
+          "v8c1_140"
+        ]
+      },
+      "per_witness_stage3": {
+        "DISJOINT_BASE_TABLES": {
+          "flagged": 6,
+          "fixes": 1,
+          "regs": 0
+        },
+        "EMPTY_COLLAPSE": {
+          "flagged": 10,
+          "fixes": 1,
+          "regs": 0
+        },
+        "SCALAR_AGG_COLLAPSE": {
+          "flagged": 2,
+          "fixes": 0,
+          "regs": 0
+        },
+        "SETOP_COMPOSITION_WITNESS": {
+          "flagged": 2,
+          "fixes": 0,
+          "regs": 0
+        }
+      }
+    },
+    "one_shot": {
+      "N": 356,
+      "base_exact": 256,
+      "stage1_exact": 257,
+      "viewguard_exact": 260,
+      "base_testsuite": 255,
+      "viewguard_testsuite": 259,
+      "base_col_ins": 267,
+      "viewguard_col_ins": 271,
+      "avg_llm_calls": 1.065,
+      "witness_trigger_rate_pct": 6.46,
+      "stage1_edits": 3,
+      "stage3_edits": 12,
+      "runtime_rejected": 0,
+      "base_tokens": 261249,
+      "extra_witness_tokens": 25307,
+      "total_tokens": 286556,
+      "paired_stage1_vs_base": {
+        "fixes": 2,
+        "regressions": 1,
+        "net": 1,
+        "gain_dbs": [
+          "local_govt_and_lot",
+          "product_catalog"
+        ],
+        "loss_dbs": [
+          "station_weather"
+        ],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          -0.57,
+          1.15
+        ],
+        "fix_ids": [
+          "v8c1_046",
+          "v8c1_076"
+        ],
+        "reg_ids": [
+          "v8c1_140"
+        ]
+      },
+      "paired_stage3_vs_stage1": {
+        "fixes": 3,
+        "regressions": 0,
+        "net": 3,
+        "gain_dbs": [
+          "flight_company",
+          "store_1",
+          "wedding"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 0.25,
+        "db_cluster_ci95_pct": [
+          0.0,
+          1.94
+        ],
+        "fix_ids": [
+          "v8c1_132",
+          "v8c1_176",
+          "v8c1_219"
+        ],
+        "reg_ids": []
+      },
+      "paired_viewguard_vs_base": {
+        "fixes": 5,
+        "regressions": 1,
+        "net": 4,
+        "gain_dbs": [
+          "flight_company",
+          "local_govt_and_lot",
+          "product_catalog",
+          "store_1",
+          "wedding"
+        ],
+        "loss_dbs": [
+          "station_weather"
+        ],
+        "exact_McNemar_p": 0.21875,
+        "db_cluster_ci95_pct": [
+          0.0,
+          2.5
+        ],
+        "fix_ids": [
+          "v8c1_046",
+          "v8c1_076",
+          "v8c1_132",
+          "v8c1_176",
+          "v8c1_219"
+        ],
+        "reg_ids": [
+          "v8c1_140"
+        ]
+      },
+      "paired_testsuite": {
+        "fixes": 6,
+        "regressions": 2,
+        "net": 4,
+        "gain_dbs": [
+          "flight_company",
+          "local_govt_and_lot",
+          "product_catalog",
+          "store_1",
+          "wedding"
+        ],
+        "loss_dbs": [
+          "party_people",
+          "station_weather"
+        ],
+        "exact_McNemar_p": 0.2890625,
+        "db_cluster_ci95_pct": [
+          -0.56,
+          3.06
+        ],
+        "fix_ids": [
+          "v8c1_046",
+          "v8c1_076",
+          "v8c1_132",
+          "v8c1_139",
+          "v8c1_176",
+          "v8c1_219"
+        ],
+        "reg_ids": [
+          "v8c1_140",
+          "v8c1_345"
+        ]
+      },
+      "paired_col_ins": {
+        "fixes": 5,
+        "regressions": 1,
+        "net": 4,
+        "gain_dbs": [
+          "flight_company",
+          "local_govt_and_lot",
+          "product_catalog",
+          "store_1",
+          "wedding"
+        ],
+        "loss_dbs": [
+          "station_weather"
+        ],
+        "exact_McNemar_p": 0.21875,
+        "db_cluster_ci95_pct": [
+          0.0,
+          2.5
+        ],
+        "fix_ids": [
+          "v8c1_046",
+          "v8c1_076",
+          "v8c1_132",
+          "v8c1_176",
+          "v8c1_219"
+        ],
+        "reg_ids": [
+          "v8c1_140"
+        ]
+      },
+      "per_witness_stage3": {
+        "DISJOINT_BASE_TABLES": {
+          "flagged": 7,
+          "fixes": 2,
+          "regs": 0
+        },
+        "EMPTY_COLLAPSE": {
+          "flagged": 13,
+          "fixes": 2,
+          "regs": 0
+        },
+        "SCALAR_AGG_COLLAPSE": {
+          "flagged": 2,
+          "fixes": 0,
+          "regs": 0
+        },
+        "SETOP_COMPOSITION_WITNESS": {
+          "flagged": 2,
+          "fixes": 0,
+          "regs": 0
+        }
+      }
+    }
+  }
+}

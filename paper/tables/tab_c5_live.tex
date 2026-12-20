@@ -1,0 +1,18 @@
+\begin{table}[t]
+\caption{Live predicted-history evaluation (\vgnine, \model) across all 422 official \cSParC\ Dev conversations (1,203 turns, zero teacher forcing). We show raw numerators/denominators for \texttt{prev\_ok} and \texttt{prev\_err} to avoid denominator-shift misinterpretation.}
+\label{tab:c5}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{@{}l r r r@{}}
+\toprule
+Metric (Predicted History) & No Guard & \textbf{+\vgnine\ (Live)} & Paired $\Delta$ / $p$ \\
+\midrule
+Interaction Match (422 conv.) & 171 (40.5\%) & \textbf{179 (42.4\%)} & \textbf{$+9$:$-1$ (.021)} \\
+Follow-Up QM (781 turns) & 489 (62.6\%) & \textbf{498 (63.8\%)} & $+15$:$-6$ (.078) \\
+FU-QM $|$ \texttt{prev\_ok} & 366/487 (75.2\%) & 376/491 (76.6\%) & $+10$ ok \\
+FU-QM $|$ \texttt{prev\_err} & 123/294 (41.8\%) & 122/290 (42.1\%) & -1 ok (den.\ $-4$) \\
+Witness Calls / Rollbacks & 0 / 0 & 44 / 11 & 1.037 calls/turn \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,21 @@
+\begin{table}[t]
+\caption{Additional cross-model tracks and dev-informed RL composition (complementing \model\ C1--C3 in Table~\ref{tab:main} and all four blind \cReserve\ models in Table~\ref{tab:c6}).}
+\label{tab:multimodel}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{0.94}
+\begin{tabular}{@{}l l c c l@{}}
+\toprule
+Checkpoint & Track ($N$) & 1-Shot (B$\to$VG) & Fix:Reg ($p$) & MTSQL / Detail \\
+\midrule
+Qwen3.5-27B (V9) & C1 (356) & 256$\to$\textbf{260} & $+5$:$-1$ (.219) & MT: 257$\to$260 \\
+Coder-32B (V9) & C2+C3 (1,495) & 1,010$\to$\textbf{1,018} & $+17$:$-9$ (.169) & MT: 1,011$^\ddagger$ \\
+DS-V4-Pro (V9) & C4 (193) & 139$\to$\textbf{141} & $+2$:$-0$ (.500) & MT: 141$\to$141 \\
+Qwen3-32B-Thk & C4$^\star$ (193) & 125$\to$\textbf{128} & $+4$:$-1$ (.375) & MT: 125$\to$128 \\
+\midrule
+\texttt{MTSQL-R1-SPARC}$^\S$ & C2 NB (781) & 583$\to$\textbf{593} & $+11$:$-1$ (.0063) & S3 $+10$:$-0$ \\
+\texttt{MTSQL-R1-CoSQL}$^\S$ & C3 NB (714) & 501$\to$\textbf{509} & $+11$:$-3$ (.057) & PD $0$:$-2$ \\
+\bottomrule
+\end{tabular}
+\\[1pt]\footnotesize{$^\ddagger$Noisy \cCoSQL\ Coder V9 \texttt{mtsql} $479\to 476$ ($-3$). $^\star$Truncated 781$\to$193. $^\S$Official \texttt{taicheng/MTSQL-R1-*-4B} weights under adapted 2-step protocol; C2/C3 V10 composition is dev-informed (not blind); Stage-3 $p=.0020$.}
+\end{table}

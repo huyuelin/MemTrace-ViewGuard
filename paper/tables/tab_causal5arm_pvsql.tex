@@ -1,0 +1,28 @@
+\begin{table*}[t]
+\caption{Controlled five-arm causal decomposition. The four payload arms (\textbf{Blind}, \textbf{Exec+Rows}, \textbf{Wit-Only}, \textbf{Full}) hold Stage-1 SQL, flagged IDs (49 \texttt{one\_shot} / 196 across 4 pipes on C6 Q38), call budget, and unified repair prompt identical; \textbf{S1+Naive} retries strictly on Stage-1 exec/empty events (29 / 119 on C6 Q38); \textbf{Orig VG} uses the production prompt with sample rows + witnesses on the same flagged IDs (C1--C3: frozen V9 from Table~\ref{tab:main}; C6: frozen V10 from Table~\ref{tab:c6}); \textbf{VBA} adds Verify-Before-Apply witness re-checking.}
+\label{tab:causal5arm}
+\scriptsize
+\setlength{\tabcolsep}{1.9pt}
+\renewcommand{\arraystretch}{0.88}
+\begin{tabular}{@{}l l r r r r r r r r r c c@{}}
+\toprule
+Track / Model & Pipe & Base & S1 & S1+Naive & Blind & Exec+Rows & \textbf{Wit-Only} & Full & Orig VG & VBA & Wit vs S1+Naive & Wit vs Exec+Rows \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{C1--C3 Q38\\($N{=}1{,}851$)}} & \texttt{one\_shot} & 1352 & 1360 & 1371 & 1368 & 1375 & \textbf{1380} & 1373 & 1379 & 1376 & $+9$ (.022) & $+5$ (.180) \\
+ & \texttt{mtsql} & 1364 & 1372 & 1374 & 1374 & 1375 & \textbf{1379} & 1374 & 1378 & 1379 & $+5$ (.227) & $+4$ (.344) \\
+ & \texttt{cqr} & 1190 & 1193 & 1225 & 1206 & 1233 & \textbf{1233} & 1230 & 1236 & 1236 & $+8$ (.115) & 0 (1.00) \\
+ & \texttt{coe} & 1303 & 1306 & 1314 & 1319 & 1325 & \textbf{1330} & 1325 & 1326 & 1326 & $+16$ (.0004) & $+5$ (.302) \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{C6 Q38 Blind\\($N{=}723$)}} & \texttt{one\_shot} & 567 & 572 & 574 & 576 & 578 & \textbf{578} & 579 & 580 & 579 & $+4$ (.289) & 0 (1.00) \\
+ & \texttt{mtsql} & 571 & 576 & 575 & 578 & 578 & \textbf{581} & 580 & 578 & 578 & $+6$ (.031) & $+3$ (.250) \\
+ & \texttt{cqr} & 517 & 522 & 525 & 525 & 528 & \textbf{533} & 532 & 532 & 531 & $+8$ (.021) & $+5$ (.125) \\
+ & \texttt{coe} & 529 & 533 & 536 & 540 & 539 & \textbf{544} & 542 & 545 & 544 & $+8$ (.039) & $+5$ (.180) \\
+\midrule
+\multirow{2}{*}{\shortstack[l]{C6 Q35 Prereg\\($N{=}723$)}} & \texttt{one\_shot} & 518 & 524 & 529 & 528 & 531 & \textbf{535} & 535 & 536 & --- & $+6$ (.070) & $+4$ (.219) \\
+ & \texttt{mtsql} & 526 & 532 & 533 & 534 & 535 & \textbf{537} & 537 & 538 & --- & $+4$ (.219) & $+2$ (.625) \\
+\midrule
+\multirow{2}{*}{\shortstack[l]{C6 Coder-32B\\($N{=}723$)}} & \texttt{one\_shot} & 512 & 519 & 523 & 529 & 529 & \textbf{530} & 531 & 532 & 531 & $+7$ (.065) & $+1$ (1.00) \\
+ & \texttt{mtsql} & 521 & 527 & 527 & 534 & 534 & \textbf{535} & 536 & 537 & 536 & $+8$ (.039) & $+1$ (1.00) \\
+\bottomrule
+\end{tabular}
+\end{table*}

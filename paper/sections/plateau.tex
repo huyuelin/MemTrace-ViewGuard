@@ -1,0 +1,12 @@
+\section{Why Existing Safeguards Plateau or Collapse}
+\label{sec:plateau}
+
+Before designing \vg, we diagnosed three failure modes of existing post-generation safeguards.
+
+\paragraph{1. Unselective two-call revision harms clean queries, and unconditional ledger prompting collapses out-of-sample.}
+In a controlled $2\times 2$ study on Dev-185 (64 \cSParC\ follow-ups and 121 single-turn controls; Table~\ref{tab:causal185}), an unselective second pass without a ledger spent 171K tokens for $0$ net gain on \cSParC\ ($48\to 48$) while breaking 3 single-turn tasks ($112\to 109$). Adding a JSON dependency ledger recovered 3 \cSParC\ tasks ($+3$:0) but spent 235K tokens and broke 5 single-turn tasks ($112\to 107$). Evaluated on unseen \cClean\ (356 tasks across 30 disjoint databases), unconditional ledger revision (\texttt{with\_ledger\_rev}) dropped from 270/356 (75.8\%) to \textbf{226/356 (63.5\%, $-44$)} at $2.9\times$ tokens (763K vs.\ 261K) due to over-editing and 74 execution errors. This diagnostic motivates selective gating; we compare against published verifier PV-SQL on identical drafts in Section~\ref{sec:overall}.
+
+\input{tables/tab_causal185}
+
+\paragraph{2. Unconditional prompting, naive retries, and static lexical rules plateau.}
+Across 1,851 multi-benchmark follow-ups (Section~\ref{sec:overall}), prompt-based two-call MTSQL self-checking adds only $+0.65$\,pp ($73.0\%\to 73.7\%$) at $2.41\times$ tokens, while \texttt{cqr\_rewrite} (64.3\%) and \texttt{coe\_edit} (70.4\%) trail one-call \texttt{one\_shot} (73.0\%). Single-turn \texttt{Naive Exec+Empty Retry} adds $+9$ on \texttt{one\_shot} and $+1$ on \texttt{mtsql}, missing clean-executing filter drops and FK role switches. Purely static lexical contracts achieved $+13$:0 on Dev-360 yet triggered on just 0.6\%--1.7\% of unseen follow-ups ($+5$ net on \texttt{one\_shot}; $-1$/$-3$ on noisy \cCoSQL). Breaking this plateau requires bounded live-database probes that fire selectively on concrete contradictions.

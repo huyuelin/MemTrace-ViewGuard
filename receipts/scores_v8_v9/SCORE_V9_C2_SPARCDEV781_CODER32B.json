@@ -1,0 +1,439 @@
+{
+  "utc": "2026-11-27T16:11:41.260638+00:00",
+  "N": 781,
+  "DBs": 20,
+  "probe_seconds": 7.4651,
+  "pipelines": {
+    "mtsql_selfcheck": {
+      "N": 781,
+      "base_exact": 532,
+      "stage1_exact": 534,
+      "viewguard_exact": 535,
+      "base_testsuite": 530,
+      "viewguard_testsuite": 533,
+      "base_col_ins": 555,
+      "viewguard_col_ins": 558,
+      "avg_llm_calls": 2.047,
+      "witness_trigger_rate_pct": 4.74,
+      "stage1_edits": 5,
+      "stage3_edits": 16,
+      "runtime_rejected": 0,
+      "base_tokens": 1300102,
+      "extra_witness_tokens": 33079,
+      "total_tokens": 1333181,
+      "paired_stage1_vs_base": {
+        "fixes": 3,
+        "regressions": 1,
+        "net": 2,
+        "gain_dbs": [
+          "battle_death",
+          "car_1",
+          "concert_singer"
+        ],
+        "loss_dbs": [
+          "orchestra"
+        ],
+        "exact_McNemar_p": 0.625,
+        "db_cluster_ci95_pct": [
+          -0.25,
+          0.76
+        ],
+        "fix_ids": [
+          "sdev_0233",
+          "sdev_0329",
+          "sdev_0520"
+        ],
+        "reg_ids": [
+          "sdev_0404"
+        ]
+      },
+      "paired_stage3_vs_stage1": {
+        "fixes": 3,
+        "regressions": 2,
+        "net": 1,
+        "gain_dbs": [
+          "car_1",
+          "student_transcripts_tracking",
+          "wta_1"
+        ],
+        "loss_dbs": [
+          "world_1"
+        ],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          -0.57,
+          0.74
+        ],
+        "fix_ids": [
+          "sdev_0312",
+          "sdev_0355",
+          "sdev_0706"
+        ],
+        "reg_ids": [
+          "sdev_0103",
+          "sdev_0158"
+        ]
+      },
+      "paired_viewguard_vs_base": {
+        "fixes": 6,
+        "regressions": 3,
+        "net": 3,
+        "gain_dbs": [
+          "battle_death",
+          "car_1",
+          "concert_singer",
+          "student_transcripts_tracking",
+          "wta_1"
+        ],
+        "loss_dbs": [
+          "orchestra",
+          "world_1"
+        ],
+        "exact_McNemar_p": 0.5078125,
+        "db_cluster_ci95_pct": [
+          -0.52,
+          1.25
+        ],
+        "fix_ids": [
+          "sdev_0233",
+          "sdev_0312",
+          "sdev_0329",
+          "sdev_0355",
+          "sdev_0520",
+          "sdev_0706"
+        ],
+        "reg_ids": [
+          "sdev_0103",
+          "sdev_0158",
+          "sdev_0404"
+        ]
+      },
+      "paired_testsuite": {
+        "fixes": 6,
+        "regressions": 3,
+        "net": 3,
+        "gain_dbs": [
+          "battle_death",
+          "car_1",
+          "concert_singer",
+          "student_transcripts_tracking",
+          "wta_1"
+        ],
+        "loss_dbs": [
+          "orchestra",
+          "world_1"
+        ],
+        "exact_McNemar_p": 0.5078125,
+        "db_cluster_ci95_pct": [
+          -0.52,
+          1.25
+        ],
+        "fix_ids": [
+          "sdev_0233",
+          "sdev_0312",
+          "sdev_0329",
+          "sdev_0355",
+          "sdev_0520",
+          "sdev_0706"
+        ],
+        "reg_ids": [
+          "sdev_0103",
+          "sdev_0158",
+          "sdev_0404"
+        ]
+      },
+      "paired_col_ins": {
+        "fixes": 6,
+        "regressions": 3,
+        "net": 3,
+        "gain_dbs": [
+          "battle_death",
+          "car_1",
+          "concert_singer",
+          "student_transcripts_tracking",
+          "wta_1"
+        ],
+        "loss_dbs": [
+          "orchestra",
+          "world_1"
+        ],
+        "exact_McNemar_p": 0.5078125,
+        "db_cluster_ci95_pct": [
+          -0.52,
+          1.25
+        ],
+        "fix_ids": [
+          "sdev_0233",
+          "sdev_0312",
+          "sdev_0329",
+          "sdev_0355",
+          "sdev_0520",
+          "sdev_0706"
+        ],
+        "reg_ids": [
+          "sdev_0103",
+          "sdev_0158",
+          "sdev_0404"
+        ]
+      },
+      "per_witness_stage3": {
+        "DISJOINT_BASE_TABLES": {
+          "flagged": 15,
+          "fixes": 1,
+          "regs": 0
+        },
+        "EMPTY_COLLAPSE": {
+          "flagged": 16,
+          "fixes": 1,
+          "regs": 1
+        },
+        "EXEC_ERROR": {
+          "flagged": 1,
+          "fixes": 0,
+          "regs": 0
+        },
+        "MULTI_FK_JOIN_EDGE_DRIFT": {
+          "flagged": 1,
+          "fixes": 0,
+          "regs": 0
+        },
+        "SCALAR_AGG_COLLAPSE": {
+          "flagged": 2,
+          "fixes": 0,
+          "regs": 1
+        },
+        "SETOP_COMPOSITION_WITNESS": {
+          "flagged": 2,
+          "fixes": 0,
+          "regs": 0
+        },
+        "STRICT_OUT_OF_VIEW_LEAKAGE": {
+          "flagged": 1,
+          "fixes": 1,
+          "regs": 0
+        }
+      }
+    },
+    "one_shot": {
+      "N": 781,
+      "base_exact": 536,
+      "stage1_exact": 538,
+      "viewguard_exact": 541,
+      "base_testsuite": 533,
+      "viewguard_testsuite": 538,
+      "base_col_ins": 559,
+      "viewguard_col_ins": 564,
+      "avg_llm_calls": 1.058,
+      "witness_trigger_rate_pct": 5.76,
+      "stage1_edits": 5,
+      "stage3_edits": 20,
+      "runtime_rejected": 1,
+      "base_tokens": 536967,
+      "extra_witness_tokens": 39472,
+      "total_tokens": 576439,
+      "paired_stage1_vs_base": {
+        "fixes": 3,
+        "regressions": 1,
+        "net": 2,
+        "gain_dbs": [
+          "battle_death",
+          "car_1",
+          "concert_singer"
+        ],
+        "loss_dbs": [
+          "orchestra"
+        ],
+        "exact_McNemar_p": 0.625,
+        "db_cluster_ci95_pct": [
+          -0.25,
+          0.76
+        ],
+        "fix_ids": [
+          "sdev_0233",
+          "sdev_0329",
+          "sdev_0520"
+        ],
+        "reg_ids": [
+          "sdev_0404"
+        ]
+      },
+      "paired_stage3_vs_stage1": {
+        "fixes": 5,
+        "regressions": 2,
+        "net": 3,
+        "gain_dbs": [
+          "car_1",
+          "dog_kennels",
+          "flight_2",
+          "tvshow",
+          "wta_1"
+        ],
+        "loss_dbs": [
+          "world_1"
+        ],
+        "exact_McNemar_p": 0.453125,
+        "db_cluster_ci95_pct": [
+          -0.39,
+          1.04
+        ],
+        "fix_ids": [
+          "sdev_0002",
+          "sdev_0180",
+          "sdev_0288",
+          "sdev_0355",
+          "sdev_0726"
+        ],
+        "reg_ids": [
+          "sdev_0103",
+          "sdev_0158"
+        ]
+      },
+      "paired_viewguard_vs_base": {
+        "fixes": 8,
+        "regressions": 3,
+        "net": 5,
+        "gain_dbs": [
+          "battle_death",
+          "car_1",
+          "concert_singer",
+          "dog_kennels",
+          "flight_2",
+          "tvshow",
+          "wta_1"
+        ],
+        "loss_dbs": [
+          "orchestra",
+          "world_1"
+        ],
+        "exact_McNemar_p": 0.2265625,
+        "db_cluster_ci95_pct": [
+          -0.33,
+          1.49
+        ],
+        "fix_ids": [
+          "sdev_0002",
+          "sdev_0180",
+          "sdev_0233",
+          "sdev_0288",
+          "sdev_0329",
+          "sdev_0355",
+          "sdev_0520",
+          "sdev_0726"
+        ],
+        "reg_ids": [
+          "sdev_0103",
+          "sdev_0158",
+          "sdev_0404"
+        ]
+      },
+      "paired_testsuite": {
+        "fixes": 8,
+        "regressions": 3,
+        "net": 5,
+        "gain_dbs": [
+          "battle_death",
+          "car_1",
+          "concert_singer",
+          "dog_kennels",
+          "flight_2",
+          "tvshow",
+          "wta_1"
+        ],
+        "loss_dbs": [
+          "orchestra",
+          "world_1"
+        ],
+        "exact_McNemar_p": 0.2265625,
+        "db_cluster_ci95_pct": [
+          -0.33,
+          1.49
+        ],
+        "fix_ids": [
+          "sdev_0002",
+          "sdev_0180",
+          "sdev_0233",
+          "sdev_0288",
+          "sdev_0329",
+          "sdev_0355",
+          "sdev_0520",
+          "sdev_0726"
+        ],
+        "reg_ids": [
+          "sdev_0103",
+          "sdev_0158",
+          "sdev_0404"
+        ]
+      },
+      "paired_col_ins": {
+        "fixes": 8,
+        "regressions": 3,
+        "net": 5,
+        "gain_dbs": [
+          "battle_death",
+          "car_1",
+          "concert_singer",
+          "dog_kennels",
+          "flight_2",
+          "tvshow",
+          "wta_1"
+        ],
+        "loss_dbs": [
+          "orchestra",
+          "world_1"
+        ],
+        "exact_McNemar_p": 0.2265625,
+        "db_cluster_ci95_pct": [
+          -0.33,
+          1.49
+        ],
+        "fix_ids": [
+          "sdev_0002",
+          "sdev_0180",
+          "sdev_0233",
+          "sdev_0288",
+          "sdev_0329",
+          "sdev_0355",
+          "sdev_0520",
+          "sdev_0726"
+        ],
+        "reg_ids": [
+          "sdev_0103",
+          "sdev_0158",
+          "sdev_0404"
+        ]
+      },
+      "per_witness_stage3": {
+        "DISJOINT_BASE_TABLES": {
+          "flagged": 16,
+          "fixes": 0,
+          "regs": 0
+        },
+        "EMPTY_COLLAPSE": {
+          "flagged": 19,
+          "fixes": 2,
+          "regs": 1
+        },
+        "EXEC_ERROR": {
+          "flagged": 7,
+          "fixes": 2,
+          "regs": 0
+        },
+        "SCALAR_AGG_COLLAPSE": {
+          "flagged": 2,
+          "fixes": 0,
+          "regs": 1
+        },
+        "SETOP_COMPOSITION_WITNESS": {
+          "flagged": 2,
+          "fixes": 0,
+          "regs": 0
+        },
+        "STRICT_OUT_OF_VIEW_LEAKAGE": {
+          "flagged": 1,
+          "fixes": 1,
+          "regs": 0
+        }
+      }
+    }
+  }
+}

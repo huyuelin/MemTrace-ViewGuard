@@ -1,0 +1,114 @@
+\section{The \sys\ / \vg\ Architecture}
+\label{sec:system}
+
+\sys\ wraps any conversational SQL agent in a model-agnostic verifier called \vg\ (Figure~\ref{fig:arch}) composed of three selective stages: (1)~a zero-call \emph{Conservative Algebraic Fast Path}, (2)~a \emph{Bounded Plan-Aware DBMS Witness Engine}, and (3)~\emph{Witness-Gated Conservative Repair} with atomic rollback. Section~\ref{sec:cohorts} documents the exact evaluation snapshot mapping across accuracy and systems tracks.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig2_arch}
+\vspace{-5pt}
+\caption{Architecture of \sys\ / \vg. \emph{(1)~Inputs \& Inertness Gate} enforces byte-identical pass-through on single-turn queries ($t{=}1$, Prop.~\ref{prop:inert}). \emph{(2)~Stage~1} applies conservative local AST rewrites (0 LLM calls, $\sim$0.5\,ms) and fast-commits valid edits via the dashed green bypass. Unchanged drafts enter \emph{(3)~Stage~2}, where the bounded plan-aware DBMS witness engine queries SQLite and DuckDB with $O(k)$ tuple transfer (\texttt{fetchmany(k+1)}) and 4-valued execution status (\texttt{ok}/\texttt{error}/\texttt{timeout}/\texttt{unknown}), choosing indexed \texttt{NOT EXISTS LIMIT 5} vs.\ safe \texttt{EXCEPT LIMIT 5} via \texttt{EXPLAIN} on SQLite or key arity on DuckDB. On 83\%--96\% of follow-ups no witness fires; \emph{(4)~Stage~3} runs one targeted repair call only on the flagged 4\%--17\% with atomic rollback (Prop.~\ref{prop:rollback}).}
+\Description{Three-stage architecture diagram showing Session Inputs with an Inertness Gate feeding Stage 1 Algebraic Fast Path with a fast-return bypass on committed edits, Stage 2 Plan-Aware DBMS Witness Engine querying SQLite and DuckDB via EXPLAIN-guided anti-join selection and hard witnesses with 83 to 96 percent zero-call pass-through, and Stage 3 Witness-Gated Repair on 4 to 17 percent of queries with Atomic Rollback.}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Stage 1: Conservative Algebraic Fast Path}
+\label{sec:stage1}
+
+Stage~1 parses $q_{t-1}$ and $\draft_t$ via \texttt{SQLGlot}~\cite{sqlglot}, normalizes SQLite double-quoted literals against catalog identifiers, and evaluates four conservative relational contracts (deliberately excluding heuristic frame-copying and empirically neutral \texttt{DISTINCT} toggles):
+(i)~\textbf{\Proj} prepends omitted $P_{t-1}$ columns along identical base tables or already-joined / total non-\texttt{NULL} FK$\to$PK paths (extending $G_t$ only when $G_t\to c$ holds via PK functional dependencies);
+(ii)~\textbf{\SetComp} lifts row-unsatisfiable same-column \texttt{AND} to \texttt{INTERSECT}, additive inclusion to \texttt{OR}/\texttt{UNION}, and M:N negation to \texttt{EXCEPT};
+(iii)~\textbf{\SubScope} restores omitted $\varphi_{t-1}$ inside \cue{of those} \texttt{MAX}/\texttt{MIN} subqueries and strips leaked outer filters; and
+(iv)~\textbf{\Scope\ \& \Pop} handle turn resets and single-table aggregate unfolding.
+Three drift guards suppress additive edits on override cues (\cue{instead}, \cue{switch}), intra-sentence coordination (\cue{show X and also Y}), and fresh \texttt{ORDER BY \dots LIMIT} ranking queries. Valid edits re-parse, execute read-only ($\sim$0.5\,ms, 0 LLM calls), and fast-commit past Stage~2 (Algorithm~\ref{alg:viewguard}, lines~4--5). We omit lexical retraction rewriting (\texttt{explicit\_withdrawal}, which strips conjuncts matching \cue{remove}, \cue{drop}, or \cue{without} via column-token overlap) from the unified Stage-1 contract set: while retained in our earlier frozen snapshot, it fired 0/5,784 times on blind \cReserve\ yet caused all 6--7 Stage-1 regressions on multi-column BIRD schemas (Section~\ref{sec:interaction}).
+
+\subsection{Stage 2: Bounded Plan-Aware DBMS Witness Engine}
+\label{sec:stage2}
+
+Stage~2 runs bounded read-only probes on $D$ (3\,s timeout) to surface concrete contradictions between $q_{t-1}$ and $q_t^{(1)}$ (Table~\ref{tab:witnesses}).
+
+\begin{table*}[t]
+\caption{Live-database witnesses in \vg\ Stage~2 (soft \texttt{DISTINCT} excluded after 18:18 win--loss parity on development data).}
+\label{tab:witnesses}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\renewcommand{\arraystretch}{0.92}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{4.1cm} >{\raggedright\arraybackslash}p{2.5cm} X@{}}
+\toprule
+Witness Code & Detection Condition on $(q_{t-1}, q_t^{(1)}, S, D)$ & Intent Gate (Default) & Relational Signal \& Physical Execution \\
+\midrule
+\Wit{EXEC\_ERROR} & Read-only execution error (distinct from \texttt{timeout}) & None & Routes malformed drafts/commentary to targeted repair. \\
+\Wit{EMPTY\_COLLAPSE} & $|\eval{q_{t-1}}{D}|>0$ and $\eval{q_t^{(1)}}{D}\in\{\emptyset,\{(\text{NULL},\dots)\}\}$ & None & Catches unsat \texttt{AND}, leaked outer filter, or literal mismatch. \\
+\Wit{MULTI\_FK\_JOIN\_EDGE\_DRIFT} & $(R_a,R_b)$ has $\ge 2$ FKs in $\mathcal{F}$; draft switches edge & Non-override lexical & Zero-scan catalog check catching inverted FK roles (Fig.~\ref{fig:teaser}a(ii)). \\
+\Wit{DISJOINT\_BASE\_TABLES} & $\mathbf{R}_{t-1}\cap\mathbf{R}_t=\emptyset$ & Non-ov.\ + anaphora & Anaphora gate cuts topic-switch alarms $>90\%$ on BIRD. \\
+\Wit{PUSHDOWN\_VIEW\_LEAKAGE} & Drops unaffected prior \texttt{WHERE}/join on shared PK $R$ and anti-join returns $\le 5$ keys in $K_t^{\mathrm{eff}}(R)\setminus K_{t-1}^{\mathrm{eff}}(R)$ & Non-ov.\ + anaph./ellipsis + col $\notin u_t$ & Protects same-column replacements; \texttt{EXPLAIN}/arity selects indexed \texttt{NOT EXISTS}, \texttt{EXCEPT}, or DuckDB hash anti-join across SPJ/comp-PK/\texttt{HAVING}/Top-$K$/CTE. \\
+\Wit{SCALAR\_AGG\_COLLAPSE} & $|\eval{q_{t-1}}{D}|>1$, $|\eval{q_t^{(1)}}{D}|=1$, ungrouped agg. & Non-ov.\ + plural cue & Catches omitted \texttt{GROUP BY} on per-entity follow-ups. \\
+\Wit{SETOP\_COMPOSITION\_WITNESS} & Structural set-op anomaly outside Stage~1 & Non-override lexical & Escalates nested/complex set-op failures to Stage~3. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\paragraph{Bounded $O(k)$ tuple transfer and 4-valued execution status.}
+Materializing full query results on the client (e.g., fetching up to $10^5{+}1$ rows) exhausts Python heap memory and triggers \texttt{row\_limit} failures on million-row tables such as BIRD \texttt{financial.trans}, while conflating query timeouts with syntax errors triggers spurious repair calls. \vg\ eliminates both failure modes by streaming at most $k{+}1$ tuples per preview or probe (\texttt{fetchmany(6)}) and returning an explicit \emph{4-valued execution status} (\texttt{ok}, \texttt{error}, \texttt{timeout}, \texttt{unknown}), strictly abstaining on \texttt{timeout} or \texttt{unknown}. Note that $O(k)$ bounds \emph{client tuple transfer}; DBMS-side work depends on whether a leaking key is found early or a clean view must be scanned to confirm containment.
+
+\paragraph{Plan-aware anti-join selection and view coverage.}
+Neither \texttt{EXCEPT LIMIT $k$} nor correlated \texttt{NOT EXISTS LIMIT $k$} universally dominates for testing $K_t^{\mathrm{eff}}(R)\setminus K_{t-1}^{\mathrm{eff}}(R)\neq\emptyset$. On SQLite with an indexed PK (\texttt{SEARCH}), correlated \texttt{NOT EXISTS LIMIT 5} short-circuits in 0.05--0.15\,ms on million-row leaks without building a temporary B-tree, whereas on unindexed or derived views (\texttt{SCAN}) SQLite's correlated nested loop degrades to $O(N^2)$ ($>5$\,s at $N{\ge}10^5$) while \texttt{EXCEPT LIMIT 5} finishes in bounded $O(N\log N)$ via \texttt{TEMP B-TREE}. On DuckDB~\cite{raasveldt2019duckdb}, vectorized hash anti-join outperforms \texttt{EXCEPT} on composite PKs (6M \texttt{lineitem}: 15.62 vs.\ 50.9\,ms). \vg\ therefore dispatches via \texttt{EXPLAIN QUERY PLAN} on SQLite and key arity on DuckDB (transpiled via \texttt{SQLGlot}):
+{\footnotesize\begin{equation}
+\begin{aligned}
+&\textbf{Idx PK (\texttt{SEARCH}):}\;\; \texttt{SELECT DISTINCT } c.\pk(R) \texttt{ FROM } \mathcal{B}_t\texttt{ } c \\
+&\quad \texttt{WHERE NOT EXISTS (SELECT 1 FROM } \mathcal{B}_{t-1}\texttt{ } p \texttt{ WHERE } p.\pk = c.\pk\texttt{) LIMIT } k, \\
+&\textbf{Unidx/Derived (\texttt{SCAN}):}\;\; \texttt{SELECT DISTINCT } \pk(R) \texttt{ FROM } \mathcal{B}_t \\
+&\quad \texttt{EXCEPT SELECT DISTINCT } \pk(R) \texttt{ FROM } \mathcal{B}_{t-1} \texttt{ LIMIT } k.
+\end{aligned}
+\label{eq:pushdown}
+\end{equation}}
+Preserving composite PKs, \texttt{GROUP BY/HAVING}, deterministic Top-$K$, and non-recursive CTEs inside $\mathcal{B}_i$ lifts shared-table pushdown coverage from 65.1\%--80.4\% to \textbf{95.8\%--97.9\%} (Section~\ref{sec:scaling}).
+
+\paragraph{Intent gating and cue-free semantic alternative.}
+While \Wit{EXEC\ub ERROR} and \Wit{EMPTY\ub COLLAPSE} require no lexical cues, default relational witnesses use lightweight English lexical gates (Table~\ref{tab:witnesses}). Section~\ref{sec:interaction} quantifies their cue-stripped paraphrase fragility (26.1\% retention) and evaluates a single-token \textbf{Cue-Free Semantic Intent Gate} (\texttt{CONTINUATION} vs.\ \texttt{DRIFT}) that restores retention to 84.4\% while cutting drift false positives to 6.0\%.
+
+\subsection{Stage 3 and Scoped Operational Invariants}
+\label{sec:stage3}
+\label{sec:props}
+
+Algorithm~\ref{alg:viewguard} summarizes the verification loop. On 83\%--96\% of follow-ups ($\WitSet=\emptyset$ or \texttt{timeout}/\texttt{unknown}), \vg\ returns $q_t^{(1)}$ at zero extra LLM cost. On the flagged 4\%--17\%, Stage~3 runs one conservative repair call on the \emph{same} LLM (explicitly permitting verbatim abstention on drift) and commits only if $\execok{D}{q_t^{\text{rep}}}=1$ (with optional Post-SQLFix-style~\cite{guo2026postsqlfix} Verify-Before-Apply re-check).
+
+\begin{algorithm}[t]
+\caption{\vg\ Bounded Plan-Aware Verification}
+\label{alg:viewguard}
+\scriptsize
+\begin{algorithmic}[1]
+\Require history $u_1..u_t$, prior $q_{t-1}$, draft $\draft_t$, schema $S$, read-only DB $D$
+\Ensure verified read-only query $q_t$
+\If{$t = 1$ or history $u_1..u_{t-1}$ is empty} \Return $\draft_t$ \EndIf \Comment{Prop.~\ref{prop:inert}}
+\State $q_t^{(1)} \gets \textsc{Stage1AlgebraicFastPath}(u_1..u_t, q_{t-1}, \draft_t, S, D)$
+\If{$q_t^{(1)} \neq \draft_t$ \textbf{and} $\execok{D}{q_t^{(1)}} = 1$} \Return $q_t^{(1)}$ \EndIf \Comment{Fast-commit ($\sim$1\%--2\%)}
+\State $(\WitSet, \mathrm{st}) \gets \textsc{Stage2PlanAwareProbes}(u_1..u_t, q_{t-1}, q_t^{(1)}, S, D)$
+\If{$\WitSet = \emptyset$ \textbf{or} $\mathrm{st} \in \{\texttt{timeout}, \texttt{unknown}\}$} \Return $q_t^{(1)}$ \EndIf \Comment{83\%--96\%}
+\State $q_t^{\text{rep}} \gets \textsc{Stage3ConservativeRepair}(u_1..u_t, q_{t-1}, q_t^{(1)}, S, \WitSet)$
+\If{$q_t^{\text{rep}} \neq q_t^{(1)}$ \textbf{and} $\execok{D}{q_t^{\text{rep}}} = 1$} \Return $q_t^{\text{rep}}$ \Else\ \Return $q_t^{(1)}$ \EndIf
+\end{algorithmic}
+\end{algorithm}
+
+Four scoped invariants formalize what \vg\ guarantees and where guarantees stop:
+\begin{proposition}[Single-Turn Inertness]
+\label{prop:inert}
+For any single-turn task ($t{=}1$ or empty history), Algorithm~\ref{alg:viewguard} returns $\draft_t$ byte-identically with 0 database probes and 0 LLM calls.
+\end{proposition}
+\begin{proposition}[Execution-Preserving Rollback]
+\label{prop:rollback}
+With $\execok{D}{q}\in\{0,1\}$ indicating read-only execution with status \texttt{ok} on snapshot $D$, $\execok{D}{q_t}\ge\execok{D}{\draft_t}$ holds for every output of Algorithm~\ref{alg:viewguard} (guaranteeing executability, not semantic correctness; cf.\ Table~\ref{tab:c7}).
+\end{proposition}
+\begin{proposition}[FK$\to$PK Lossless Additive Projection]
+\label{prop:addproj}
+Let $q_t^{(0)}$ be an SPJ(G) query over snapshot $D$ without outer duplicate elimination (\texttt{DISTINCT}) or positional integer ordinals in \texttt{GROUP BY}/\texttt{ORDER BY}, and let $c\in P_{t-1}\setminus P_t$. Suppose \Proj\ prepends $c$ either from a table already in $q_t^{(0)}$ or via a declared FK$\to$PK equi-join whose foreign-key columns are non-\texttt{NULL} on all matching rows of $q_t^{(0)}$ and satisfy referential integrity in $D$, extending $G_t$ only when $G_t\to c$ holds via PK FDs. Then bag cardinality is preserved: $|\eval{q_t^{(1)}}{D}| = |\eval{q_t^{(0)}}{D}|$.
+\end{proposition}
+\begin{proposition}[Set-Level Anti-Join Soundness and Plan Safety]
+\label{prop:witness}
+Over a fixed read-only snapshot $D$, consistent type/collation equality on key components, and any completed probe (\texttt{status=ok}) within the supported fragment—SPJ, \texttt{GROUP BY/HAVING} with $\pk(R) \subseteq G_i$ (non-positional), deterministic Top-$K$ (unique or tie-broken sort key), or unfolded non-recursive CTEs on shared PK table $R$ (excluding \texttt{NULL} keys or using \texttt{NULL}-safe \texttt{EXCEPT}/\texttt{IS NOT DISTINCT FROM}): (a)~both plans in Eq.~\eqref{eq:pushdown} emit a non-empty witness set $W_k$ with $|W_k|\le k$ ($O(k)$ client transfer via \texttt{fetchmany(k+1)}) iff $K_t^{\mathrm{eff}}(R)\setminus K_{t-1}^{\mathrm{eff}}(R)\neq\emptyset$ (as sets, abstracting bag multiplicity); (b)~selecting \texttt{NOT EXISTS} on SQLite only when \texttt{EXPLAIN QUERY PLAN} certifies an indexed \texttt{SEARCH} inside the \emph{correlated subquery} with zero inner \texttt{SCAN} avoids unindexed $O(N^2)$ nested-loop scans. Queries outside this fragment or ending in \texttt{timeout}/\texttt{unknown} abstain without false-positive witnesses.
+\end{proposition}
+\noindent\emph{Proof sketches.}
+Prop.~\ref{prop:inert} follows immediately from Algorithm~\ref{alg:viewguard} line~1.
+Prop.~\ref{prop:rollback} follows because Stage~1 commits only after verifying $\execok{D}{q_t^{(1)}}{=}1$ (lines~4--5) and Stage~3 commits $q_t^{\mathrm{rep}}$ only if $\execok{D}{q_t^{\mathrm{rep}}}{=}1$ (lines~10--11).
+For Prop.~\ref{prop:addproj}, absent outer \texttt{DISTINCT} or positional ordinals, prepending an attribute from an existing relation leaves the surviving multiset unchanged; an equi-join from a non-\texttt{NULL} FK to a unique PK maps each input tuple to \emph{exactly one} parent tuple (neither dropping rows via \texttt{NULL} nor duplicating rows), and $G_t\to c$ preserves group equivalence classes (nullable FKs and \texttt{DISTINCT} lie outside the precondition).
+For Prop.~\ref{prop:witness}, under \texttt{status=ok}, consistent equality, and non-\texttt{NULL} (or \texttt{NULL}-safe) key matching, $x\in K_t^{\mathrm{eff}}(R)$ has no match in $K_{t-1}^{\mathrm{eff}}(R)$ iff $x\in K_t^{\mathrm{eff}}(R)\setminus K_{t-1}^{\mathrm{eff}}(R)$, and \texttt{LIMIT $k$} returns a non-empty subset (possibly different witness subsets across the two plans) iff the set difference is non-empty; gating \texttt{NOT EXISTS} strictly on inner correlated \texttt{SEARCH} with zero inner \texttt{SCAN} routes unindexed/derived views to \texttt{EXCEPT}'s $O(N\log N)$ temporary B-trees (clean or late-leaking queries still scan $\mathcal{B}_t$, quantified in Section~\ref{sec:scaling}).

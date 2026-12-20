@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\caption{Benchmark provenance, schema disjointness, and evaluation roles across all tracks. Only \cClean\ (30 DBs) and \cReserve\ (61 DBs) have zero schema overlap with Dev-185.}
+\label{tab:provenance}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\renewcommand{\arraystretch}{0.92}
+\begin{tabularx}{\textwidth}{@{}l l r r r l X@{}}
+\toprule
+Dataset / Track & Source & Tasks & DBs & Excl.\ DBs & Role & Evaluation Scope \& Notes \\
+\midrule
+Dev-185 / Dev-360 & BIRD+SP / SParC-tr & 185 / 360 & 45 / 30 & 37 / 0 & Dev Gate & 2$\times$2 study + 121 inertness controls; rule/soft-\texttt{DISTINCT} dev. \\
+\cClean\ (C1) & SParC-train (split) & 356 & 30 & \textbf{0} & Held-Out & Disjoint DBs; base drafts generated prior to verifier freeze. \\
+\cSParC\ / \cCoSQL\ Dev & Official Dev (C2/C3) & 781 / 714 & 20$^\dagger$ & 20$^\dagger$ & Multi-Bench & Same 20 DBs (shared with Dev-185); RL composition is dev-informed. \\
+Strat-193 / Live C5 & \cSParC\ Dev (C4/C5) & 193 / 1,203 & 20$^\dagger$ & 20$^\dagger$ & Subset / Live & C4: Qwen3-Think 193-task subset; C5: 422 conv.\ predicted history. \\
+\textbf{\cReserve\ (C6)} & \textbf{SParC-tr (blind)} & \textbf{723} & \textbf{61} & \textbf{0} & \textbf{Blind Eval} & \textbf{Primary endpoint:} Q38 + Q35 + Coder-32B + DeepSeek-V4. \\
+\cBIRDM\ (C7) & BIRD Dev (tmpl.) & 300 & 17 & 17$^\ddagger$ & Stress Test & \emph{Seen} BIRD DBs (32/300 SQLs overlap earlier pilot); templated cues. \\
+BIRD-Lg \& TPC-H & 4 BIRD + SF0.1/1 & 5 + 10 & 6 & --- & Sys.\ Bench & 71--598\,MB real BIRD (1.06M rows) + SQLite/DuckDB (6.0M rows). \\
+\bottomrule
+\end{tabularx}
+\\[1pt]\footnotesize{$^\dagger$Same 20 normalized DBs across Dev-185/C2/C3 (counted once). $^\ddagger$All 17 BIRD DBs belong to the pilot exclusion set (22 prior, 11 reference SQLs overlap earlier pilot queries).}
+\end{table*}

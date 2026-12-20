@@ -1,0 +1,13 @@
+{
+  "utc": "2026-11-27T09:13:34.794276+00:00",
+  "version": "relguard-v8",
+  "development_gate_passed": true,
+  "engineering_tests": "Engineering property tests: 25/25 passed",
+  "sha256": {
+    "research/guard_v8_20261127/guard_v8.py": "86b03eb2cbcd1ddf211ad7949f11c3335a7be3bcd835c31914e15bf75e860c20",
+    "research/guard_v8_20261127/v8_runner.py": "1eea7d688348a5671ec45e507a66a10b0d2f21538a7790b1baecab1e96e9bf1b",
+    "research/guard_v8_20261127/test_v8_engineering.py": "b34866bff2269c8aa9ca656b5d4c16f5ad90eedb2c21b08a3b2e79eddc0494a9",
+    "prereg/guard_v8_20261127.md": "69d988d40a19ff7ccfde61d85a9dc178e5db334951ae0345c54f2dfe5424bdac",
+    "results/diagnostics/guard_v8_20261127/PARTITION_LOCK.json": "38fffe119b3e563569fe912656fa694a225da24a9ad4114ebfbcbd43bbf9c4cf"
+  }
+}

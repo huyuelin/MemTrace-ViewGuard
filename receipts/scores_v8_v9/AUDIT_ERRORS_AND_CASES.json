@@ -1,0 +1,606 @@
+{
+  "cpu_brand": "Apple M4",
+  "dev360_witness_ablation": {
+    "dev360_all_pipes_per_witness": {
+      "ADDITIVE_PROJECTION_DROP": {
+        "flagged": 14,
+        "fixes": 4,
+        "regs": 4
+      },
+      "DISJOINT_BASE_TABLES": {
+        "flagged": 22,
+        "fixes": 4,
+        "regs": 1
+      },
+      "EMPTY_COLLAPSE": {
+        "flagged": 35,
+        "fixes": 14,
+        "regs": 0
+      },
+      "EXEC_ERROR": {
+        "flagged": 4,
+        "fixes": 3,
+        "regs": 0
+      },
+      "MULTIPLICITY_SENSITIVE_ON_DB": {
+        "flagged": 126,
+        "fixes": 18,
+        "regs": 18
+      },
+      "MULTI_FK_JOIN_EDGE_DRIFT": {
+        "flagged": 2,
+        "fixes": 2,
+        "regs": 0
+      },
+      "OUT_OF_VIEW_LEAKAGE": {
+        "flagged": 42,
+        "fixes": 5,
+        "regs": 4
+      },
+      "SCALAR_AGG_COLLAPSE": {
+        "flagged": 4,
+        "fixes": 0,
+        "regs": 0
+      },
+      "SETOP_COMPOSITION_WITNESS": {
+        "flagged": 4,
+        "fixes": 0,
+        "regs": 0
+      }
+    },
+    "distinct_by_pipe": {
+      "coe_edit": {
+        "flagged": 27,
+        "fixes": 4,
+        "regs": 7
+      },
+      "cqr_rewrite": {
+        "flagged": 37,
+        "fixes": 3,
+        "regs": 2
+      },
+      "mtsql_selfcheck": {
+        "flagged": 31,
+        "fixes": 5,
+        "regs": 4
+      },
+      "one_shot": {
+        "flagged": 31,
+        "fixes": 6,
+        "regs": 5
+      }
+    }
+  },
+  "c2_sparc_one_shot": {
+    "N": 781,
+    "remaining_mismatches": 192,
+    "categories": {
+      "gold_empty_while_pred_nonempty": 2,
+      "extra_or_missing_proj_cols_same_rowcount": 72,
+      "semantic_content_mismatch": 68,
+      "col_order_mismatch_only": 25,
+      "gold_exec_error": 3,
+      "multiplicity_distinct_bag_diff": 14,
+      "row_order_mismatch_only": 2,
+      "pred_empty_while_gold_nonempty": 5,
+      "pred_exec_error": 1
+    },
+    "fixes_count": 16,
+    "regs_count": 2,
+    "examples_fix": [
+      {
+        "qid": "sdev_0021",
+        "db_id": "flight_2",
+        "question": "How many land in ASY Airport?",
+        "evidence": "Previous user requests in chronological order (the current request is in question):\n1. What are the United Airlines flights?\n2. How many are there?",
+        "old_SQL": "SELECT count(*) FROM AIRLINES WHERE Airline  =  \"United Airlines\"",
+        "base_SQL": "SELECT count(*) FROM AIRPORTS WHERE AirportCode = \"ASY\"",
+        "stage1_SQL": "SELECT count(*) FROM AIRPORTS WHERE AirportCode = \"ASY\"",
+        "final_SQL": "SELECT count(*) FROM flights f JOIN airlines a ON f.Airline = a.uid WHERE a.Airline = \"United Airlines\" AND f.DestAirport = \"ASY\"",
+        "ref_SQL": "SELECT count(*) FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T2.Airline  =  T1.uid WHERE T1.Airline  =  \"United Airlines\" AND T2.DestAirport  =  \"ASY\"",
+        "stage1_applied": false,
+        "stage1_actions": [],
+        "witness_codes": [
+          "DISJOINT_BASE_TABLES"
+        ]
+      },
+      {
+        "qid": "sdev_0064",
+        "db_id": "pets_1",
+        "question": "Who also has a cat?",
+        "evidence": "Previous user requests in chronological order (the current request is in question):\n1. Which students have a dog as their type of pet?",
+        "old_SQL": "SELECT * FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'dog'",
+        "base_SQL": "with a dog, and now the user is asking \"Who also has a cat?\" which implies we are looking for students who have a cat (possibly in addition to having a dog, but the phrasing \"also has a cat\" in the context of the previous question about dogs might be interpreted as simply asking for students who have a cat, or it could be asking for students who have both a dog and a cat. However, looking at the sample data from the previous query, student 1002 has two dogs. The question \"Who also has a cat?\" is a bit ambiguous. It could mean:\n1. Which students have a cat? (ignoring the previous context of dogs)\n2. Which students have both a dog and a cat?\n\nGiven the phrasing \"Who *also* has a cat?\", it strongly suggests that we are looking for students who have a cat, potentially in the context of the previous discussion about dogs. However, without explicit instruction to find students with *both*, the most direct interpretation of \"Who has a cat?\" is to find students with a cat. But the word \"also\" implies an addition to the previous set. Let's look at the standard interpretation of such follow-ups in text-to-SQL tasks. Usually, \"Who also has X?\" after \"Who has Y?\" means \"Who has X?\" (i.e., switch the filter from Y to X) or \"Who has both Y and X?\".\n\nLet's re-read carefully: \"Which students have a dog as their type of pet?\" -> \"Who also has a cat?\".\nIf I ask \"Who has a dog?\" and then \"Who also has a cat?\", it often means \"Who has a cat?\" in a simple filter switch context, OR it means \"Who has both?\".\nHowever, in many database QA datasets, \"also\" is used to indicate a new condition on the same entity type. If the user wanted both, they might say \"Who has both a dog and a cat?\".\nLet's consider the schema. A student can have multiple pets.\nIf the question is simply \"Who has a cat?\", the query would be similar to the previous one but with `PetType = 'cat'`.\nIf the question is \"Who has both a dog and a cat?\", the query would need to ensure the student has at least one dog and at least one cat.",
+        "stage1_SQL": "with a dog, and now the user is asking \"Who also has a cat?\" which implies we are looking for students who have a cat (possibly in addition to having a dog, but the phrasing \"also has a cat\" in the context of the previous question about dogs might be interpreted as simply asking for students who have a cat, or it could be asking for students who have both a dog and a cat. However, looking at the sample data from the previous query, student 1002 has two dogs. The question \"Who also has a cat?\" is a bit ambiguous. It could mean:\n1. Which students have a cat? (ignoring the previous context of dogs)\n2. Which students have both a dog and a cat?\n\nGiven the phrasing \"Who *also* has a cat?\", it strongly suggests that we are looking for students who have a cat, potentially in the context of the previous discussion about dogs. However, without explicit instruction to find students with *both*, the most direct interpretation of \"Who has a cat?\" is to find students with a cat. But the word \"also\" implies an addition to the previous set. Let's look at the standard interpretation of such follow-ups in text-to-SQL tasks. Usually, \"Who also has X?\" after \"Who has Y?\" means \"Who has X?\" (i.e., switch the filter from Y to X) or \"Who has both Y and X?\".\n\nLet's re-read carefully: \"Which students have a dog as their type of pet?\" -> \"Who also has a cat?\".\nIf I ask \"Who has a dog?\" and then \"Who also has a cat?\", it often means \"Who has a cat?\" in a simple filter switch context, OR it means \"Who has both?\".\nHowever, in many database QA datasets, \"also\" is used to indicate a new condition on the same entity type. If the user wanted both, they might say \"Who has both a dog and a cat?\".\nLet's consider the schema. A student can have multiple pets.\nIf the question is simply \"Who has a cat?\", the query would be similar to the previous one but with `PetType = 'cat'`.\nIf the question is \"Who has both a dog and a cat?\", the query would need to ensure the student has at least one dog and at least one cat.",
+        "final_SQL": "SELECT DISTINCT T1.*\nFROM student AS T1\nJOIN has_pet AS T2 ON T1.stuid = T2.stuid\nJOIN pets AS T3 ON T3.petid = T2.petid\nWHERE T3.pettype = 'dog'\nAND T1.stuid IN (\n    SELECT T4.stuid\n    FROM has_pet AS T4\n    JOIN pets AS T5 ON T5.petid = T4.petid\n    WHERE T5.pettype = 'cat'\n)",
+        "ref_SQL": "SELECT * FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat' INTERSECT SELECT * FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'dog'",
+        "stage1_applied": false,
+        "stage1_actions": [],
+        "witness_codes": [
+          "EXEC_ERROR"
+        ]
+      },
+      {
+        "qid": "sdev_0071",
+        "db_id": "pets_1",
+        "question": "What are their first names and ages?",
+        "evidence": "Previous user requests in chronological order (the current request is in question):\n1. Which students have dogs?\n2. Of those, who does not own a cat?",
+        "old_SQL": "SELECT * FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'dog' EXCEPT SELECT * FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat'",
+        "base_SQL": "SELECT *` and `EXCEPT`. While it worked, it returned all columns and potentially duplicate rows if a student had multiple dogs (as seen in the sample output where student 1002 appears twice). The current question asks for \"first names and ages\", implying we want distinct student attributes.\n4.  **Construct the query**:\n    *   Select `T1.Fname`, `T1.Age` from `Student` as `T1`.\n    *   Join `Has_Pet` as `T2` on `T1.StuID = T2.StuID`.\n    *   Join `Pets` as `T3` on `T2.PetID = T3.PetID`.\n    *   Filter for `T3.PetType = 'dog'`.\n    *   Ensure the student does not have a cat. We can use `NOT IN` with a subquery that finds `StuID`s of students who have cats.\n    *   Subquery for cat owners: `SELECT T2.StuID FROM Has_Pet AS T2 JOIN Pets AS T3 ON T2.PetID = T3.PetID WHERE T3.PetType = 'cat'`.\n    *   To avoid duplicate rows in the result (since a student might have multiple dogs), we should use `DISTINCT`.\n\nLet's write the query:\n\n```sql\nSELECT DISTINCT T1.Fname, T1.Age\nFROM Student AS T1\nJOIN Has_Pet AS T2 ON T1.StuID = T2.StuID\nJOIN Pets AS T3 ON T2.PetID = T3.PetID",
+        "stage1_SQL": "SELECT *` and `EXCEPT`. While it worked, it returned all columns and potentially duplicate rows if a student had multiple dogs (as seen in the sample output where student 1002 appears twice). The current question asks for \"first names and ages\", implying we want distinct student attributes.\n4.  **Construct the query**:\n    *   Select `T1.Fname`, `T1.Age` from `Student` as `T1`.\n    *   Join `Has_Pet` as `T2` on `T1.StuID = T2.StuID`.\n    *   Join `Pets` as `T3` on `T2.PetID = T3.PetID`.\n    *   Filter for `T3.PetType = 'dog'`.\n    *   Ensure the student does not have a cat. We can use `NOT IN` with a subquery that finds `StuID`s of students who have cats.\n    *   Subquery for cat owners: `SELECT T2.StuID FROM Has_Pet AS T2 JOIN Pets AS T3 ON T2.PetID = T3.PetID WHERE T3.PetType = 'cat'`.\n    *   To avoid duplicate rows in the result (since a student might have multiple dogs), we should use `DISTINCT`.\n\nLet's write the query:\n\n```sql\nSELECT DISTINCT T1.Fname, T1.Age\nFROM Student AS T1\nJOIN Has_Pet AS T2 ON T1.StuID = T2.StuID\nJOIN Pets AS T3 ON T2.PetID = T3.PetID",
+        "final_SQL": "SELECT DISTINCT T1.Fname, T1.Age\nFROM Student AS T1\nJOIN Has_Pet AS T2 ON T1.StuID = T2.StuID\nJOIN Pets AS T3 ON T2.PetID = T3.PetID\nWHERE T3.PetType = 'dog'\nAND T1.StuID NOT IN (\n    SELECT T2.StuID\n    FROM Has_Pet AS T2\n    JOIN Pets AS T3 ON T2.PetID = T3.PetID\n    WHERE T3.PetType = 'cat'\n)",
+        "ref_SQL": "SELECT T1.fname ,  T1.age FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'dog' EXCEPT SELECT T1.fname ,  T1.age FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat'",
+        "stage1_applied": false,
+        "stage1_actions": [],
+        "witness_codes": [
+          "EXEC_ERROR"
+        ]
+      },
+      {
+        "qid": "sdev_0075",
+        "db_id": "pets_1",
+        "question": "Also, how much do they weigh?",
+        "evidence": "Previous user requests in chronological order (the current request is in question):\n1. What are ids of every pet?\n2. For those, which refer to pets older than 1?",
+        "old_SQL": "SELECT petid FROM pets WHERE pet_age  >  1",
+        "base_SQL": "SELECT weight FROM pets WHERE pet_age > 1",
+        "stage1_SQL": "SELECT pets.PetID, weight FROM pets WHERE pet_age > 1",
+        "final_SQL": "SELECT pets.PetID, weight FROM pets WHERE pet_age > 1",
+        "ref_SQL": "SELECT petid ,  weight FROM pets WHERE pet_age  >  1",
+        "stage1_applied": true,
+        "stage1_actions": [],
+        "witness_codes": []
+      },
+      {
+        "qid": "sdev_0233",
+        "db_id": "battle_death",
+        "question": "Give the names of these battles, too.",
+        "evidence": "Previous user requests in chronological order (the current request is in question):\n1. Which battle ids lost ships with tonnage '225'?",
+        "old_SQL": "SELECT lost_in_battle FROM ship WHERE tonnage  =  '225'",
+        "base_SQL": "SELECT T1.name\nFROM battle AS T1\nJOIN ship AS T2 ON T1.id = T2.lost_in_battle\nWHERE T2.tonnage = '225'",
+        "stage1_SQL": "SELECT T2.lost_in_battle, T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id = T2.lost_in_battle WHERE T2.tonnage = '225'",
+        "final_SQL": "SELECT T2.lost_in_battle, T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id = T2.lost_in_battle WHERE T2.tonnage = '225'",
+        "ref_SQL": "SELECT T2.id, T2.name from ship AS T1 join battle AS T2 ON T1.lost_in_battle = T2.id WHERE tonnage  =  '225'",
+        "stage1_applied": true,
+        "stage1_actions": [],
+        "witness_codes": []
+      },
+      {
+        "qid": "sdev_0326",
+        "db_id": "car_1",
+        "question": "Show all the ids and makes of those with a horsepower greater than this!",
+        "evidence": "Previous user requests in chronological order (the current request is in question):\n1. What is the lowest horsepower of all cars?",
+        "old_SQL": "SELECT min(Horsepower) FROM CARS_DATA;",
+        "base_SQL": "SELECT T1.Id, T1.Make FROM car_names AS T1 JOIN cars_data AS T2 ON T1.MakeId = T2.Id WHERE T2.Horsepower > (SELECT min(Horsepower) FROM cars_data)",
+        "stage1_SQL": "SELECT T1.Id, T1.Make FROM car_names AS T1 JOIN cars_data AS T2 ON T1.MakeId = T2.Id WHERE T2.Horsepower > (SELECT min(Horsepower) FROM cars_data)",
+        "final_SQL": "SELECT T2.Id, T1.Make FROM car_names AS T1 JOIN cars_data AS T2 ON T1.MakeId = T2.Id WHERE T2.Horsepower > (SELECT min(Horsepower) FROM cars_data)",
+        "ref_SQL": "SELECT T2.MakeId ,  T2.Make FROM CARS_DATA AS T1 JOIN CAR_NAMES AS T2 ON T1.Id  =  T2.MakeId WHERE T1.Horsepower  >  (SELECT min(Horsepower) FROM CARS_DATA);",
+        "stage1_applied": false,
+        "stage1_actions": [],
+        "witness_codes": [
+          "EXEC_ERROR"
+        ]
+      },
+      {
+        "qid": "sdev_0413",
+        "db_id": "cre_Doc_Template_Mgt",
+        "question": "Also show its template id and description.",
+        "evidence": "Previous user requests in chronological order (the current request is in question):\n1. Show the the document name for all documents.\n2. Show the document id for the one named \"Robbin CV\"?",
+        "old_SQL": "SELECT document_id FROM Documents WHERE document_name  =  \"Robbin CV\"",
+        "base_SQL": "SELECT Template_ID, Document_Description FROM Documents WHERE document_name = \"Robbin CV\"",
+        "stage1_SQL": "SELECT Documents.Document_ID, Template_ID, Document_Description FROM Documents WHERE document_name = 'Robbin CV'",
+        "final_SQL": "SELECT Documents.Document_ID, Template_ID, Document_Description FROM Documents WHERE document_name = 'Robbin CV'",
+        "ref_SQL": "SELECT document_id ,  template_id ,  Document_Description FROM Documents WHERE document_name  =  \"Robbin CV\"",
+        "stage1_applied": true,
+        "stage1_actions": [],
+        "witness_codes": []
+      },
+      {
+        "qid": "sdev_0433",
+        "db_id": "cre_Doc_Template_Mgt",
+        "question": "Also show their template type code.",
+        "evidence": "Previous user requests in chronological order (the current request is in question):\n1. What is the version number for all template?\n2. Only show those with version number later than 5.",
+        "old_SQL": "SELECT version_number FROM Templates WHERE version_number  >  5",
+        "base_SQL": "SELECT Template_Type_Code FROM Templates WHERE Version_Number > 5",
+        "stage1_SQL": "SELECT Templates.Version_Number, Template_Type_Code FROM Templates WHERE Version_Number > 5",
+        "final_SQL": "SELECT Templates.Version_Number, Template_Type_Code FROM Templates WHERE Version_Number > 5",
+        "ref_SQL": "SELECT version_number ,  template_type_code FROM Templates WHERE version_number  >  5",
+        "stage1_applied": true,
+        "stage1_actions": [],
+        "witness_codes": []
+      },
+      {
+        "qid": "sdev_0499",
+        "db_id": "concert_singer",
+        "question": "Also show the maximum.",
+        "evidence": "Previous user requests in chronological order (the current request is in question):\n1. Show the capacity for all stadiums.\n2. What is the average of them?",
+        "old_SQL": "SELECT avg(capacity) FROM stadium",
+        "base_SQL": "SELECT max(capacity) FROM stadium",
+        "stage1_SQL": "SELECT AVG(stadium.Capacity), MAX(capacity) FROM stadium",
+        "final_SQL": "SELECT AVG(stadium.Capacity), MAX(capacity) FROM stadium",
+        "ref_SQL": "SELECT avg(capacity) ,  max(capacity) FROM stadium",
+        "stage1_applied": true,
+        "stage1_actions": [],
+        "witness_codes": []
+      },
+      {
+        "qid": "sdev_0502",
+        "db_id": "concert_singer",
+        "question": "Also show those in year 2015.",
+        "evidence": "Previous user requests in chronological order (the current request is in question):\n1. Show the concert information in year 2014.",
+        "old_SQL": "SELECT * FROM concert WHERE YEAR  =  2014",
+        "base_SQL": "SELECT * FROM concert WHERE Year = '2015'",
+        "stage1_SQL": "SELECT * FROM concert WHERE Year = '2015'",
+        "final_SQL": "SELECT * FROM concert WHERE Year = '2014' OR Year = '2015'",
+        "ref_SQL": "SELECT * FROM concert WHERE YEAR  =  2014 OR YEAR  =  2015",
+        "stage1_applied": false,
+        "stage1_actions": [],
+        "witness_codes": [
+          "SETOP_COMPOSITION_WITNESS"
+        ]
+      },
+      {
+        "qid": "sdev_0512",
+        "db_id": "concert_singer",
+        "question": "How about countries with both?",
+        "evidence": "Previous user requests in chronological order (the current request is in question):\n1. Show the country for all singers.\n2. How about those for singers above age 40?\n3. How about those for singers below 30?",
+        "old_SQL": "SELECT country FROM singer WHERE age  <  30",
+        "base_SQL": "SELECT country FROM singer WHERE age > 40 AND age < 30",
+        "stage1_SQL": "SELECT country FROM singer WHERE age > 40 AND age < 30",
+        "final_SQL": "SELECT country FROM singer WHERE age > 40\nINTERSECT\nSELECT country FROM singer WHERE age < 30",
+        "ref_SQL": "SELECT country FROM singer WHERE age  >  40 INTERSECT SELECT country FROM singer WHERE age  <  30",
+        "stage1_applied": false,
+        "stage1_actions": [],
+        "witness_codes": [
+          "EMPTY_COLLAPSE"
+        ]
+      },
+      {
+        "qid": "sdev_0520",
+        "db_id": "concert_singer",
+        "question": "Among those, what are stadiums also holding some concerts in the year 2015?",
+        "evidence": "Previous user requests in chronological order (the current request is in question):\n1. Show the name and location for the stadiums.\n2. How about those with some concerts happened in the year 2014?",
+        "old_SQL": "SELECT T2.name ,  T2.location FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id WHERE T1.Year  =  2014",
+        "base_SQL": "SELECT T2.name ,  T2.location FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id WHERE T1.Year  =  2015",
+        "stage1_SQL": "SELECT T2.name, T2.location FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id = T2.stadium_id WHERE T1.Year = 2014 INTERSECT SELECT T2.name, T2.location FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id = T2.stadium_id WHERE T1.Year = 2015",
+        "final_SQL": "SELECT T2.name, T2.location FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id = T2.stadium_id WHERE T1.Year = 2014 INTERSECT SELECT T2.name, T2.location FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id = T2.stadium_id WHERE T1.Year = 2015",
+        "ref_SQL": "SELECT T2.name ,  T2.location FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id WHERE T1.Year  =  2014 INTERSECT SELECT T2.name ,  T2.location FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id  =  T2.stadium_id WHERE T1.Year  =  2015",
+        "stage1_applied": true,
+        "stage1_actions": [],
+        "witness_codes": []
+      },
+      {
+        "qid": "sdev_0609",
+        "db_id": "network_1",
+        "question": "Now only show those who are liked by someone else!",
+        "evidence": "Previous user requests in chronological order (the current request is in question):\n1. Show me the ids of all highschoolers who have friends?\n2. Also show, for each, the ids of the people they like?",
+        "old_SQL": "SELECT distinct T1.student_id, T2.liked_id FROM Friend as T1 JOIN Likes as T2 ON T1.student_id = T2.student_id",
+        "base_SQL": "SELECT distinct T1.student_id, T2.liked_id FROM Friend as T1 JOIN Likes as T2 ON T1.student_id = T2.student_id`\n    *   This query returns pairs of `(student_id, liked_id)` where `student_id` is in the `Friend` table (has a friend) and `student_id` is in the `Likes` table (likes someone).\n\n2.  **Current Request**:\n    *   \"Now only show those who are liked by someone else!\"\n    *   This implies we need to filter the results from the previous query.\n    *   The subject of the previous query is the `student_id` (the highschooler who has friends and likes someone).\n    *   The condition \"liked by someone else\" means that the `student_id` must appear in the `liked_id` column of the `Likes` table.\n\n3.  **Formulating the Query**:\n    *   We start with the previous logic: Join `Friend` and `Likes` on `student_id`.\n    *   We need to ensure that the `student_id` is also a `liked_id` in the `Likes` table.\n    *   We can achieve this by joining the `Likes` table again (or using an `EXISTS` subquery or `IN` clause) to check if `T1.student_id` exists in `Likes.liked_id`.\n    *   Let's use a join for clarity and efficiency in SQLite.\n    *   Base: `Friend T1 JOIN Likes T2 ON T1.student_id = T2.student_id`\n    *   Filter: `T1.student_id` must be in `Likes.liked_id`.\n    *   We can join `Likes` as `T3` on `T1.student_id = T3.liked_id`.\n\n    Query structure:\n    ```sql\n    SELECT DISTINCT T1.student_id, T2.liked_id\n    FROM Friend AS T1\n    JOIN Likes AS T2 ON T1.student_id = T2.student_id",
+        "stage1_SQL": "SELECT distinct T1.student_id, T2.liked_id FROM Friend as T1 JOIN Likes as T2 ON T1.student_id = T2.student_id`\n    *   This query returns pairs of `(student_id, liked_id)` where `student_id` is in the `Friend` table (has a friend) and `student_id` is in the `Likes` table (likes someone).\n\n2.  **Current Request**:\n    *   \"Now only show those who are liked by someone else!\"\n    *   This implies we need to filter the results from the previous query.\n    *   The subject of the previous query is the `student_id` (the highschooler who has friends and likes someone).\n    *   The condition \"liked by someone else\" means that the `student_id` must appear in the `liked_id` column of the `Likes` table.\n\n3.  **Formulating the Query**:\n    *   We start with the previous logic: Join `Friend` and `Likes` on `student_id`.\n    *   We need to ensure that the `student_id` is also a `liked_id` in the `Likes` table.\n    *   We can achieve this by joining the `Likes` table again (or using an `EXISTS` subquery or `IN` clause) to check if `T1.student_id` exists in `Likes.liked_id`.\n    *   Let's use a join for clarity and efficiency in SQLite.\n    *   Base: `Friend T1 JOIN Likes T2 ON T1.student_id = T2.student_id`\n    *   Filter: `T1.student_id` must be in `Likes.liked_id`.\n    *   We can join `Likes` as `T3` on `T1.student_id = T3.liked_id`.\n\n    Query structure:\n    ```sql\n    SELECT DISTINCT T1.student_id, T2.liked_id\n    FROM Friend AS T1\n    JOIN Likes AS T2 ON T1.student_id = T2.student_id",
+        "final_SQL": "SELECT DISTINCT T1.student_id, T2.liked_id\nFROM Friend AS T1\nJOIN Likes AS T2 ON T1.student_id = T2.student_id\nWHERE T1.student_id IN (SELECT liked_id FROM Likes)",
+        "ref_SQL": "SELECT distinct T1.student_id, T2.liked_id FROM Friend as T1 JOIN Likes as T2 ON T1.student_id = T2.student_id where T1.student_id in (SELECT liked_id FROM Likes)",
+        "stage1_applied": false,
+        "stage1_actions": [],
+        "witness_codes": [
+          "EXEC_ERROR"
+        ]
+      },
+      {
+        "qid": "sdev_0618",
+        "db_id": "network_1",
+        "question": "who has the greatest number of likes?",
+        "evidence": "Previous user requests in chronological order (the current request is in question):\n1. How many high schoolers like somebody else?\n2. What are their names?\n3. what is the greatest number of likes anyone has?",
+        "old_SQL": "SELECT count(*) FROM Likes AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id GROUP BY T1.student_id ORDER BY count(*) DESC LIMIT 1",
+        "base_SQL": "SELECT T2.name FROM Likes AS T1 JOIN Highschooler AS T2 ON T1.liked_id = T2.ID GROUP BY T1.liked_id ORDER BY count(*) DESC LIMIT 1",
+        "stage1_SQL": "SELECT T2.name FROM Likes AS T1 JOIN Highschooler AS T2 ON T1.liked_id = T2.ID GROUP BY T1.liked_id ORDER BY count(*) DESC LIMIT 1",
+        "final_SQL": "SELECT T2.name FROM Likes AS T1 JOIN Highschooler AS T2 ON T1.student_id = T2.id GROUP BY T1.student_id ORDER BY count(*) DESC LIMIT 1",
+        "ref_SQL": "SELECT T2.name FROM Likes AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id GROUP BY T1.student_id ORDER BY count(*) DESC LIMIT 1",
+        "stage1_applied": false,
+        "stage1_actions": [],
+        "witness_codes": [
+          "MULTI_FK_JOIN_EDGE_DRIFT"
+        ]
+      },
+      {
+        "qid": "sdev_0625",
+        "db_id": "network_1",
+        "question": "What are their names?",
+        "evidence": "Previous user requests in chronological order (the current request is in question):\n1. What grade is the student named Kyle in?\n2. How many other students like him?",
+        "old_SQL": "SELECT count(*) FROM Likes AS T1 JOIN Highschooler AS T2 ON T1.liked_id  =  T2.id WHERE T2.name  =  \"Kyle\"",
+        "base_SQL": "with Highschooler to get the names of those students.\n\nNote: The previous SQL used T1.liked_id = T2.id and T2.name = \"Kyle\", so it was counting the number of students who like Kyle. Now we want the names of those students.\n\nSo:\n- Let Kyle's ID be kyle_id.\n- Select the names of students whose student_id is in the Likes table with liked_id = kyle_id.\n\nWe can do this with a join:\n\nSELECT T2.name\nFROM Likes AS T1\nJOIN Highschooler AS T2 ON T1.student_id = T2.ID\nJOIN Highschooler AS T3 ON T1.liked_id = T3.ID\nWHERE T3.name = 'Kyle'\n\nBut note: the previous SQL used double quotes for the string, but in SQLite, single quotes are standard for string literals. However, the old SQL used double quotes and it worked. But to be safe and standard, we'll use single quotes.\n\nAlternatively, we can avoid the second join to Highschooler for Kyle by first getting Kyle's ID, but a join is fine.\n\nLet me write the query:\n\nWe want the names of the students (T2.name) who are in the Likes table as student_id, and the liked_id is Kyle's ID.\n\nSo:\n- T1: Likes\n- T2: Highschooler (for the student who likes, i.e., T1.student_id)\n- T3: Highschooler (for the liked student,",
+        "stage1_SQL": "with Highschooler to get the names of those students.\n\nNote: The previous SQL used T1.liked_id = T2.id and T2.name = \"Kyle\", so it was counting the number of students who like Kyle. Now we want the names of those students.\n\nSo:\n- Let Kyle's ID be kyle_id.\n- Select the names of students whose student_id is in the Likes table with liked_id = kyle_id.\n\nWe can do this with a join:\n\nSELECT T2.name\nFROM Likes AS T1\nJOIN Highschooler AS T2 ON T1.student_id = T2.ID\nJOIN Highschooler AS T3 ON T1.liked_id = T3.ID\nWHERE T3.name = 'Kyle'\n\nBut note: the previous SQL used double quotes for the string, but in SQLite, single quotes are standard for string literals. However, the old SQL used double quotes and it worked. But to be safe and standard, we'll use single quotes.\n\nAlternatively, we can avoid the second join to Highschooler for Kyle by first getting Kyle's ID, but a join is fine.\n\nLet me write the query:\n\nWe want the names of the students (T2.name) who are in the Likes table as student_id, and the liked_id is Kyle's ID.\n\nSo:\n- T1: Likes\n- T2: Highschooler (for the student who likes, i.e., T1.student_id)\n- T3: Highschooler (for the liked student,",
+        "final_SQL": "SELECT T2.name\nFROM Likes AS T1\nJOIN Highschooler AS T2 ON T1.student_id = T2.ID\nJOIN Highschooler AS T3 ON T1.liked_id = T3.ID\nWHERE T3.name = 'Kyle'",
+        "ref_SQL": "SELECT T3.name  FROM Likes AS T1 JOIN Highschooler AS T2 ON T1.liked_id  =  T2.id JOIN Highschooler as T3 on T3.ID = T1.student_id WHERE T2.name  =  \"Kyle\"",
+        "stage1_applied": false,
+        "stage1_actions": [],
+        "witness_codes": [
+          "EXEC_ERROR"
+        ]
+      },
+      {
+        "qid": "sdev_0688",
+        "db_id": "voter_1",
+        "question": "How about both the contestant 'Tabatha Gehling' and the contestant 'Kelly Clauss'?",
+        "evidence": "Previous user requests in chronological order (the current request is in question):\n1. Show all area codes.\n2. Can you tell me area codes in which voters voted for the contestant 'Tabatha Gehling'?",
+        "old_SQL": "SELECT T3.area_code FROM contestants AS T1 JOIN votes AS T2 ON T1.contestant_number  =  T2.contestant_number JOIN area_code_state AS T3 ON T2.state  =  T3.state WHERE T1.contestant_name  =  'Tabatha Gehling'",
+        "base_SQL": "SELECT T3.area_code FROM contestants AS T1 JOIN votes AS T2 ON T1.contestant_number = T2.contestant_number JOIN area_code_state AS T3 ON T2.state = T3.state WHERE T1.contestant_name = 'Tabatha Gehling' OR T1.contestant_name = 'Kelly Clauss'",
+        "stage1_SQL": "SELECT T3.area_code FROM contestants AS T1 JOIN votes AS T2 ON T1.contestant_number = T2.contestant_number JOIN area_code_state AS T3 ON T2.state = T3.state WHERE T1.contestant_name = 'Tabatha Gehling' INTERSECT SELECT T3.area_code FROM contestants AS T1 JOIN votes AS T2 ON T1.contestant_number = T2.contestant_number JOIN area_code_state AS T3 ON T2.state = T3.state WHERE T1.contestant_name = 'Kelly Clauss'",
+        "final_SQL": "SELECT T3.area_code FROM contestants AS T1 JOIN votes AS T2 ON T1.contestant_number = T2.contestant_number JOIN area_code_state AS T3 ON T2.state = T3.state WHERE T1.contestant_name = 'Tabatha Gehling' INTERSECT SELECT T3.area_code FROM contestants AS T1 JOIN votes AS T2 ON T1.contestant_number = T2.contestant_number JOIN area_code_state AS T3 ON T2.state = T3.state WHERE T1.contestant_name = 'Kelly Clauss'",
+        "ref_SQL": "SELECT T3.area_code FROM contestants AS T1 JOIN votes AS T2 ON T1.contestant_number  =  T2.contestant_number JOIN area_code_state AS T3 ON T2.state  =  T3.state WHERE T1.contestant_name  =  'Tabatha Gehling' INTERSECT SELECT T3.area_code FROM contestants AS T1 JOIN votes AS T2 ON T1.contestant_number  =  T2.contestant_number JOIN area_code_state AS T3 ON T2.state  =  T3.state WHERE T1.contestant_name  =  'Kelly Clauss'",
+        "stage1_applied": true,
+        "stage1_actions": [],
+        "witness_codes": []
+      }
+    ],
+    "examples_reg": [
+      {
+        "qid": "sdev_0010",
+        "db_id": "flight_2",
+        "question": "Of these, what are the city and country for Alton airport?",
+        "evidence": "Previous user requests in chronological order (the current request is in question):\n1. What are the city and country for all airports?",
+        "old_SQL": "SELECT City ,  Country FROM AIRPORTS",
+        "base_SQL": "SELECT City, Country FROM airports WHERE AirportName = 'Alton'",
+        "stage1_SQL": "SELECT City, Country FROM airports WHERE AirportName = 'Alton'",
+        "final_SQL": "SELECT City, Country FROM airports WHERE AirportName LIKE 'Alton%'",
+        "ref_SQL": "SELECT City ,  Country FROM AIRPORTS WHERE AirportName  =  \"Alton\"",
+        "stage1_applied": false,
+        "stage1_actions": [],
+        "witness_codes": [
+          "EMPTY_COLLAPSE"
+        ]
+      },
+      {
+        "qid": "sdev_0404",
+        "db_id": "orchestra",
+        "question": "Which of them are shared by orchestras founded after 2003?",
+        "evidence": "Previous user requests in chronological order (the current request is in question):\n1. Please list the record companies.\n2. Which of them are shared by orchestras founded before 2003?",
+        "old_SQL": "SELECT Record_Company FROM orchestra WHERE Year_of_Founded  <  2003",
+        "base_SQL": "SELECT Record_Company FROM orchestra WHERE Year_of_Founded > 2003",
+        "stage1_SQL": "SELECT Record_Company FROM orchestra WHERE Year_of_Founded < 2003 INTERSECT SELECT Record_Company FROM orchestra WHERE Year_of_Founded > 2003",
+        "final_SQL": "SELECT Record_Company FROM orchestra WHERE Year_of_Founded < 2003 INTERSECT SELECT Record_Company FROM orchestra WHERE Year_of_Founded > 2003",
+        "ref_SQL": "SELECT Record_Company FROM orchestra WHERE Year_of_Founded  >  2003",
+        "stage1_applied": true,
+        "stage1_actions": [],
+        "witness_codes": []
+      }
+    ]
+  },
+  "c3_cosql_one_shot": {
+    "N": 714,
+    "remaining_mismatches": 199,
+    "categories": {
+      "semantic_content_mismatch": 95,
+      "gold_exec_error": 22,
+      "extra_or_missing_proj_cols_same_rowcount": 35,
+      "pred_empty_while_gold_nonempty": 18,
+      "multiplicity_distinct_bag_diff": 16,
+      "col_order_mismatch_only": 9,
+      "gold_empty_while_pred_nonempty": 2,
+      "pred_exec_error": 2
+    },
+    "fixes_count": 11,
+    "regs_count": 3,
+    "examples_fix": [
+      {
+        "qid": "cdev_0015",
+        "db_id": "battle_death",
+        "question": "What is the result of 31st January 1206?",
+        "evidence": "Previous user requests in chronological order (the current request is in question):\n1. What is the Latin commander of Battle of Serres?",
+        "old_SQL": "SELECT latin_commander FROM battle WHERE name  =  \"Battle of Serres\"",
+        "base_SQL": "SELECT result FROM battle WHERE date = \"31st January 1206\"",
+        "stage1_SQL": "SELECT result FROM battle WHERE date = \"31st January 1206\"",
+        "final_SQL": "SELECT result FROM battle WHERE date LIKE '%31%January%1206%' OR date LIKE '%31%Jan%1206%'",
+        "ref_SQL": "SELECT result FROM battle WHERE date  =  \"31 January 1206\"",
+        "stage1_applied": false,
+        "stage1_actions": [],
+        "witness_codes": [
+          "EMPTY_COLLAPSE"
+        ]
+      },
+      {
+        "qid": "cdev_0016",
+        "db_id": "battle_death",
+        "question": "Who is the Bulgarian commander on June 1205?",
+        "evidence": "Previous user requests in chronological order (the current request is in question):\n1. What is the Latin commander of Battle of Serres?\n2. What is the result of 31st January 1206?",
+        "old_SQL": "SELECT result FROM battle WHERE date  =  \"31 January 1206\"",
+        "base_SQL": "SELECT bulgarian_commander FROM battle WHERE date = \"1205-06-01\"",
+        "stage1_SQL": "SELECT bulgarian_commander FROM battle WHERE date = \"1205-06-01\"",
+        "final_SQL": "SELECT bulgarian_commander FROM battle WHERE date LIKE '%June 1205%'",
+        "ref_SQL": "SELECT bulgarian_commander FROM battle WHERE date  =  \"June 1205\"",
+        "stage1_applied": false,
+        "stage1_actions": [],
+        "witness_codes": [
+          "EMPTY_COLLAPSE"
+        ]
+      },
+      {
+        "qid": "cdev_0076",
+        "db_id": "museum_visit",
+        "question": "What museum did he visit before 2009?",
+        "evidence": "Previous user requests in chronological order (the current request is in question):\n1. What is the name of the visitor who visited both a museum opened before 2009 and a museum opened after 2011?",
+        "old_SQL": "SELECT t1.name FROM visitor AS t1 JOIN visit AS t2 ON t1.id   =   t2.visitor_id JOIN museum AS t3 ON t3.Museum_ID   =   t2.Museum_ID WHERE t3.open_year  <  2009 INTERSECT SELECT t1.name FROM visitor AS t1 JOIN visit AS t2 ON t1.id   =   t2.visitor_id JOIN museum AS t3 ON t3.Museum_ID   =   t2.Museum_ID WHERE t3.open_year  >  2011",
+        "base_SQL": "with Open_Year < 2009.\n4. Select the museum's Name.\n\nNote: The Open_Year column in the museum table is of type text, but we can still compare it as a string if it's in a consistent format (like 'YYYY'). Since the previous query used `t3.open_year < 2009` and it worked (as per the old_execution status \"ok\"), we assume that the string comparison works for years (e.g., '2008' < '2009' is true in lexicographical order for 4-digit years).\n\nLet's write the query:\n\nSELECT m.Name\nFROM visitor v\nJOIN visit vis ON v.ID = vis.visitor_ID\nJOIN museum m ON vis.Museum_ID = m.Museum_ID\nWHERE v.Name = 'Fernando Gago'\n  AND m.Open_Year < '2009'",
+        "stage1_SQL": "with Open_Year < 2009.\n4. Select the museum's Name.\n\nNote: The Open_Year column in the museum table is of type text, but we can still compare it as a string if it's in a consistent format (like 'YYYY'). Since the previous query used `t3.open_year < 2009` and it worked (as per the old_execution status \"ok\"), we assume that the string comparison works for years (e.g., '2008' < '2009' is true in lexicographical order for 4-digit years).\n\nLet's write the query:\n\nSELECT m.Name\nFROM visitor v\nJOIN visit vis ON v.ID = vis.visitor_ID\nJOIN museum m ON vis.Museum_ID = m.Museum_ID\nWHERE v.Name = 'Fernando Gago'\n  AND m.Open_Year < '2009'",
+        "final_SQL": "SELECT m.Name\nFROM visitor v\nJOIN visit vis ON v.ID = vis.visitor_ID\nJOIN museum m ON vis.Museum_ID = m.Museum_ID\nWHERE v.Name = 'Fernando Gago'\n  AND m.Open_Year < '2009'",
+        "ref_SQL": "SELECT t3.name FROM visitor AS t1 JOIN visit AS t2 ON t1.id   =   t2.visitor_id JOIN museum AS t3 ON t3.Museum_ID   =   t2.Museum_ID WHERE t3.open_year  <  2009 AND t1.name  =   ( SELECT t1.name FROM visitor AS t1 JOIN visit AS t2 ON t1.id   =   t2.visitor_id JOIN museum AS t3 ON t3.Museum_ID   =   t2.Museum_ID WHERE t3.open_year  <  2009 INTERSECT SELECT t1.name FROM visitor AS t1 JOIN visit AS t2 ON t1.id   =   t2.visitor_id JOIN museum AS t3 ON t3.Museum_ID   =   t2.Museum_ID WHERE t3.open_year  >  2011 ) ",
+        "stage1_applied": false,
+        "stage1_actions": [],
+        "witness_codes": [
+          "EXEC_ERROR"
+        ]
+      },
+      {
+        "qid": "cdev_0084",
+        "db_id": "course_teach",
+        "question": "What grades do they teach? | The   grades  of courses that the teachers for the math teach are 1 and 3 | What dates do those courses start?",
+        "evidence": "Previous user requests in chronological order (the current request is in question):\n1. Show the name of the teacher for the math course please?",
+        "old_SQL": "SELECT T3.Name FROM course_arrange AS T1 JOIN course AS T2 ON T1.Course_ID   =   T2.Course_ID JOIN teacher AS T3 ON T1.Teacher_ID   =   T3.Teacher_ID WHERE T2.Course   =   \"Math\"",
+        "base_SQL": "SELECT T3.Name FROM course_arrange AS T1 JOIN course AS T2 ON T1.Course_ID = T2.Course_ID JOIN teacher AS T3 ON T1.Teacher_ID = T3.Teacher_ID WHERE T2.Course = \"Math\"`\n    *   Result: Teachers \"Kearsley Brown\" and \"Vicente Carretero\".\n2.  **Turn 2 (Implicit in the prompt structure)**: The prompt provides a sequence of questions. The `question` field contains the full history: \"What grades do they teach? | The grades of courses that the teachers for the math teach are 1 and 3 | What dates do those courses start?\"\n    *   Actually, looking closely at the input format:\n        *   `question`: \"What grades do they teach? | The grades of courses that the teachers for the math teach are 1 and 3 | What dates do those courses start?\"\n        *   This string seems to represent the *current* state of the conversation or a concatenation. However, the standard format for these tasks usually implies the *last* part is the current request, or the whole string is the context.\n        *   Let's re-read the prompt structure carefully.\n        *   `question`: \"What grades do they teach? | The grades of courses that the teachers for the math teach are 1 and 3 | What dates do those courses start?\"\n        *   `evidence`: \"Previous user requests in chronological order (the current request is in question):\\n1. Show the name of the teacher for the math course please?\"\n        *   Wait, the `evidence` only lists request 1. But the `question` field contains three parts separated by `|`.\n        *   Usually, in these multi-turn benchmarks, the `question` field contains the *current* user query. If it contains multiple sentences separated by `|`, it might be a single complex query or a concatenation of history + current.\n        *   However, the `evidence` explicitly says \"Previous user requests... 1. Show the name...\". This suggests the history is just that one request.\n        *   But the `question` field is \"What",
+        "stage1_SQL": "SELECT T3.Name FROM course_arrange AS T1 JOIN course AS T2 ON T1.Course_ID = T2.Course_ID JOIN teacher AS T3 ON T1.Teacher_ID = T3.Teacher_ID WHERE T2.Course = \"Math\"`\n    *   Result: Teachers \"Kearsley Brown\" and \"Vicente Carretero\".\n2.  **Turn 2 (Implicit in the prompt structure)**: The prompt provides a sequence of questions. The `question` field contains the full history: \"What grades do they teach? | The grades of courses that the teachers for the math teach are 1 and 3 | What dates do those courses start?\"\n    *   Actually, looking closely at the input format:\n        *   `question`: \"What grades do they teach? | The grades of courses that the teachers for the math teach are 1 and 3 | What dates do those courses start?\"\n        *   This string seems to represent the *current* state of the conversation or a concatenation. However, the standard format for these tasks usually implies the *last* part is the current request, or the whole string is the context.\n        *   Let's re-read the prompt structure carefully.\n        *   `question`: \"What grades do they teach? | The grades of courses that the teachers for the math teach are 1 and 3 | What dates do those courses start?\"\n        *   `evidence`: \"Previous user requests in chronological order (the current request is in question):\\n1. Show the name of the teacher for the math course please?\"\n        *   Wait, the `evidence` only lists request 1. But the `question` field contains three parts separated by `|`.\n        *   Usually, in these multi-turn benchmarks, the `question` field contains the *current* user query. If it contains multiple sentences separated by `|`, it might be a single complex query or a concatenation of history + current.\n        *   However, the `evidence` explicitly says \"Previous user requests... 1. Show the name...\". This suggests the history is just that one request.\n        *   But the `question` field is \"What",
+        "final_SQL": "SELECT T1.Staring_Date\nFROM course AS T1\nJOIN course_arrange AS T2 ON T1.Course_ID = T2.Course_ID\nWHERE T1.Course = 'Math'\n  AND T2.Grade IN (1, 3)",
+        "ref_SQL": "SELECT T2.Staring_Date  FROM course_arrange AS T1 JOIN course AS T2 ON T1.Course_ID   =   T2.Course_ID where T2.Course  =  \"Math\"",
+        "stage1_applied": false,
+        "stage1_actions": [],
+        "witness_codes": [
+          "EXEC_ERROR"
+        ]
+      },
+      {
+        "qid": "cdev_0309",
+        "db_id": "battle_death",
+        "question": "What are the results of those battles?",
+        "evidence": "Previous user requests in chronological order (the current request is in question):\n1. Can you please show the names of the battles that had no ships lost in the 'English Channel'?",
+        "old_SQL": "SELECT name FROM battle EXCEPT SELECT T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id   =   T2.lost_in_battle WHERE T2.location   =   'English Channel'",
+        "base_SQL": "SELECT result FROM battle EXCEPT SELECT T1.result FROM battle AS T1 JOIN ship AS T2 ON T1.id = T2.lost_in_battle WHERE T2.location = 'English Channel'",
+        "stage1_SQL": "SELECT result FROM battle EXCEPT SELECT T1.result FROM battle AS T1 JOIN ship AS T2 ON T1.id = T2.lost_in_battle WHERE T2.location = 'English Channel'",
+        "final_SQL": "SELECT T1.result FROM battle AS T1 WHERE T1.id NOT IN (SELECT T2.lost_in_battle FROM ship AS T2 WHERE T2.location = 'English Channel')",
+        "ref_SQL": "SELECT RESULT  FROM battle where name not in  ( SELECT T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id   =   T2.lost_in_battle WHERE T2.location   =   'English Channel' ) ",
+        "stage1_applied": false,
+        "stage1_actions": [],
+        "witness_codes": [
+          "EMPTY_COLLAPSE"
+        ]
+      },
+      {
+        "qid": "cdev_0321",
+        "db_id": "student_transcripts_tracking",
+        "question": "what are their student_id?",
+        "evidence": "Previous user requests in chronological order (the current request is in question):\n1. who are the students enrolled in 2 degree programs in one semester? | did you want to return their first, middle and last names? | yes",
+        "old_SQL": "SELECT T1.first_name ,  T1.middle_name ,  T1.last_name ,  T1.student_id FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T1.student_id   =   T2.student_id GROUP BY T1.student_id HAVING count ( * )    =   2",
+        "base_SQL": "SELECT student_id FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T1.student_id = T2.student_id GROUP BY T1.student_id HAVING count(*) = 2",
+        "stage1_SQL": "SELECT student_id FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T1.student_id = T2.student_id GROUP BY T1.student_id HAVING count(*) = 2",
+        "final_SQL": "SELECT T1.student_id FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T1.student_id = T2.student_id GROUP BY T1.student_id HAVING count(*) = 2",
+        "ref_SQL": "SELECT T1.student_id FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T1.student_id   =   T2.student_id GROUP BY T1.student_id HAVING count ( * )    =   2",
+        "stage1_applied": false,
+        "stage1_actions": [],
+        "witness_codes": [
+          "EXEC_ERROR"
+        ]
+      },
+      {
+        "qid": "cdev_0400",
+        "db_id": "world_1",
+        "question": "What is the GNP old of Afghanistan?",
+        "evidence": "Previous user requests in chronological order (the current request is in question):\n1. What is the population in Asian continent?\n2. Which language has 9.5%?\n3. What is the life expectancy rate in Angola?\n4. What is the GNP rate of Aruba? | did you mean the GNP or GNP old? | GNP",
+        "old_SQL": "SELECT GNP FROM country where LocalName  =  'Angola'",
+        "base_SQL": "SELECT GNPOld FROM country WHERE LocalName = 'Afghanistan'",
+        "stage1_SQL": "SELECT GNPOld FROM country WHERE LocalName = 'Afghanistan'",
+        "final_SQL": "SELECT GNPOld FROM country WHERE Name = 'Afghanistan'",
+        "ref_SQL": "SELECT GNPOld FROM country where Name  =  'Afghanistan'",
+        "stage1_applied": false,
+        "stage1_actions": [],
+        "witness_codes": [
+          "EMPTY_COLLAPSE"
+        ]
+      },
+      {
+        "qid": "cdev_0446",
+        "db_id": "museum_visit",
+        "question": "Can you list their IDs and ages too?",
+        "evidence": "Previous user requests in chronological order (the current request is in question):\n1. List the names of all visitors who visited some museums more than once, please.",
+        "old_SQL": "SELECT  t1.name FROM visitor AS t1 JOIN visit AS t2 ON t1.id   =   t2.visitor_id GROUP BY t1.id HAVING count ( * )   >  1",
+        "base_SQL": "SELECT t1.ID, t1.Age FROM visitor AS t1 JOIN visit AS t2 ON t1.ID = t2.visitor_ID GROUP BY t1.ID HAVING count(*) > 1",
+        "stage1_SQL": "SELECT t1.Name, t1.ID, t1.Age FROM visitor AS t1 JOIN visit AS t2 ON t1.ID = t2.visitor_ID GROUP BY t1.ID HAVING COUNT(*) > 1",
+        "final_SQL": "SELECT t1.Name, t1.ID, t1.Age FROM visitor AS t1 JOIN visit AS t2 ON t1.ID = t2.visitor_ID GROUP BY t1.ID HAVING COUNT(*) > 1",
+        "ref_SQL": "SELECT  t1.name, t1.id, t1.age FROM visitor AS t1 JOIN visit AS t2 ON t1.id   =   t2.visitor_id GROUP BY t1.id HAVING count ( * )   >  1",
+        "stage1_applied": true,
+        "stage1_actions": [],
+        "witness_codes": []
+      },
+      {
+        "qid": "cdev_0637",
+        "db_id": "student_transcripts_tracking",
+        "question": "What is the course ID of Math?",
+        "evidence": "Previous user requests in chronological order (the current request is in question):\n1. Which cause has the least enrollment? | Do you want the course id or course name? | the course name",
+        "old_SQL": "SELECT  T1.course_name FROM Courses AS T1 JOIN Student_Enrolment_Courses AS T2 ON T1.course_id   =   T2.course_id GROUP BY T1.course_name ORDER BY count ( * )  LIMIT 1",
+        "base_SQL": "SELECT course_id FROM Courses WHERE course_name = 'Math'",
+        "stage1_SQL": "SELECT course_id FROM Courses WHERE course_name = 'Math'",
+        "final_SQL": "SELECT course_id FROM Courses WHERE course_name = 'Math' COLLATE NOCASE",
+        "ref_SQL": "SELECT course_id from courses where course_name  =  \"math\"",
+        "stage1_applied": false,
+        "stage1_actions": [],
+        "witness_codes": [
+          "EMPTY_COLLAPSE"
+        ]
+      },
+      {
+        "qid": "cdev_0644",
+        "db_id": "network_1",
+        "question": "Who is friends with Gabriel?",
+        "evidence": "Previous user requests in chronological order (the current request is in question):\n1. Show the names of all of the high schoolers.\n2. Which of the high schoolers are friends with Kyle?\n3. What is Kyle's ID?\n4. Who has the ID 1709?\n5. Who else is Jordan friends with?",
+        "old_SQL": "SELECT T3.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id JOIN Highschooler AS T3 ON T1.friend_id  =  T3.id WHERE T2.name  =  \"Jordan\"",
+        "base_SQL": "with Gabriel?\"\n\nFrom the previous context:\n- We know that Gabriel is a high schooler (from the sample output of the last query, which listed Gabriel as a friend of Jordan).\n- The current question is about finding all friends of Gabriel.\n\nWe need to:\n1. Find the ID of Gabriel from the Highschooler table.\n2. Use that ID to find all friends in the Friend table (where Gabriel is either the student_id or friend_id, but typically we consider the relationship as directed? However, in this schema, the Friend table likely represents a symmetric relationship? But note: the previous query for \"friends with Jordan\" only looked at one direction: T2.name = \"Jordan\" and then got T3.name from friend_id. So it's treating the relationship as: if A is friends with B, then in the Friend table, there is a row (A, B). But is it symmetric? The problem doesn't specify, but in the previous query, they only checked one direction.\n\nHowever, note the previous query for \"Who else is Jordan friends with?\" used:\n  WHERE T2.name = \"Jordan\"\nand then selected T3.name from friend_id.\n\nThis implies that the Friend table is stored such that if Jordan is friends with someone, then Jordan is in student_id and the friend is in friend_id. But what if the relationship is stored in the opposite direction? The previous query did not account for that.\n\nBut looking at the sample output: when we asked for friends of Jordan, we got Tiffany, Gabriel, and Logan. So if Gabriel is friends with Jordan, then there should be a row (Jordan, Gabriel) in the Friend table.\n\nNow, for \"Who is friends with Gabriel?\", we want to find all people who are friends with Gabriel. This could be:\n- People X such that (X, Gabriel) is in Friend, OR\n- People X such that (Gabriel, X) is in Friend.\n\nBut the previous query for Jordan only used one direction. However, the question \"Who is friends with Gabriel?\" is symmetric in natural language. But the schema might store the relationship in one direction only.\n\nGiven that the previous query for Jordan only used:\n  T2.name = \"Jordan\"  (so student_id = Jordan's ID) and then got friend_id,\nit suggests that the Friend table is stored with the \"subject\" in student_id",
+        "stage1_SQL": "with Gabriel?\"\n\nFrom the previous context:\n- We know that Gabriel is a high schooler (from the sample output of the last query, which listed Gabriel as a friend of Jordan).\n- The current question is about finding all friends of Gabriel.\n\nWe need to:\n1. Find the ID of Gabriel from the Highschooler table.\n2. Use that ID to find all friends in the Friend table (where Gabriel is either the student_id or friend_id, but typically we consider the relationship as directed? However, in this schema, the Friend table likely represents a symmetric relationship? But note: the previous query for \"friends with Jordan\" only looked at one direction: T2.name = \"Jordan\" and then got T3.name from friend_id. So it's treating the relationship as: if A is friends with B, then in the Friend table, there is a row (A, B). But is it symmetric? The problem doesn't specify, but in the previous query, they only checked one direction.\n\nHowever, note the previous query for \"Who else is Jordan friends with?\" used:\n  WHERE T2.name = \"Jordan\"\nand then selected T3.name from friend_id.\n\nThis implies that the Friend table is stored such that if Jordan is friends with someone, then Jordan is in student_id and the friend is in friend_id. But what if the relationship is stored in the opposite direction? The previous query did not account for that.\n\nBut looking at the sample output: when we asked for friends of Jordan, we got Tiffany, Gabriel, and Logan. So if Gabriel is friends with Jordan, then there should be a row (Jordan, Gabriel) in the Friend table.\n\nNow, for \"Who is friends with Gabriel?\", we want to find all people who are friends with Gabriel. This could be:\n- People X such that (X, Gabriel) is in Friend, OR\n- People X such that (Gabriel, X) is in Friend.\n\nBut the previous query for Jordan only used one direction. However, the question \"Who is friends with Gabriel?\" is symmetric in natural language. But the schema might store the relationship in one direction only.\n\nGiven that the previous query for Jordan only used:\n  T2.name = \"Jordan\"  (so student_id = Jordan's ID) and then got friend_id,\nit suggests that the Friend table is stored with the \"subject\" in student_id",
+        "final_SQL": "SELECT T3.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id = T2.id JOIN Highschooler AS T3 ON T1.friend_id = T3.id WHERE T2.name = \"Gabriel\"",
+        "ref_SQL": "SELECT T3.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id JOIN Highschooler AS T3 ON T1.friend_id  =  T3.id WHERE T2.name  =  \"Gabriel\"",
+        "stage1_applied": false,
+        "stage1_actions": [],
+        "witness_codes": [
+          "EXEC_ERROR"
+        ]
+      },
+      {
+        "qid": "cdev_0672",
+        "db_id": "dog_kennels",
+        "question": "What is the first name of DuBuque?",
+        "evidence": "Previous user requests in chronological order (the current request is in question):\n1. Which street does  Nora Haley live?\n2. What is her home phone number?\n3. What is the email address of Jaclyn? | Do you mean the owner with first name Jaclyn? | Yes Jaclyn Stoltenberg",
+        "old_SQL": "SELECT email_address FROM Owners WHERE first_name  =  \"Jaclyn\" and last_name  =  \"Stoltenberg\"",
+        "base_SQL": "SELECT first_name FROM Professionals WHERE last_name = \"DuBuque\"",
+        "stage1_SQL": "SELECT first_name FROM Professionals WHERE last_name = \"DuBuque\"",
+        "final_SQL": "SELECT first_name FROM Owners WHERE last_name = \"DuBuque\"",
+        "ref_SQL": "SELECT first_name FROM Owners WHERE last_name  =  \"DuBuque\"",
+        "stage1_applied": false,
+        "stage1_actions": [],
+        "witness_codes": [
+          "EMPTY_COLLAPSE",
+          "DISJOINT_BASE_TABLES"
+        ]
+      }
+    ],
+    "examples_reg": [
+      {
+        "qid": "cdev_0070",
+        "db_id": "wta_1",
+        "question": "What are the names of the winner and loser from the longest match?",
+        "evidence": "Previous user requests in chronological order (the current request is in question):\n1. What is the average age of the losers from all matches?\n2. What about the average age of the winners from all matches?\n3. How many winners are left handed?",
+        "old_SQL": "SELECT count ( * )  from matches where winner_hand  =  \"L\"",
+        "base_SQL": "SELECT winner_name, loser_name FROM matches ORDER BY minutes DESC LIMIT 1",
+        "stage1_SQL": "SELECT matches.winner_name, matches.loser_name FROM matches WHERE winner_hand = 'L'",
+        "final_SQL": "SELECT matches.winner_name, matches.loser_name FROM matches WHERE winner_hand = 'L'",
+        "ref_SQL": "SELECT winner_name, loser_name from matches where minutes  =   ( select max ( minutes )  from matches ) ",
+        "stage1_applied": true,
+        "stage1_actions": [],
+        "witness_codes": []
+      },
+      {
+        "qid": "cdev_0211",
+        "db_id": "dog_kennels",
+        "question": "Hmm, I want to know the first and last names of owners and also their emails.",
+        "evidence": "Previous user requests in chronological order (the current request is in question):\n1. Can you show the names of owners and the states they live in? | Do you want the first and last names of owners and the states they live in? | Yes please.",
+        "old_SQL": "SELECT first_name ,  last_name, state FROM Owners",
+        "base_SQL": "SELECT first_name, last_name, email_address FROM Owners",
+        "stage1_SQL": "SELECT Owners.state, first_name, last_name, email_address FROM Owners",
+        "final_SQL": "SELECT Owners.state, first_name, last_name, email_address FROM Owners",
+        "ref_SQL": "SELECT first_name ,  last_name, email_address FROM Owners",
+        "stage1_applied": true,
+        "stage1_actions": [],
+        "witness_codes": []
+      },
+      {
+        "qid": "cdev_0694",
+        "db_id": "course_teach",
+        "question": "great, how many teachers available to conduct the course",
+        "evidence": "Previous user requests in chronological order (the current request is in question):\n1. how many course id numbers\n2. what are the courses",
+        "old_SQL": "SELECT Course FROM course",
+        "base_SQL": "SELECT COUNT(Teacher_ID) FROM teacher",
+        "stage1_SQL": "SELECT COUNT(Teacher_ID) FROM teacher",
+        "final_SQL": "SELECT COUNT(DISTINCT ca.Teacher_ID)\nFROM course_arrange AS ca\nJOIN course AS c ON ca.Course_ID = c.Course_ID",
+        "ref_SQL": "SELECT count ( Teacher_ID )  FROM teacher",
+        "stage1_applied": false,
+        "stage1_actions": [],
+        "witness_codes": [
+          "DISJOINT_BASE_TABLES"
+        ]
+      }
+    ]
+  }
+}

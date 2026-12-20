@@ -1,0 +1,938 @@
+{
+  "utc": "2026-11-27T18:04:29.764601+00:00",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "sqlite_version": "3.50.4",
+  "duckdb_version": "2.0.0",
+  "sizes": [
+    1000,
+    10000,
+    100000,
+    1000000
+  ],
+  "repeats": 5,
+  "timeout_seconds": 5.0,
+  "sqlite": {
+    "indexed_pk": {
+      "1000": {
+        "leakage_present": {
+          "v9_python_materialization": {
+            "timed_out": false,
+            "median_ms": 0.131,
+            "p95_ms": 0.153,
+            "min_ms": 0.128,
+            "peak_python_kb": 43.37,
+            "witness_count": 5
+          },
+          "v10_pushdown_except_limit5": {
+            "timed_out": false,
+            "median_ms": 0.025,
+            "p95_ms": 0.037,
+            "min_ms": 0.022,
+            "peak_python_kb": 1.02,
+            "witness_count": 5
+          },
+          "v10_pushdown_not_exists_limit5": {
+            "timed_out": false,
+            "median_ms": 0.008,
+            "p95_ms": 0.012,
+            "min_ms": 0.008,
+            "peak_python_kb": 1.02,
+            "witness_count": 5
+          }
+        },
+        "clean_contained": {
+          "v9_python_materialization": {
+            "timed_out": false,
+            "median_ms": 0.09,
+            "p95_ms": 0.1,
+            "min_ms": 0.084,
+            "peak_python_kb": 29.05,
+            "witness_count": 0
+          },
+          "v10_pushdown_except_limit5": {
+            "timed_out": false,
+            "median_ms": 0.014,
+            "p95_ms": 0.015,
+            "min_ms": 0.014,
+            "peak_python_kb": 0.81,
+            "witness_count": 0
+          },
+          "v10_pushdown_not_exists_limit5": {
+            "timed_out": false,
+            "median_ms": 0.016,
+            "p95_ms": 0.019,
+            "min_ms": 0.014,
+            "peak_python_kb": 0.81,
+            "witness_count": 0
+          }
+        }
+      },
+      "10000": {
+        "leakage_present": {
+          "v9_python_materialization": {
+            "timed_out": false,
+            "median_ms": 1.359,
+            "p95_ms": 1.398,
+            "min_ms": 1.351,
+            "peak_python_kb": 393.7,
+            "witness_count": 5
+          },
+          "v10_pushdown_except_limit5": {
+            "timed_out": false,
+            "median_ms": 0.211,
+            "p95_ms": 0.234,
+            "min_ms": 0.206,
+            "peak_python_kb": 1.02,
+            "witness_count": 5
+          },
+          "v10_pushdown_not_exists_limit5": {
+            "timed_out": false,
+            "median_ms": 0.008,
+            "p95_ms": 0.011,
+            "min_ms": 0.007,
+            "peak_python_kb": 1.02,
+            "witness_count": 5
+          }
+        },
+        "clean_contained": {
+          "v9_python_materialization": {
+            "timed_out": false,
+            "median_ms": 0.896,
+            "p95_ms": 0.966,
+            "min_ms": 0.86,
+            "peak_python_kb": 189.23,
+            "witness_count": 0
+          },
+          "v10_pushdown_except_limit5": {
+            "timed_out": false,
+            "median_ms": 0.118,
+            "p95_ms": 0.123,
+            "min_ms": 0.116,
+            "peak_python_kb": 0.83,
+            "witness_count": 0
+          },
+          "v10_pushdown_not_exists_limit5": {
+            "timed_out": false,
+            "median_ms": 0.132,
+            "p95_ms": 0.14,
+            "min_ms": 0.128,
+            "peak_python_kb": 0.81,
+            "witness_count": 0
+          }
+        }
+      },
+      "100000": {
+        "leakage_present": {
+          "v9_python_materialization": {
+            "timed_out": false,
+            "median_ms": 15.098,
+            "p95_ms": 15.249,
+            "min_ms": 14.834,
+            "peak_python_kb": 5114.38,
+            "witness_count": 5
+          },
+          "v10_pushdown_except_limit5": {
+            "timed_out": false,
+            "median_ms": 2.459,
+            "p95_ms": 2.476,
+            "min_ms": 2.432,
+            "peak_python_kb": 1.05,
+            "witness_count": 5
+          },
+          "v10_pushdown_not_exists_limit5": {
+            "timed_out": false,
+            "median_ms": 0.008,
+            "p95_ms": 0.009,
+            "min_ms": 0.007,
+            "peak_python_kb": 1.02,
+            "witness_count": 5
+          }
+        },
+        "clean_contained": {
+          "v9_python_materialization": {
+            "timed_out": false,
+            "median_ms": 9.733,
+            "p95_ms": 9.802,
+            "min_ms": 9.588,
+            "peak_python_kb": 2328.16,
+            "witness_count": 0
+          },
+          "v10_pushdown_except_limit5": {
+            "timed_out": false,
+            "median_ms": 1.408,
+            "p95_ms": 1.428,
+            "min_ms": 1.391,
+            "peak_python_kb": 0.83,
+            "witness_count": 0
+          },
+          "v10_pushdown_not_exists_limit5": {
+            "timed_out": false,
+            "median_ms": 1.241,
+            "p95_ms": 1.246,
+            "min_ms": 1.238,
+            "peak_python_kb": 0.83,
+            "witness_count": 0
+          }
+        }
+      },
+      "1000000": {
+        "leakage_present": {
+          "v9_python_materialization": {
+            "timed_out": false,
+            "median_ms": 155.651,
+            "p95_ms": 161.637,
+            "min_ms": 153.5,
+            "peak_python_kb": 36718.41,
+            "witness_count": 5
+          },
+          "v10_pushdown_except_limit5": {
+            "timed_out": false,
+            "median_ms": 26.559,
+            "p95_ms": 26.669,
+            "min_ms": 26.271,
+            "peak_python_kb": 1.05,
+            "witness_count": 5
+          },
+          "v10_pushdown_not_exists_limit5": {
+            "timed_out": false,
+            "median_ms": 0.008,
+            "p95_ms": 0.01,
+            "min_ms": 0.008,
+            "peak_python_kb": 1.02,
+            "witness_count": 5
+          }
+        },
+        "clean_contained": {
+          "v9_python_materialization": {
+            "timed_out": false,
+            "median_ms": 102.276,
+            "p95_ms": 103.439,
+            "min_ms": 101.26,
+            "peak_python_kb": 21958.95,
+            "witness_count": 0
+          },
+          "v10_pushdown_except_limit5": {
+            "timed_out": false,
+            "median_ms": 14.829,
+            "p95_ms": 14.865,
+            "min_ms": 14.623,
+            "peak_python_kb": 0.83,
+            "witness_count": 0
+          },
+          "v10_pushdown_not_exists_limit5": {
+            "timed_out": false,
+            "median_ms": 17.134,
+            "p95_ms": 17.18,
+            "min_ms": 17.083,
+            "peak_python_kb": 0.83,
+            "witness_count": 0
+          }
+        },
+        "explain_query_plan_1M": {
+          "except_leak": [
+            "COMPOUND QUERY",
+            "LEFT-MOST SUBQUERY",
+            "SEARCH orders USING COVERING INDEX idx_stat (status=?)",
+            "EXCEPT USING TEMP B-TREE",
+            "SEARCH orders USING COVERING INDEX idx_reg_stat (region=? AND status=?)"
+          ],
+          "not_exists_leak": [
+            "SEARCH c USING COVERING INDEX idx_stat (status=?)",
+            "CORRELATED SCALAR SUBQUERY 1",
+            "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)"
+          ],
+          "except_clean": [
+            "COMPOUND QUERY",
+            "LEFT-MOST SUBQUERY",
+            "SEARCH orders USING COVERING INDEX idx_reg_stat (region=? AND status=?)",
+            "EXCEPT USING TEMP B-TREE",
+            "SEARCH orders USING COVERING INDEX idx_reg_stat (region=?)"
+          ],
+          "not_exists_clean": [
+            "SEARCH c USING COVERING INDEX idx_reg_stat (region=? AND status=?)",
+            "CORRELATED SCALAR SUBQUERY 1",
+            "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)"
+          ]
+        }
+      }
+    },
+    "unindexed": {
+      "1000": {
+        "leakage_present": {
+          "v9_python_materialization": {
+            "timed_out": false,
+            "median_ms": 0.175,
+            "p95_ms": 0.185,
+            "min_ms": 0.17,
+            "peak_python_kb": 43.37,
+            "witness_count": 5
+          },
+          "v10_pushdown_except_limit5": {
+            "timed_out": false,
+            "median_ms": 0.047,
+            "p95_ms": 0.05,
+            "min_ms": 0.045,
+            "peak_python_kb": 1.02,
+            "witness_count": 5
+          },
+          "v10_pushdown_not_exists_limit5": {
+            "timed_out": false,
+            "median_ms": 0.089,
+            "p95_ms": 0.1,
+            "min_ms": 0.086,
+            "peak_python_kb": 1.05,
+            "witness_count": 5
+          }
+        },
+        "clean_contained": {
+          "v9_python_materialization": {
+            "timed_out": false,
+            "median_ms": 0.123,
+            "p95_ms": 0.126,
+            "min_ms": 0.123,
+            "peak_python_kb": 29.05,
+            "witness_count": 0
+          },
+          "v10_pushdown_except_limit5": {
+            "timed_out": false,
+            "median_ms": 0.039,
+            "p95_ms": 0.04,
+            "min_ms": 0.036,
+            "peak_python_kb": 0.81,
+            "witness_count": 0
+          },
+          "v10_pushdown_not_exists_limit5": {
+            "timed_out": false,
+            "median_ms": 0.769,
+            "p95_ms": 0.794,
+            "min_ms": 0.763,
+            "peak_python_kb": 0.83,
+            "witness_count": 0
+          }
+        }
+      },
+      "10000": {
+        "leakage_present": {
+          "v9_python_materialization": {
+            "timed_out": false,
+            "median_ms": 1.791,
+            "p95_ms": 1.845,
+            "min_ms": 1.777,
+            "peak_python_kb": 393.73,
+            "witness_count": 5
+          },
+          "v10_pushdown_except_limit5": {
+            "timed_out": false,
+            "median_ms": 0.485,
+            "p95_ms": 0.518,
+            "min_ms": 0.479,
+            "peak_python_kb": 1.05,
+            "witness_count": 5
+          },
+          "v10_pushdown_not_exists_limit5": {
+            "timed_out": false,
+            "median_ms": 0.758,
+            "p95_ms": 0.811,
+            "min_ms": 0.722,
+            "peak_python_kb": 1.05,
+            "witness_count": 5
+          }
+        },
+        "clean_contained": {
+          "v9_python_materialization": {
+            "timed_out": false,
+            "median_ms": 1.194,
+            "p95_ms": 1.276,
+            "min_ms": 1.179,
+            "peak_python_kb": 189.26,
+            "witness_count": 0
+          },
+          "v10_pushdown_except_limit5": {
+            "timed_out": false,
+            "median_ms": 0.385,
+            "p95_ms": 0.428,
+            "min_ms": 0.358,
+            "peak_python_kb": 0.83,
+            "witness_count": 0
+          },
+          "v10_pushdown_not_exists_limit5": {
+            "timed_out": false,
+            "median_ms": 72.049,
+            "p95_ms": 72.291,
+            "min_ms": 72.013,
+            "peak_python_kb": 0.83,
+            "witness_count": 0
+          }
+        }
+      },
+      "100000": {
+        "leakage_present": {
+          "v9_python_materialization": {
+            "timed_out": false,
+            "median_ms": 20.794,
+            "p95_ms": 20.815,
+            "min_ms": 20.713,
+            "peak_python_kb": 5114.38,
+            "witness_count": 5
+          },
+          "v10_pushdown_except_limit5": {
+            "timed_out": false,
+            "median_ms": 5.715,
+            "p95_ms": 5.759,
+            "min_ms": 5.632,
+            "peak_python_kb": 1.05,
+            "witness_count": 5
+          },
+          "v10_pushdown_not_exists_limit5": {
+            "timed_out": false,
+            "median_ms": 8.701,
+            "p95_ms": 8.774,
+            "min_ms": 8.623,
+            "peak_python_kb": 1.05,
+            "witness_count": 5
+          }
+        },
+        "clean_contained": {
+          "v9_python_materialization": {
+            "timed_out": false,
+            "median_ms": 14.459,
+            "p95_ms": 14.661,
+            "min_ms": 14.404,
+            "peak_python_kb": 2328.16,
+            "witness_count": 0
+          },
+          "v10_pushdown_except_limit5": {
+            "timed_out": false,
+            "median_ms": 4.496,
+            "p95_ms": 4.63,
+            "min_ms": 4.455,
+            "peak_python_kb": 0.83,
+            "witness_count": 0
+          },
+          "v10_pushdown_not_exists_limit5": {
+            "timed_out": true,
+            "error": "OperationalError: interrupted",
+            "timeout_ms": 5000.0
+          }
+        }
+      },
+      "1000000": {
+        "leakage_present": {
+          "v9_python_materialization": {
+            "timed_out": false,
+            "median_ms": 213.802,
+            "p95_ms": 218.759,
+            "min_ms": 211.089,
+            "peak_python_kb": 36718.41,
+            "witness_count": 5
+          },
+          "v10_pushdown_except_limit5": {
+            "timed_out": false,
+            "median_ms": 60.098,
+            "p95_ms": 60.15,
+            "min_ms": 59.857,
+            "peak_python_kb": 1.05,
+            "witness_count": 5
+          },
+          "v10_pushdown_not_exists_limit5": {
+            "timed_out": false,
+            "median_ms": 90.326,
+            "p95_ms": 90.631,
+            "min_ms": 89.472,
+            "peak_python_kb": 1.05,
+            "witness_count": 5
+          }
+        },
+        "clean_contained": {
+          "v9_python_materialization": {
+            "timed_out": false,
+            "median_ms": 151.835,
+            "p95_ms": 152.376,
+            "min_ms": 151.493,
+            "peak_python_kb": 21958.95,
+            "witness_count": 0
+          },
+          "v10_pushdown_except_limit5": {
+            "timed_out": false,
+            "median_ms": 46.884,
+            "p95_ms": 47.37,
+            "min_ms": 46.398,
+            "peak_python_kb": 0.83,
+            "witness_count": 0
+          },
+          "v10_pushdown_not_exists_limit5": {
+            "timed_out": true,
+            "error": "OperationalError: interrupted",
+            "timeout_ms": 5000.0
+          }
+        },
+        "explain_query_plan_1M": {
+          "except_leak": [
+            "COMPOUND QUERY",
+            "LEFT-MOST SUBQUERY",
+            "SCAN orders",
+            "EXCEPT USING TEMP B-TREE",
+            "SCAN orders"
+          ],
+          "not_exists_leak": [
+            "SCAN c",
+            "CORRELATED SCALAR SUBQUERY 1",
+            "SCAN p",
+            "USE TEMP B-TREE FOR DISTINCT"
+          ],
+          "except_clean": [
+            "COMPOUND QUERY",
+            "LEFT-MOST SUBQUERY",
+            "SCAN orders",
+            "EXCEPT USING TEMP B-TREE",
+            "SCAN orders"
+          ],
+          "not_exists_clean": [
+            "SCAN c",
+            "CORRELATED SCALAR SUBQUERY 1",
+            "SCAN p",
+            "USE TEMP B-TREE FOR DISTINCT"
+          ]
+        }
+      }
+    }
+  },
+  "duckdb": {
+    "indexed_pk": {
+      "1000": {
+        "leakage_present": {
+          "v9_python_materialization": {
+            "timed_out": false,
+            "median_ms": 0.842,
+            "p95_ms": 1.024,
+            "min_ms": 0.783,
+            "peak_python_kb": 43.02,
+            "witness_count": 5
+          },
+          "v10_pushdown_except_limit5": {
+            "timed_out": false,
+            "median_ms": 0.815,
+            "p95_ms": 1.061,
+            "min_ms": 0.766,
+            "peak_python_kb": 0.6,
+            "witness_count": 5
+          },
+          "v10_pushdown_not_exists_limit5": {
+            "timed_out": false,
+            "median_ms": 0.486,
+            "p95_ms": 0.656,
+            "min_ms": 0.457,
+            "peak_python_kb": 0.54,
+            "witness_count": 5
+          }
+        },
+        "clean_contained": {
+          "v9_python_materialization": {
+            "timed_out": false,
+            "median_ms": 0.606,
+            "p95_ms": 0.617,
+            "min_ms": 0.583,
+            "peak_python_kb": 28.7,
+            "witness_count": 0
+          },
+          "v10_pushdown_except_limit5": {
+            "timed_out": false,
+            "median_ms": 0.588,
+            "p95_ms": 0.658,
+            "min_ms": 0.527,
+            "peak_python_kb": 0.18,
+            "witness_count": 0
+          },
+          "v10_pushdown_not_exists_limit5": {
+            "timed_out": false,
+            "median_ms": 0.471,
+            "p95_ms": 0.501,
+            "min_ms": 0.41,
+            "peak_python_kb": 0.18,
+            "witness_count": 0
+          }
+        }
+      },
+      "10000": {
+        "leakage_present": {
+          "v9_python_materialization": {
+            "timed_out": false,
+            "median_ms": 1.597,
+            "p95_ms": 1.647,
+            "min_ms": 1.563,
+            "peak_python_kb": 393.36,
+            "witness_count": 5
+          },
+          "v10_pushdown_except_limit5": {
+            "timed_out": false,
+            "median_ms": 0.818,
+            "p95_ms": 0.946,
+            "min_ms": 0.728,
+            "peak_python_kb": 0.66,
+            "witness_count": 5
+          },
+          "v10_pushdown_not_exists_limit5": {
+            "timed_out": false,
+            "median_ms": 0.549,
+            "p95_ms": 0.611,
+            "min_ms": 0.48,
+            "peak_python_kb": 0.54,
+            "witness_count": 5
+          }
+        },
+        "clean_contained": {
+          "v9_python_materialization": {
+            "timed_out": false,
+            "median_ms": 1.185,
+            "p95_ms": 1.21,
+            "min_ms": 1.099,
+            "peak_python_kb": 188.89,
+            "witness_count": 0
+          },
+          "v10_pushdown_except_limit5": {
+            "timed_out": false,
+            "median_ms": 0.629,
+            "p95_ms": 0.691,
+            "min_ms": 0.581,
+            "peak_python_kb": 0.18,
+            "witness_count": 0
+          },
+          "v10_pushdown_not_exists_limit5": {
+            "timed_out": false,
+            "median_ms": 0.473,
+            "p95_ms": 0.483,
+            "min_ms": 0.447,
+            "peak_python_kb": 0.18,
+            "witness_count": 0
+          }
+        }
+      },
+      "100000": {
+        "leakage_present": {
+          "v9_python_materialization": {
+            "timed_out": false,
+            "median_ms": 13.865,
+            "p95_ms": 13.936,
+            "min_ms": 13.814,
+            "peak_python_kb": 5114.02,
+            "witness_count": 5
+          },
+          "v10_pushdown_except_limit5": {
+            "timed_out": false,
+            "median_ms": 1.253,
+            "p95_ms": 1.521,
+            "min_ms": 1.232,
+            "peak_python_kb": 0.66,
+            "witness_count": 5
+          },
+          "v10_pushdown_not_exists_limit5": {
+            "timed_out": false,
+            "median_ms": 0.738,
+            "p95_ms": 0.906,
+            "min_ms": 0.707,
+            "peak_python_kb": 0.54,
+            "witness_count": 5
+          }
+        },
+        "clean_contained": {
+          "v9_python_materialization": {
+            "timed_out": false,
+            "median_ms": 8.74,
+            "p95_ms": 8.958,
+            "min_ms": 8.611,
+            "peak_python_kb": 2327.8,
+            "witness_count": 0
+          },
+          "v10_pushdown_except_limit5": {
+            "timed_out": false,
+            "median_ms": 0.829,
+            "p95_ms": 1.051,
+            "min_ms": 0.768,
+            "peak_python_kb": 0.18,
+            "witness_count": 0
+          },
+          "v10_pushdown_not_exists_limit5": {
+            "timed_out": false,
+            "median_ms": 0.802,
+            "p95_ms": 0.818,
+            "min_ms": 0.759,
+            "peak_python_kb": 0.18,
+            "witness_count": 0
+          }
+        }
+      },
+      "1000000": {
+        "leakage_present": {
+          "v9_python_materialization": {
+            "timed_out": false,
+            "median_ms": 137.308,
+            "p95_ms": 137.809,
+            "min_ms": 135.218,
+            "peak_python_kb": 36718.05,
+            "witness_count": 5
+          },
+          "v10_pushdown_except_limit5": {
+            "timed_out": false,
+            "median_ms": 4.43,
+            "p95_ms": 4.947,
+            "min_ms": 4.375,
+            "peak_python_kb": 0.7,
+            "witness_count": 5
+          },
+          "v10_pushdown_not_exists_limit5": {
+            "timed_out": false,
+            "median_ms": 1.962,
+            "p95_ms": 2.368,
+            "min_ms": 1.918,
+            "peak_python_kb": 0.54,
+            "witness_count": 5
+          }
+        },
+        "clean_contained": {
+          "v9_python_materialization": {
+            "timed_out": false,
+            "median_ms": 86.481,
+            "p95_ms": 86.694,
+            "min_ms": 86.175,
+            "peak_python_kb": 21958.58,
+            "witness_count": 0
+          },
+          "v10_pushdown_except_limit5": {
+            "timed_out": false,
+            "median_ms": 3.04,
+            "p95_ms": 3.257,
+            "min_ms": 2.989,
+            "peak_python_kb": 0.18,
+            "witness_count": 0
+          },
+          "v10_pushdown_not_exists_limit5": {
+            "timed_out": false,
+            "median_ms": 2.297,
+            "p95_ms": 2.766,
+            "min_ms": 2.26,
+            "peak_python_kb": 0.18,
+            "witness_count": 0
+          }
+        }
+      }
+    },
+    "unindexed": {
+      "1000": {
+        "leakage_present": {
+          "v9_python_materialization": {
+            "timed_out": false,
+            "median_ms": 0.602,
+            "p95_ms": 0.74,
+            "min_ms": 0.537,
+            "peak_python_kb": 43.02,
+            "witness_count": 5
+          },
+          "v10_pushdown_except_limit5": {
+            "timed_out": false,
+            "median_ms": 0.701,
+            "p95_ms": 0.72,
+            "min_ms": 0.701,
+            "peak_python_kb": 0.6,
+            "witness_count": 5
+          },
+          "v10_pushdown_not_exists_limit5": {
+            "timed_out": false,
+            "median_ms": 0.462,
+            "p95_ms": 0.698,
+            "min_ms": 0.436,
+            "peak_python_kb": 0.54,
+            "witness_count": 5
+          }
+        },
+        "clean_contained": {
+          "v9_python_materialization": {
+            "timed_out": false,
+            "median_ms": 0.528,
+            "p95_ms": 0.564,
+            "min_ms": 0.507,
+            "peak_python_kb": 28.7,
+            "witness_count": 0
+          },
+          "v10_pushdown_except_limit5": {
+            "timed_out": false,
+            "median_ms": 0.532,
+            "p95_ms": 0.673,
+            "min_ms": 0.518,
+            "peak_python_kb": 0.18,
+            "witness_count": 0
+          },
+          "v10_pushdown_not_exists_limit5": {
+            "timed_out": false,
+            "median_ms": 0.439,
+            "p95_ms": 0.464,
+            "min_ms": 0.403,
+            "peak_python_kb": 0.18,
+            "witness_count": 0
+          }
+        }
+      },
+      "10000": {
+        "leakage_present": {
+          "v9_python_materialization": {
+            "timed_out": false,
+            "median_ms": 1.596,
+            "p95_ms": 1.659,
+            "min_ms": 1.561,
+            "peak_python_kb": 393.36,
+            "witness_count": 5
+          },
+          "v10_pushdown_except_limit5": {
+            "timed_out": false,
+            "median_ms": 0.794,
+            "p95_ms": 0.836,
+            "min_ms": 0.727,
+            "peak_python_kb": 0.66,
+            "witness_count": 5
+          },
+          "v10_pushdown_not_exists_limit5": {
+            "timed_out": false,
+            "median_ms": 0.492,
+            "p95_ms": 0.587,
+            "min_ms": 0.477,
+            "peak_python_kb": 0.54,
+            "witness_count": 5
+          }
+        },
+        "clean_contained": {
+          "v9_python_materialization": {
+            "timed_out": false,
+            "median_ms": 1.099,
+            "p95_ms": 1.169,
+            "min_ms": 1.071,
+            "peak_python_kb": 188.89,
+            "witness_count": 0
+          },
+          "v10_pushdown_except_limit5": {
+            "timed_out": false,
+            "median_ms": 0.57,
+            "p95_ms": 0.721,
+            "min_ms": 0.512,
+            "peak_python_kb": 0.18,
+            "witness_count": 0
+          },
+          "v10_pushdown_not_exists_limit5": {
+            "timed_out": false,
+            "median_ms": 0.46,
+            "p95_ms": 0.507,
+            "min_ms": 0.444,
+            "peak_python_kb": 0.18,
+            "witness_count": 0
+          }
+        }
+      },
+      "100000": {
+        "leakage_present": {
+          "v9_python_materialization": {
+            "timed_out": false,
+            "median_ms": 13.723,
+            "p95_ms": 13.872,
+            "min_ms": 13.623,
+            "peak_python_kb": 5114.02,
+            "witness_count": 5
+          },
+          "v10_pushdown_except_limit5": {
+            "timed_out": false,
+            "median_ms": 1.234,
+            "p95_ms": 1.274,
+            "min_ms": 1.192,
+            "peak_python_kb": 0.6,
+            "witness_count": 5
+          },
+          "v10_pushdown_not_exists_limit5": {
+            "timed_out": false,
+            "median_ms": 0.716,
+            "p95_ms": 0.916,
+            "min_ms": 0.659,
+            "peak_python_kb": 0.54,
+            "witness_count": 5
+          }
+        },
+        "clean_contained": {
+          "v9_python_materialization": {
+            "timed_out": false,
+            "median_ms": 8.781,
+            "p95_ms": 9.004,
+            "min_ms": 8.626,
+            "peak_python_kb": 2327.8,
+            "witness_count": 0
+          },
+          "v10_pushdown_except_limit5": {
+            "timed_out": false,
+            "median_ms": 0.853,
+            "p95_ms": 1.007,
+            "min_ms": 0.772,
+            "peak_python_kb": 0.18,
+            "witness_count": 0
+          },
+          "v10_pushdown_not_exists_limit5": {
+            "timed_out": false,
+            "median_ms": 0.783,
+            "p95_ms": 0.804,
+            "min_ms": 0.76,
+            "peak_python_kb": 0.18,
+            "witness_count": 0
+          }
+        }
+      },
+      "1000000": {
+        "leakage_present": {
+          "v9_python_materialization": {
+            "timed_out": false,
+            "median_ms": 136.023,
+            "p95_ms": 137.323,
+            "min_ms": 135.02,
+            "peak_python_kb": 36718.05,
+            "witness_count": 5
+          },
+          "v10_pushdown_except_limit5": {
+            "timed_out": false,
+            "median_ms": 4.294,
+            "p95_ms": 4.369,
+            "min_ms": 4.235,
+            "peak_python_kb": 0.7,
+            "witness_count": 5
+          },
+          "v10_pushdown_not_exists_limit5": {
+            "timed_out": false,
+            "median_ms": 1.879,
+            "p95_ms": 1.98,
+            "min_ms": 1.824,
+            "peak_python_kb": 0.54,
+            "witness_count": 5
+          }
+        },
+        "clean_contained": {
+          "v9_python_materialization": {
+            "timed_out": false,
+            "median_ms": 85.897,
+            "p95_ms": 87.211,
+            "min_ms": 85.673,
+            "peak_python_kb": 21958.58,
+            "witness_count": 0
+          },
+          "v10_pushdown_except_limit5": {
+            "timed_out": false,
+            "median_ms": 2.999,
+            "p95_ms": 3.14,
+            "min_ms": 2.925,
+            "peak_python_kb": 0.18,
+            "witness_count": 0
+          },
+          "v10_pushdown_not_exists_limit5": {
+            "timed_out": false,
+            "median_ms": 2.35,
+            "p95_ms": 2.684,
+            "min_ms": 2.229,
+            "peak_python_kb": 0.18,
+            "witness_count": 0
+          }
+        }
+      }
+    }
+  }
+}

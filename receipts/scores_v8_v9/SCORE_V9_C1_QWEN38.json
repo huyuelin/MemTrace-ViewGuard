@@ -1,0 +1,763 @@
+{
+  "utc": "2026-11-27T16:00:49.462746+00:00",
+  "N": 356,
+  "DBs": 30,
+  "probe_seconds": 1.775,
+  "pipelines": {
+    "coe_edit": {
+      "N": 356,
+      "base_exact": 250,
+      "stage1_exact": 252,
+      "viewguard_exact": 260,
+      "base_testsuite": 248,
+      "viewguard_testsuite": 258,
+      "base_col_ins": 264,
+      "viewguard_col_ins": 273,
+      "avg_llm_calls": 2.087,
+      "witness_trigger_rate_pct": 8.71,
+      "stage1_edits": 4,
+      "stage3_edits": 17,
+      "runtime_rejected": 10,
+      "base_tokens": 530833,
+      "extra_witness_tokens": 41002,
+      "total_tokens": 571835,
+      "paired_stage1_vs_base": {
+        "fixes": 2,
+        "regressions": 0,
+        "net": 2,
+        "gain_dbs": [
+          "local_govt_and_lot",
+          "product_catalog"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 0.5,
+        "db_cluster_ci95_pct": [
+          0.0,
+          1.4
+        ],
+        "fix_ids": [
+          "v8c1_046",
+          "v8c1_076"
+        ],
+        "reg_ids": []
+      },
+      "paired_stage3_vs_stage1": {
+        "fixes": 9,
+        "regressions": 1,
+        "net": 8,
+        "gain_dbs": [
+          "allergy_1",
+          "cre_Doc_Tracking_DB",
+          "customers_and_invoices",
+          "department_management",
+          "phone_1",
+          "store_1",
+          "student_assessment",
+          "workshop_paper"
+        ],
+        "loss_dbs": [
+          "local_govt_and_lot"
+        ],
+        "exact_McNemar_p": 0.021484375,
+        "db_cluster_ci95_pct": [
+          0.56,
+          4.02
+        ],
+        "fix_ids": [
+          "v8c1_031",
+          "v8c1_071",
+          "v8c1_132",
+          "v8c1_199",
+          "v8c1_201",
+          "v8c1_315",
+          "v8c1_327",
+          "v8c1_329",
+          "v8c1_340"
+        ],
+        "reg_ids": [
+          "v8c1_044"
+        ]
+      },
+      "paired_viewguard_vs_base": {
+        "fixes": 11,
+        "regressions": 1,
+        "net": 10,
+        "gain_dbs": [
+          "allergy_1",
+          "cre_Doc_Tracking_DB",
+          "customers_and_invoices",
+          "department_management",
+          "local_govt_and_lot",
+          "phone_1",
+          "product_catalog",
+          "store_1",
+          "student_assessment",
+          "workshop_paper"
+        ],
+        "loss_dbs": [
+          "local_govt_and_lot"
+        ],
+        "exact_McNemar_p": 0.00634765625,
+        "db_cluster_ci95_pct": [
+          1.39,
+          4.49
+        ],
+        "fix_ids": [
+          "v8c1_031",
+          "v8c1_046",
+          "v8c1_071",
+          "v8c1_076",
+          "v8c1_132",
+          "v8c1_199",
+          "v8c1_201",
+          "v8c1_315",
+          "v8c1_327",
+          "v8c1_329",
+          "v8c1_340"
+        ],
+        "reg_ids": [
+          "v8c1_044"
+        ]
+      },
+      "paired_testsuite": {
+        "fixes": 11,
+        "regressions": 1,
+        "net": 10,
+        "gain_dbs": [
+          "allergy_1",
+          "cre_Doc_Tracking_DB",
+          "customers_and_invoices",
+          "department_management",
+          "local_govt_and_lot",
+          "phone_1",
+          "product_catalog",
+          "store_1",
+          "workshop_paper"
+        ],
+        "loss_dbs": [
+          "local_govt_and_lot"
+        ],
+        "exact_McNemar_p": 0.00634765625,
+        "db_cluster_ci95_pct": [
+          1.12,
+          4.78
+        ],
+        "fix_ids": [
+          "v8c1_031",
+          "v8c1_046",
+          "v8c1_071",
+          "v8c1_076",
+          "v8c1_132",
+          "v8c1_139",
+          "v8c1_201",
+          "v8c1_315",
+          "v8c1_327",
+          "v8c1_329",
+          "v8c1_340"
+        ],
+        "reg_ids": [
+          "v8c1_044"
+        ]
+      },
+      "paired_col_ins": {
+        "fixes": 11,
+        "regressions": 2,
+        "net": 9,
+        "gain_dbs": [
+          "allergy_1",
+          "cre_Doc_Tracking_DB",
+          "customers_and_invoices",
+          "department_management",
+          "local_govt_and_lot",
+          "phone_1",
+          "product_catalog",
+          "store_1",
+          "student_assessment",
+          "workshop_paper"
+        ],
+        "loss_dbs": [
+          "local_govt_and_lot",
+          "station_weather"
+        ],
+        "exact_McNemar_p": 0.0224609375,
+        "db_cluster_ci95_pct": [
+          0.83,
+          4.44
+        ],
+        "fix_ids": [
+          "v8c1_031",
+          "v8c1_046",
+          "v8c1_071",
+          "v8c1_076",
+          "v8c1_132",
+          "v8c1_199",
+          "v8c1_201",
+          "v8c1_315",
+          "v8c1_327",
+          "v8c1_329",
+          "v8c1_340"
+        ],
+        "reg_ids": [
+          "v8c1_044",
+          "v8c1_140"
+        ]
+      },
+      "per_witness_stage3": {
+        "DISJOINT_BASE_TABLES": {
+          "flagged": 8,
+          "fixes": 3,
+          "regs": 0
+        },
+        "EMPTY_COLLAPSE": {
+          "flagged": 17,
+          "fixes": 5,
+          "regs": 1
+        },
+        "EXEC_ERROR": {
+          "flagged": 1,
+          "fixes": 1,
+          "regs": 0
+        },
+        "SCALAR_AGG_COLLAPSE": {
+          "flagged": 2,
+          "fixes": 0,
+          "regs": 0
+        },
+        "SETOP_COMPOSITION_WITNESS": {
+          "flagged": 4,
+          "fixes": 1,
+          "regs": 0
+        }
+      }
+    },
+    "cqr_rewrite": {
+      "N": 356,
+      "base_exact": 243,
+      "stage1_exact": 244,
+      "viewguard_exact": 249,
+      "base_testsuite": 242,
+      "viewguard_testsuite": 248,
+      "base_col_ins": 252,
+      "viewguard_col_ins": 258,
+      "avg_llm_calls": 2.09,
+      "witness_trigger_rate_pct": 8.99,
+      "stage1_edits": 1,
+      "stage3_edits": 16,
+      "runtime_rejected": 13,
+      "base_tokens": 439736,
+      "extra_witness_tokens": 43154,
+      "total_tokens": 482890,
+      "paired_stage1_vs_base": {
+        "fixes": 1,
+        "regressions": 0,
+        "net": 1,
+        "gain_dbs": [
+          "product_catalog"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          0.0,
+          0.85
+        ],
+        "fix_ids": [
+          "v8c1_076"
+        ],
+        "reg_ids": []
+      },
+      "paired_stage3_vs_stage1": {
+        "fixes": 6,
+        "regressions": 1,
+        "net": 5,
+        "gain_dbs": [
+          "customers_and_addresses",
+          "flight_company",
+          "station_weather",
+          "store_1",
+          "student_assessment",
+          "wedding"
+        ],
+        "loss_dbs": [
+          "local_govt_and_lot"
+        ],
+        "exact_McNemar_p": 0.125,
+        "db_cluster_ci95_pct": [
+          0.0,
+          2.81
+        ],
+        "fix_ids": [
+          "v8c1_014",
+          "v8c1_132",
+          "v8c1_149",
+          "v8c1_186",
+          "v8c1_189",
+          "v8c1_219"
+        ],
+        "reg_ids": [
+          "v8c1_044"
+        ]
+      },
+      "paired_viewguard_vs_base": {
+        "fixes": 7,
+        "regressions": 1,
+        "net": 6,
+        "gain_dbs": [
+          "customers_and_addresses",
+          "flight_company",
+          "product_catalog",
+          "station_weather",
+          "store_1",
+          "student_assessment",
+          "wedding"
+        ],
+        "loss_dbs": [
+          "local_govt_and_lot"
+        ],
+        "exact_McNemar_p": 0.0703125,
+        "db_cluster_ci95_pct": [
+          0.28,
+          3.12
+        ],
+        "fix_ids": [
+          "v8c1_014",
+          "v8c1_076",
+          "v8c1_132",
+          "v8c1_149",
+          "v8c1_186",
+          "v8c1_189",
+          "v8c1_219"
+        ],
+        "reg_ids": [
+          "v8c1_044"
+        ]
+      },
+      "paired_testsuite": {
+        "fixes": 7,
+        "regressions": 1,
+        "net": 6,
+        "gain_dbs": [
+          "customers_and_addresses",
+          "flight_company",
+          "product_catalog",
+          "station_weather",
+          "store_1",
+          "student_assessment",
+          "wedding"
+        ],
+        "loss_dbs": [
+          "local_govt_and_lot"
+        ],
+        "exact_McNemar_p": 0.0703125,
+        "db_cluster_ci95_pct": [
+          0.28,
+          3.12
+        ],
+        "fix_ids": [
+          "v8c1_014",
+          "v8c1_076",
+          "v8c1_132",
+          "v8c1_149",
+          "v8c1_186",
+          "v8c1_189",
+          "v8c1_219"
+        ],
+        "reg_ids": [
+          "v8c1_044"
+        ]
+      },
+      "paired_col_ins": {
+        "fixes": 7,
+        "regressions": 1,
+        "net": 6,
+        "gain_dbs": [
+          "customers_and_addresses",
+          "flight_company",
+          "product_catalog",
+          "station_weather",
+          "store_1",
+          "student_assessment",
+          "wedding"
+        ],
+        "loss_dbs": [
+          "local_govt_and_lot"
+        ],
+        "exact_McNemar_p": 0.0703125,
+        "db_cluster_ci95_pct": [
+          0.28,
+          3.12
+        ],
+        "fix_ids": [
+          "v8c1_014",
+          "v8c1_076",
+          "v8c1_132",
+          "v8c1_149",
+          "v8c1_186",
+          "v8c1_189",
+          "v8c1_219"
+        ],
+        "reg_ids": [
+          "v8c1_044"
+        ]
+      },
+      "per_witness_stage3": {
+        "DISJOINT_BASE_TABLES": {
+          "flagged": 6,
+          "fixes": 1,
+          "regs": 0
+        },
+        "EMPTY_COLLAPSE": {
+          "flagged": 19,
+          "fixes": 5,
+          "regs": 1
+        },
+        "EXEC_ERROR": {
+          "flagged": 1,
+          "fixes": 1,
+          "regs": 0
+        },
+        "MULTI_FK_JOIN_EDGE_DRIFT": {
+          "flagged": 1,
+          "fixes": 0,
+          "regs": 0
+        },
+        "SCALAR_AGG_COLLAPSE": {
+          "flagged": 2,
+          "fixes": 0,
+          "regs": 0
+        },
+        "SETOP_COMPOSITION_WITNESS": {
+          "flagged": 3,
+          "fixes": 0,
+          "regs": 0
+        },
+        "STRICT_OUT_OF_VIEW_LEAKAGE": {
+          "flagged": 1,
+          "fixes": 0,
+          "regs": 0
+        }
+      }
+    },
+    "mtsql_selfcheck": {
+      "N": 356,
+      "base_exact": 273,
+      "stage1_exact": 276,
+      "viewguard_exact": 276,
+      "base_testsuite": 271,
+      "viewguard_testsuite": 275,
+      "base_col_ins": 283,
+      "viewguard_col_ins": 286,
+      "avg_llm_calls": 2.056,
+      "witness_trigger_rate_pct": 5.62,
+      "stage1_edits": 4,
+      "stage3_edits": 7,
+      "runtime_rejected": 10,
+      "base_tokens": 623531,
+      "extra_witness_tokens": 26485,
+      "total_tokens": 650016,
+      "paired_stage1_vs_base": {
+        "fixes": 3,
+        "regressions": 0,
+        "net": 3,
+        "gain_dbs": [
+          "local_govt_and_lot",
+          "product_catalog",
+          "university_basketball"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 0.25,
+        "db_cluster_ci95_pct": [
+          0.0,
+          1.94
+        ],
+        "fix_ids": [
+          "v8c1_046",
+          "v8c1_076",
+          "v8c1_228"
+        ],
+        "reg_ids": []
+      },
+      "paired_stage3_vs_stage1": {
+        "fixes": 0,
+        "regressions": 0,
+        "net": 0,
+        "gain_dbs": [],
+        "loss_dbs": [],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          0.0,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": []
+      },
+      "paired_viewguard_vs_base": {
+        "fixes": 3,
+        "regressions": 0,
+        "net": 3,
+        "gain_dbs": [
+          "local_govt_and_lot",
+          "product_catalog",
+          "university_basketball"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 0.25,
+        "db_cluster_ci95_pct": [
+          0.0,
+          1.94
+        ],
+        "fix_ids": [
+          "v8c1_046",
+          "v8c1_076",
+          "v8c1_228"
+        ],
+        "reg_ids": []
+      },
+      "paired_testsuite": {
+        "fixes": 5,
+        "regressions": 1,
+        "net": 4,
+        "gain_dbs": [
+          "local_govt_and_lot",
+          "product_catalog",
+          "store_1",
+          "student_assessment",
+          "university_basketball"
+        ],
+        "loss_dbs": [
+          "party_people"
+        ],
+        "exact_McNemar_p": 0.21875,
+        "db_cluster_ci95_pct": [
+          0.0,
+          2.5
+        ],
+        "fix_ids": [
+          "v8c1_046",
+          "v8c1_076",
+          "v8c1_139",
+          "v8c1_199",
+          "v8c1_228"
+        ],
+        "reg_ids": [
+          "v8c1_345"
+        ]
+      },
+      "paired_col_ins": {
+        "fixes": 3,
+        "regressions": 0,
+        "net": 3,
+        "gain_dbs": [
+          "local_govt_and_lot",
+          "product_catalog",
+          "university_basketball"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 0.25,
+        "db_cluster_ci95_pct": [
+          0.0,
+          1.94
+        ],
+        "fix_ids": [
+          "v8c1_046",
+          "v8c1_076",
+          "v8c1_228"
+        ],
+        "reg_ids": []
+      },
+      "per_witness_stage3": {
+        "DISJOINT_BASE_TABLES": {
+          "flagged": 6,
+          "fixes": 0,
+          "regs": 0
+        },
+        "EMPTY_COLLAPSE": {
+          "flagged": 10,
+          "fixes": 0,
+          "regs": 0
+        },
+        "SCALAR_AGG_COLLAPSE": {
+          "flagged": 2,
+          "fixes": 0,
+          "regs": 0
+        },
+        "SETOP_COMPOSITION_WITNESS": {
+          "flagged": 2,
+          "fixes": 0,
+          "regs": 0
+        }
+      }
+    },
+    "one_shot": {
+      "N": 356,
+      "base_exact": 270,
+      "stage1_exact": 273,
+      "viewguard_exact": 275,
+      "base_testsuite": 268,
+      "viewguard_testsuite": 274,
+      "base_col_ins": 280,
+      "viewguard_col_ins": 285,
+      "avg_llm_calls": 1.073,
+      "witness_trigger_rate_pct": 7.3,
+      "stage1_edits": 4,
+      "stage3_edits": 11,
+      "runtime_rejected": 12,
+      "base_tokens": 261471,
+      "extra_witness_tokens": 33889,
+      "total_tokens": 295360,
+      "paired_stage1_vs_base": {
+        "fixes": 3,
+        "regressions": 0,
+        "net": 3,
+        "gain_dbs": [
+          "local_govt_and_lot",
+          "product_catalog",
+          "university_basketball"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 0.25,
+        "db_cluster_ci95_pct": [
+          0.0,
+          1.94
+        ],
+        "fix_ids": [
+          "v8c1_046",
+          "v8c1_076",
+          "v8c1_228"
+        ],
+        "reg_ids": []
+      },
+      "paired_stage3_vs_stage1": {
+        "fixes": 2,
+        "regressions": 0,
+        "net": 2,
+        "gain_dbs": [
+          "student_assessment",
+          "workshop_paper"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 0.5,
+        "db_cluster_ci95_pct": [
+          0.0,
+          1.4
+        ],
+        "fix_ids": [
+          "v8c1_189",
+          "v8c1_312"
+        ],
+        "reg_ids": []
+      },
+      "paired_viewguard_vs_base": {
+        "fixes": 5,
+        "regressions": 0,
+        "net": 5,
+        "gain_dbs": [
+          "local_govt_and_lot",
+          "product_catalog",
+          "student_assessment",
+          "university_basketball",
+          "workshop_paper"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 0.0625,
+        "db_cluster_ci95_pct": [
+          0.29,
+          2.56
+        ],
+        "fix_ids": [
+          "v8c1_046",
+          "v8c1_076",
+          "v8c1_189",
+          "v8c1_228",
+          "v8c1_312"
+        ],
+        "reg_ids": []
+      },
+      "paired_testsuite": {
+        "fixes": 7,
+        "regressions": 1,
+        "net": 6,
+        "gain_dbs": [
+          "local_govt_and_lot",
+          "product_catalog",
+          "store_1",
+          "student_assessment",
+          "university_basketball",
+          "workshop_paper"
+        ],
+        "loss_dbs": [
+          "party_people"
+        ],
+        "exact_McNemar_p": 0.0703125,
+        "db_cluster_ci95_pct": [
+          0.28,
+          3.37
+        ],
+        "fix_ids": [
+          "v8c1_046",
+          "v8c1_076",
+          "v8c1_139",
+          "v8c1_189",
+          "v8c1_199",
+          "v8c1_228",
+          "v8c1_312"
+        ],
+        "reg_ids": [
+          "v8c1_345"
+        ]
+      },
+      "paired_col_ins": {
+        "fixes": 5,
+        "regressions": 0,
+        "net": 5,
+        "gain_dbs": [
+          "local_govt_and_lot",
+          "product_catalog",
+          "student_assessment",
+          "university_basketball",
+          "workshop_paper"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 0.0625,
+        "db_cluster_ci95_pct": [
+          0.29,
+          2.56
+        ],
+        "fix_ids": [
+          "v8c1_046",
+          "v8c1_076",
+          "v8c1_189",
+          "v8c1_228",
+          "v8c1_312"
+        ],
+        "reg_ids": []
+      },
+      "per_witness_stage3": {
+        "DISJOINT_BASE_TABLES": {
+          "flagged": 9,
+          "fixes": 0,
+          "regs": 0
+        },
+        "EMPTY_COLLAPSE": {
+          "flagged": 12,
+          "fixes": 0,
+          "regs": 0
+        },
+        "EXEC_ERROR": {
+          "flagged": 3,
+          "fixes": 2,
+          "regs": 0
+        },
+        "SCALAR_AGG_COLLAPSE": {
+          "flagged": 2,
+          "fixes": 0,
+          "regs": 0
+        },
+        "SETOP_COMPOSITION_WITNESS": {
+          "flagged": 2,
+          "fixes": 0,
+          "regs": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "utc": "2026-11-28T01:58:00Z",
+  "baseline": "Post-SQLFix (arXiv:2610.41472)",
+  "verification_status": "NO_PUBLIC_CODE_OR_WEIGHTS_RELEASED_AS_OF_2026_11_28",
+  "evidence": {
+    "web_and_github_search": "Confirmed paper exists on arXiv:2610.41472 (rule-based post-processing for single-turn Text-to-SQL), but no official GitHub repository or released package exists publicly.",
+    "paper_boundary_statement": "We discuss Post-SQLFix as related single-turn rule-based post-processing in Related Work and honestly state that no official artifact is publicly released; for official external multi-turn baselines we download and evaluate official MTSQL-R1-SPARC-4B and MTSQL-R1-CoSQL-4B checkpoints from HuggingFace."
+  }
+}

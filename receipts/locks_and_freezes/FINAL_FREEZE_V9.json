@@ -1,0 +1,10 @@
+{
+  "utc": "2026-11-27T09:53:47.018943+00:00",
+  "version": "viewguard-v9-clean",
+  "sha256": {
+    "research/guard_v9_20261127/viewguard_v9.py": "bf467d4c4fc9e0e16e37b7bd2a432605a5d3b49eff082c55cd617b2bc8a8ac4b",
+    "research/guard_v8_20261127/guard_v8.py": "86b03eb2cbcd1ddf211ad7949f11c3335a7be3bcd835c31914e15bf75e860c20",
+    "research/guard_v8_20261127/v8_runner.py": "2ecfe4b528aa59cb7cf3ec20d69277e4b271816b83fb85b478d822535ba7ec8d",
+    "prereg/viewguard_v9_20261127.md": "fc4a824d06cb4ddd1b58d5a75e0b0be5b41a952a667ebb18be6a14a3a11f7502"
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "edge_suite": [
+    {
+      "name": "grouped_having_leak",
+      "engine": "sqlite",
+      "status": "ok",
+      "mode": "having_composite_pk|having_composite_pk",
+      "strategy": "except_safe_btree",
+      "leaked_keys": [
+        [
+          3,
+          "c"
+        ],
+        [
+          4,
+          "d"
+        ]
+      ]
+    },
+    {
+      "name": "grouped_having_leak",
+      "engine": "duckdb",
+      "status": "ok",
+      "mode": "having_composite_pk|having_composite_pk",
+      "strategy": "duckdb_except",
+      "leaked_keys": [
+        [
+          4,
+          "d"
+        ],
+        [
+          3,
+          "c"
+        ]
+      ]
+    },
+    {
+      "name": "grouped_non_pk_abstain",
+      "engine": "sqlite",
+      "status": "ok",
+      "mode": "composite_pk|composite_pk",
+      "strategy": "not_exists_indexed",
+      "leaked_keys": []
+    },
+    {
+      "name": "positional_groupby_abstain",
+      "engine": "sqlite",
+      "status": "ok",
+      "mode": "composite_pk|composite_pk",
+      "strategy": "not_exists_indexed",
+      "leaked_keys": []
+    },
+    {
+      "name": "tied_limit_behavior",
+      "engine": "sqlite",
+      "status": "ok",
+      "mode": "composite_pk|topk_composite_pk",
+      "strategy": "except_safe_btree",
+      "leaked_keys": [
+        [
+          2,
+          "b"
+        ],
+        [
+          3,
+          "c"
+        ],
+        [
+          4,
+          "d"
+        ]
+      ]
+    },
+    {
+      "name": "composite_null_component",
+      "engine": "sqlite",
+      "status": "ok",
+      "mode": "composite_pk|composite_pk",
+      "strategy": "except_safe_btree",
+      "leaked_keys": [
+        [
+          2,
+          null
+        ]
+      ]
+    },
+    {
+      "name": "duplicate_sensitive_join_set_boundary",
+      "engine": "sqlite",
+      "status": "ok",
+      "mode": "composite_pk|composite_pk",
+      "strategy": "except_safe_btree",
+      "leaked_keys": []
+    },
+    {
+      "name": "timeout_safe_unknown",
+      "engine": "sqlite",
+      "status": "timeout",
+      "rows": 0
+    }
+  ],
+  "dispersion": {
+    "sqlite_financial_1.06M": {
+      "early_leak": {
+        "n_leaks": 5,
+        "except_p50_ms": 153.159,
+        "except_p95_ms": 164.639,
+        "not_exists_p50_ms": 0.035,
+        "not_exists_p95_ms": 0.042
+      },
+      "late_leak_99.9pct": {
+        "n_leaks": 5,
+        "except_p50_ms": 189.868,
+        "except_p95_ms": 193.402,
+        "not_exists_p50_ms": 124.608,
+        "not_exists_p95_ms": 127.594
+      },
+      "clean_contained": {
+        "n_leaks": 0,
+        "except_p50_ms": 67.443,
+        "except_p95_ms": 68.344,
+        "not_exists_p50_ms": 35.401,
+        "not_exists_p95_ms": 36.567
+      }
+    },
+    "duckdb_tpch_sf1_6M_lineitem": {
+      "early_leak": {
+        "n_leaks": 5,
+        "except_p50_ms": 90.71,
+        "except_p95_ms": 110.91,
+        "hash_anti_p50_ms": 16.25,
+        "hash_anti_p95_ms": 17.36
+      },
+      "late_leak_99.9pct": {
+        "n_leaks": 5,
+        "except_p50_ms": 113.11,
+        "except_p95_ms": 116.93,
+        "hash_anti_p50_ms": 50.89,
+        "hash_anti_p95_ms": 52.76
+      },
+      "clean_contained": {
+        "n_leaks": 0,
+        "except_p50_ms": 40.34,
+        "except_p95_ms": 42.86,
+        "hash_anti_p50_ms": 43.21,
+        "hash_anti_p95_ms": 46.32
+      }
+    }
+  }
+}

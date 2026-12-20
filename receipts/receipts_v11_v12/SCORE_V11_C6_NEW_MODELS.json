@@ -1,0 +1,1153 @@
+{
+  "utc": "2026-11-28T06:37:55.112568+00:00",
+  "c6_qwen35_27b_prereg": {
+    "tag": "Qwen3.5-27B (C6 Preregistered)",
+    "by_pipeline": {
+      "one_shot": {
+        "N": 723,
+        "counts": {
+          "base": 518,
+          "s1": 524,
+          "v9": 536,
+          "v10": 536,
+          "naive": 525,
+          "s1_naive": 529,
+          "blind": 528,
+          "exec_rows": 531,
+          "witness_only": 535,
+          "unified_full": 535
+        },
+        "ts_counts": {
+          "base": 516,
+          "s1": 522,
+          "v9": 533,
+          "v10": 533,
+          "naive": 522,
+          "s1_naive": 525,
+          "blind": 526,
+          "exec_rows": 527,
+          "witness_only": 532,
+          "unified_full": 532
+        },
+        "base_tok": 485220,
+        "extra_tok": {
+          "v9": 48354,
+          "v10": 51363,
+          "naive": 27384,
+          "s1_naive": 30949,
+          "blind": 40100,
+          "exec_rows": 43625,
+          "witness_only": 46451,
+          "unified_full": 50411
+        },
+        "calls": {
+          "v9": 55,
+          "v10": 57,
+          "naive": 38,
+          "s1_naive": 39,
+          "blind": 57,
+          "exec_rows": 57,
+          "witness_only": 57,
+          "unified_full": 57
+        },
+        "avg_calls_v10": 1.079,
+        "v10_vs_base": {
+          "fixes": 20,
+          "regressions": 2,
+          "net": 18,
+          "gain_dbs": [
+            "assets_maintenance",
+            "candidate_poll",
+            "debate",
+            "game_1",
+            "icfp_1",
+            "manufacturer",
+            "mountain_photos",
+            "music_1",
+            "music_4",
+            "school_finance",
+            "school_player",
+            "ship_mission",
+            "small_bank_1",
+            "soccer_2",
+            "student_1"
+          ],
+          "loss_dbs": [
+            "chinook_1",
+            "journal_committee"
+          ],
+          "exact_McNemar_p": 0.00012111663818359375,
+          "db_cluster_ci95_pct": [
+            1.11,
+            4.01
+          ],
+          "fix_ids": [
+            "v10r61_070",
+            "v10r61_089",
+            "v10r61_109",
+            "v10r61_113",
+            "v10r61_144",
+            "v10r61_300",
+            "v10r61_330",
+            "v10r61_365",
+            "v10r61_368",
+            "v10r61_374",
+            "v10r61_376",
+            "v10r61_403",
+            "v10r61_414",
+            "v10r61_464",
+            "v10r61_531",
+            "v10r61_539",
+            "v10r61_595",
+            "v10r61_607",
+            "v10r61_612",
+            "v10r61_676"
+          ],
+          "reg_ids": [
+            "v10r61_195",
+            "v10r61_513"
+          ]
+        },
+        "v10_vs_naive": {
+          "fixes": 13,
+          "regressions": 2,
+          "net": 11,
+          "gain_dbs": [
+            "candidate_poll",
+            "debate",
+            "game_1",
+            "icfp_1",
+            "manufacturer",
+            "mountain_photos",
+            "music_1",
+            "school_finance",
+            "small_bank_1",
+            "soccer_2",
+            "student_1"
+          ],
+          "loss_dbs": [
+            "chinook_1",
+            "journal_committee"
+          ],
+          "exact_McNemar_p": 0.00738525390625,
+          "db_cluster_ci95_pct": [
+            0.42,
+            2.73
+          ],
+          "fix_ids": [
+            "v10r61_070",
+            "v10r61_089",
+            "v10r61_109",
+            "v10r61_113",
+            "v10r61_144",
+            "v10r61_330",
+            "v10r61_368",
+            "v10r61_414",
+            "v10r61_464",
+            "v10r61_531",
+            "v10r61_595",
+            "v10r61_607",
+            "v10r61_612"
+          ],
+          "reg_ids": [
+            "v10r61_195",
+            "v10r61_513"
+          ]
+        },
+        "v10_vs_s1_naive": {
+          "fixes": 9,
+          "regressions": 2,
+          "net": 7,
+          "gain_dbs": [
+            "assets_maintenance",
+            "debate",
+            "game_1",
+            "icfp_1",
+            "mountain_photos",
+            "music_1",
+            "music_4",
+            "student_1"
+          ],
+          "loss_dbs": [
+            "chinook_1",
+            "journal_committee"
+          ],
+          "exact_McNemar_p": 0.0654296875,
+          "db_cluster_ci95_pct": [
+            0.0,
+            1.94
+          ],
+          "fix_ids": [
+            "v10r61_089",
+            "v10r61_109",
+            "v10r61_113",
+            "v10r61_368",
+            "v10r61_403",
+            "v10r61_464",
+            "v10r61_539",
+            "v10r61_612",
+            "v10r61_676"
+          ],
+          "reg_ids": [
+            "v10r61_195",
+            "v10r61_513"
+          ]
+        },
+        "v10_vs_blind": {
+          "fixes": 10,
+          "regressions": 2,
+          "net": 8,
+          "gain_dbs": [
+            "assets_maintenance",
+            "game_1",
+            "icfp_1",
+            "mountain_photos",
+            "music_1",
+            "music_4",
+            "school_player",
+            "ship_mission",
+            "small_bank_1",
+            "student_1"
+          ],
+          "loss_dbs": [
+            "chinook_1",
+            "journal_committee"
+          ],
+          "exact_McNemar_p": 0.03857421875,
+          "db_cluster_ci95_pct": [
+            0.27,
+            2.05
+          ],
+          "fix_ids": [
+            "v10r61_089",
+            "v10r61_109",
+            "v10r61_144",
+            "v10r61_300",
+            "v10r61_376",
+            "v10r61_403",
+            "v10r61_464",
+            "v10r61_539",
+            "v10r61_612",
+            "v10r61_676"
+          ],
+          "reg_ids": [
+            "v10r61_195",
+            "v10r61_513"
+          ]
+        },
+        "v10_vs_exec_rows": {
+          "fixes": 7,
+          "regressions": 2,
+          "net": 5,
+          "gain_dbs": [
+            "assets_maintenance",
+            "game_1",
+            "icfp_1",
+            "mountain_photos",
+            "music_1",
+            "music_4",
+            "student_1"
+          ],
+          "loss_dbs": [
+            "chinook_1",
+            "journal_committee"
+          ],
+          "exact_McNemar_p": 0.1796875,
+          "db_cluster_ci95_pct": [
+            -0.14,
+            1.52
+          ],
+          "fix_ids": [
+            "v10r61_089",
+            "v10r61_109",
+            "v10r61_403",
+            "v10r61_464",
+            "v10r61_539",
+            "v10r61_612",
+            "v10r61_676"
+          ],
+          "reg_ids": [
+            "v10r61_195",
+            "v10r61_513"
+          ]
+        },
+        "v10_vs_v9": {
+          "fixes": 1,
+          "regressions": 1,
+          "net": 0,
+          "gain_dbs": [
+            "cre_Doc_Control_Systems"
+          ],
+          "loss_dbs": [
+            "journal_committee"
+          ],
+          "exact_McNemar_p": 1.0,
+          "db_cluster_ci95_pct": [
+            -0.41,
+            0.41
+          ],
+          "fix_ids": [
+            "v10r61_698"
+          ],
+          "reg_ids": [
+            "v10r61_195"
+          ]
+        },
+        "full_vs_exec_rows": {
+          "fixes": 6,
+          "regressions": 2,
+          "net": 4,
+          "gain_dbs": [
+            "assets_maintenance",
+            "game_1",
+            "icfp_1",
+            "mountain_photos",
+            "music_4",
+            "student_1"
+          ],
+          "loss_dbs": [
+            "chinook_1",
+            "journal_committee"
+          ],
+          "exact_McNemar_p": 0.2890625,
+          "db_cluster_ci95_pct": [
+            -0.14,
+            1.37
+          ],
+          "fix_ids": [
+            "v10r61_089",
+            "v10r61_109",
+            "v10r61_403",
+            "v10r61_539",
+            "v10r61_612",
+            "v10r61_676"
+          ],
+          "reg_ids": [
+            "v10r61_195",
+            "v10r61_513"
+          ]
+        },
+        "exec_rows_vs_blind": {
+          "fixes": 3,
+          "regressions": 0,
+          "net": 3,
+          "gain_dbs": [
+            "school_player",
+            "ship_mission",
+            "small_bank_1"
+          ],
+          "loss_dbs": [],
+          "exact_McNemar_p": 0.25,
+          "db_cluster_ci95_pct": [
+            0.0,
+            0.96
+          ],
+          "fix_ids": [
+            "v10r61_144",
+            "v10r61_300",
+            "v10r61_376"
+          ],
+          "reg_ids": []
+        },
+        "wit_only_vs_exec_rows": {
+          "fixes": 5,
+          "regressions": 1,
+          "net": 4,
+          "gain_dbs": [
+            "assets_maintenance",
+            "game_1",
+            "mountain_photos",
+            "music_4",
+            "student_1"
+          ],
+          "loss_dbs": [
+            "journal_committee"
+          ],
+          "exact_McNemar_p": 0.21875,
+          "db_cluster_ci95_pct": [
+            0.0,
+            1.24
+          ],
+          "fix_ids": [
+            "v10r61_109",
+            "v10r61_403",
+            "v10r61_539",
+            "v10r61_612",
+            "v10r61_676"
+          ],
+          "reg_ids": [
+            "v10r61_195"
+          ]
+        },
+        "wit_only_vs_blind": {
+          "fixes": 8,
+          "regressions": 1,
+          "net": 7,
+          "gain_dbs": [
+            "assets_maintenance",
+            "game_1",
+            "mountain_photos",
+            "music_4",
+            "school_player",
+            "ship_mission",
+            "small_bank_1",
+            "student_1"
+          ],
+          "loss_dbs": [
+            "journal_committee"
+          ],
+          "exact_McNemar_p": 0.0390625,
+          "db_cluster_ci95_pct": [
+            0.27,
+            1.8
+          ],
+          "fix_ids": [
+            "v10r61_109",
+            "v10r61_144",
+            "v10r61_300",
+            "v10r61_376",
+            "v10r61_403",
+            "v10r61_539",
+            "v10r61_612",
+            "v10r61_676"
+          ],
+          "reg_ids": [
+            "v10r61_195"
+          ]
+        },
+        "wit_only_vs_s1_naive": {
+          "fixes": 7,
+          "regressions": 1,
+          "net": 6,
+          "gain_dbs": [
+            "assets_maintenance",
+            "debate",
+            "game_1",
+            "mountain_photos",
+            "music_4",
+            "student_1"
+          ],
+          "loss_dbs": [
+            "journal_committee"
+          ],
+          "exact_McNemar_p": 0.0703125,
+          "db_cluster_ci95_pct": [
+            0.0,
+            1.68
+          ],
+          "fix_ids": [
+            "v10r61_109",
+            "v10r61_113",
+            "v10r61_368",
+            "v10r61_403",
+            "v10r61_539",
+            "v10r61_612",
+            "v10r61_676"
+          ],
+          "reg_ids": [
+            "v10r61_195"
+          ]
+        }
+      },
+      "mtsql_selfcheck": {
+        "N": 723,
+        "counts": {
+          "base": 526,
+          "s1": 532,
+          "v9": 538,
+          "v10": 538,
+          "naive": 527,
+          "s1_naive": 533,
+          "blind": 534,
+          "exec_rows": 535,
+          "witness_only": 537,
+          "unified_full": 537
+        },
+        "ts_counts": {
+          "base": 523,
+          "s1": 529,
+          "v9": 535,
+          "v10": 535,
+          "naive": 524,
+          "s1_naive": 529,
+          "blind": 531,
+          "exec_rows": 531,
+          "witness_only": 534,
+          "unified_full": 534
+        },
+        "base_tok": 1173808,
+        "extra_tok": {
+          "v9": 39302,
+          "v10": 40767,
+          "naive": 20123,
+          "s1_naive": 22900,
+          "blind": 31761,
+          "exec_rows": 34531,
+          "witness_only": 36818,
+          "unified_full": 39935
+        },
+        "calls": {
+          "v9": 46,
+          "v10": 46,
+          "naive": 28,
+          "s1_naive": 29,
+          "blind": 46,
+          "exec_rows": 46,
+          "witness_only": 46,
+          "unified_full": 46
+        },
+        "avg_calls_v10": 2.064,
+        "v10_vs_base": {
+          "fixes": 13,
+          "regressions": 1,
+          "net": 12,
+          "gain_dbs": [
+            "assets_maintenance",
+            "candidate_poll",
+            "debate",
+            "game_1",
+            "icfp_1",
+            "manufacturer",
+            "mountain_photos",
+            "school_finance",
+            "small_bank_1",
+            "soccer_2",
+            "student_1"
+          ],
+          "loss_dbs": [
+            "journal_committee"
+          ],
+          "exact_McNemar_p": 0.0018310546875,
+          "db_cluster_ci95_pct": [
+            0.68,
+            2.77
+          ],
+          "fix_ids": [
+            "v10r61_070",
+            "v10r61_089",
+            "v10r61_109",
+            "v10r61_113",
+            "v10r61_144",
+            "v10r61_330",
+            "v10r61_368",
+            "v10r61_414",
+            "v10r61_531",
+            "v10r61_595",
+            "v10r61_607",
+            "v10r61_612",
+            "v10r61_676"
+          ],
+          "reg_ids": [
+            "v10r61_195"
+          ]
+        },
+        "v10_vs_naive": {
+          "fixes": 12,
+          "regressions": 1,
+          "net": 11,
+          "gain_dbs": [
+            "candidate_poll",
+            "debate",
+            "game_1",
+            "icfp_1",
+            "manufacturer",
+            "mountain_photos",
+            "school_finance",
+            "small_bank_1",
+            "soccer_2",
+            "student_1"
+          ],
+          "loss_dbs": [
+            "journal_committee"
+          ],
+          "exact_McNemar_p": 0.00341796875,
+          "db_cluster_ci95_pct": [
+            0.55,
+            2.63
+          ],
+          "fix_ids": [
+            "v10r61_070",
+            "v10r61_089",
+            "v10r61_109",
+            "v10r61_113",
+            "v10r61_144",
+            "v10r61_330",
+            "v10r61_368",
+            "v10r61_414",
+            "v10r61_531",
+            "v10r61_595",
+            "v10r61_607",
+            "v10r61_612"
+          ],
+          "reg_ids": [
+            "v10r61_195"
+          ]
+        },
+        "v10_vs_s1_naive": {
+          "fixes": 6,
+          "regressions": 1,
+          "net": 5,
+          "gain_dbs": [
+            "assets_maintenance",
+            "debate",
+            "icfp_1",
+            "mountain_photos",
+            "student_1"
+          ],
+          "loss_dbs": [
+            "journal_committee"
+          ],
+          "exact_McNemar_p": 0.125,
+          "db_cluster_ci95_pct": [
+            0.0,
+            1.54
+          ],
+          "fix_ids": [
+            "v10r61_089",
+            "v10r61_109",
+            "v10r61_113",
+            "v10r61_368",
+            "v10r61_612",
+            "v10r61_676"
+          ],
+          "reg_ids": [
+            "v10r61_195"
+          ]
+        },
+        "v10_vs_blind": {
+          "fixes": 5,
+          "regressions": 1,
+          "net": 4,
+          "gain_dbs": [
+            "assets_maintenance",
+            "icfp_1",
+            "mountain_photos",
+            "small_bank_1",
+            "student_1"
+          ],
+          "loss_dbs": [
+            "journal_committee"
+          ],
+          "exact_McNemar_p": 0.21875,
+          "db_cluster_ci95_pct": [
+            0.0,
+            1.24
+          ],
+          "fix_ids": [
+            "v10r61_089",
+            "v10r61_109",
+            "v10r61_144",
+            "v10r61_612",
+            "v10r61_676"
+          ],
+          "reg_ids": [
+            "v10r61_195"
+          ]
+        },
+        "v10_vs_exec_rows": {
+          "fixes": 4,
+          "regressions": 1,
+          "net": 3,
+          "gain_dbs": [
+            "assets_maintenance",
+            "icfp_1",
+            "mountain_photos",
+            "student_1"
+          ],
+          "loss_dbs": [
+            "journal_committee"
+          ],
+          "exact_McNemar_p": 0.375,
+          "db_cluster_ci95_pct": [
+            -0.14,
+            1.09
+          ],
+          "fix_ids": [
+            "v10r61_089",
+            "v10r61_109",
+            "v10r61_612",
+            "v10r61_676"
+          ],
+          "reg_ids": [
+            "v10r61_195"
+          ]
+        },
+        "v10_vs_v9": {
+          "fixes": 1,
+          "regressions": 1,
+          "net": 0,
+          "gain_dbs": [
+            "cre_Doc_Control_Systems"
+          ],
+          "loss_dbs": [
+            "journal_committee"
+          ],
+          "exact_McNemar_p": 1.0,
+          "db_cluster_ci95_pct": [
+            -0.41,
+            0.41
+          ],
+          "fix_ids": [
+            "v10r61_698"
+          ],
+          "reg_ids": [
+            "v10r61_195"
+          ]
+        },
+        "full_vs_exec_rows": {
+          "fixes": 3,
+          "regressions": 1,
+          "net": 2,
+          "gain_dbs": [
+            "assets_maintenance",
+            "mountain_photos",
+            "student_1"
+          ],
+          "loss_dbs": [
+            "journal_committee"
+          ],
+          "exact_McNemar_p": 0.625,
+          "db_cluster_ci95_pct": [
+            -0.27,
+            0.83
+          ],
+          "fix_ids": [
+            "v10r61_109",
+            "v10r61_612",
+            "v10r61_676"
+          ],
+          "reg_ids": [
+            "v10r61_195"
+          ]
+        },
+        "exec_rows_vs_blind": {
+          "fixes": 1,
+          "regressions": 0,
+          "net": 1,
+          "gain_dbs": [
+            "small_bank_1"
+          ],
+          "loss_dbs": [],
+          "exact_McNemar_p": 1.0,
+          "db_cluster_ci95_pct": [
+            0.0,
+            0.42
+          ],
+          "fix_ids": [
+            "v10r61_144"
+          ],
+          "reg_ids": []
+        },
+        "wit_only_vs_exec_rows": {
+          "fixes": 3,
+          "regressions": 1,
+          "net": 2,
+          "gain_dbs": [
+            "assets_maintenance",
+            "mountain_photos",
+            "student_1"
+          ],
+          "loss_dbs": [
+            "journal_committee"
+          ],
+          "exact_McNemar_p": 0.625,
+          "db_cluster_ci95_pct": [
+            -0.27,
+            0.83
+          ],
+          "fix_ids": [
+            "v10r61_109",
+            "v10r61_612",
+            "v10r61_676"
+          ],
+          "reg_ids": [
+            "v10r61_195"
+          ]
+        },
+        "wit_only_vs_blind": {
+          "fixes": 4,
+          "regressions": 1,
+          "net": 3,
+          "gain_dbs": [
+            "assets_maintenance",
+            "mountain_photos",
+            "small_bank_1",
+            "student_1"
+          ],
+          "loss_dbs": [
+            "journal_committee"
+          ],
+          "exact_McNemar_p": 0.375,
+          "db_cluster_ci95_pct": [
+            -0.14,
+            0.99
+          ],
+          "fix_ids": [
+            "v10r61_109",
+            "v10r61_144",
+            "v10r61_612",
+            "v10r61_676"
+          ],
+          "reg_ids": [
+            "v10r61_195"
+          ]
+        },
+        "wit_only_vs_s1_naive": {
+          "fixes": 5,
+          "regressions": 1,
+          "net": 4,
+          "gain_dbs": [
+            "assets_maintenance",
+            "debate",
+            "mountain_photos",
+            "student_1"
+          ],
+          "loss_dbs": [
+            "journal_committee"
+          ],
+          "exact_McNemar_p": 0.21875,
+          "db_cluster_ci95_pct": [
+            -0.14,
+            1.38
+          ],
+          "fix_ids": [
+            "v10r61_109",
+            "v10r61_113",
+            "v10r61_368",
+            "v10r61_612",
+            "v10r61_676"
+          ],
+          "reg_ids": [
+            "v10r61_195"
+          ]
+        }
+      }
+    },
+    "per_witness_v10": {
+      "DISJOINT_BASE_TABLES": {
+        "N": 24,
+        "fix": 8
+      },
+      "EMPTY_COLLAPSE": {
+        "N": 51,
+        "fix": 6,
+        "reg": 1
+      },
+      "EXEC_ERROR": {
+        "N": 7,
+        "fix": 5
+      },
+      "MULTI_FK_JOIN_EDGE_DRIFT": {
+        "N": 1
+      },
+      "PUSHDOWN_VIEW_LEAKAGE": {
+        "N": 11,
+        "reg": 2
+      },
+      "SETOP_COMPOSITION_WITNESS": {
+        "N": 10,
+        "fix": 2
+      }
+    },
+    "one_shot_intent_drift": {
+      "chain_carryover": {
+        "N": 623,
+        "fix": 18,
+        "reg": 1
+      },
+      "intent_drift_retract_or_replace": {
+        "N": 82,
+        "fix": 1,
+        "reg": 1
+      },
+      "intent_drift_topic_switch": {
+        "N": 18,
+        "fix": 1
+      }
+    }
+  },
+  "c6_deepseek_v4_pro": {
+    "tag": "DeepSeek-V4-Pro (C6 Non-Qwen Frontier)",
+    "by_pipeline": {
+      "one_shot": {
+        "N": 723,
+        "counts": {
+          "base": 569,
+          "s1": 573,
+          "v10": 572,
+          "s1_naive": 573,
+          "blind": 573,
+          "exec_rows": 574
+        },
+        "ts_counts": {
+          "base": 565,
+          "s1": 570,
+          "v10": 569,
+          "s1_naive": 570,
+          "blind": 570,
+          "exec_rows": 571
+        },
+        "base_tok": 811294,
+        "extra_tok": {
+          "v10": 100301,
+          "s1_naive": 43114,
+          "blind": 54565,
+          "exec_rows": 67823
+        },
+        "calls": {
+          "v10": 43,
+          "s1_naive": 26,
+          "blind": 43,
+          "exec_rows": 43
+        },
+        "avg_calls_v10": 1.059,
+        "v10_vs_base": {
+          "fixes": 4,
+          "regressions": 1,
+          "net": 3,
+          "gain_dbs": [
+            "candidate_poll",
+            "game_1",
+            "musical",
+            "soccer_2"
+          ],
+          "loss_dbs": [
+            "csu_1"
+          ],
+          "exact_McNemar_p": 0.375,
+          "db_cluster_ci95_pct": [
+            -0.14,
+            1.09
+          ],
+          "fix_ids": [
+            "v10r61_330",
+            "v10r61_531",
+            "v10r61_595",
+            "v10r61_663"
+          ],
+          "reg_ids": [
+            "v10r61_712"
+          ]
+        },
+        "v10_vs_s1_naive": {
+          "fixes": 0,
+          "regressions": 1,
+          "net": -1,
+          "gain_dbs": [],
+          "loss_dbs": [
+            "csu_1"
+          ],
+          "exact_McNemar_p": 1.0,
+          "db_cluster_ci95_pct": [
+            -0.42,
+            0.0
+          ],
+          "fix_ids": [],
+          "reg_ids": [
+            "v10r61_712"
+          ]
+        },
+        "v10_vs_blind": {
+          "fixes": 0,
+          "regressions": 1,
+          "net": -1,
+          "gain_dbs": [],
+          "loss_dbs": [
+            "csu_1"
+          ],
+          "exact_McNemar_p": 1.0,
+          "db_cluster_ci95_pct": [
+            -0.42,
+            0.0
+          ],
+          "fix_ids": [],
+          "reg_ids": [
+            "v10r61_712"
+          ]
+        },
+        "v10_vs_exec_rows": {
+          "fixes": 0,
+          "regressions": 2,
+          "net": -2,
+          "gain_dbs": [],
+          "loss_dbs": [
+            "assets_maintenance",
+            "csu_1"
+          ],
+          "exact_McNemar_p": 0.5,
+          "db_cluster_ci95_pct": [
+            -0.69,
+            0.0
+          ],
+          "fix_ids": [],
+          "reg_ids": [
+            "v10r61_677",
+            "v10r61_712"
+          ]
+        }
+      },
+      "mtsql_selfcheck": {
+        "N": 723,
+        "counts": {
+          "base": 569,
+          "s1": 573,
+          "v10": 570,
+          "s1_naive": 574,
+          "blind": 573,
+          "exec_rows": 573
+        },
+        "ts_counts": {
+          "base": 565,
+          "s1": 570,
+          "v10": 567,
+          "s1_naive": 571,
+          "blind": 570,
+          "exec_rows": 570
+        },
+        "base_tok": 1766310,
+        "extra_tok": {
+          "v10": 101689,
+          "s1_naive": 40471,
+          "blind": 54090,
+          "exec_rows": 56555
+        },
+        "calls": {
+          "v10": 42,
+          "s1_naive": 25,
+          "blind": 42,
+          "exec_rows": 42
+        },
+        "avg_calls_v10": 2.058,
+        "v10_vs_base": {
+          "fixes": 4,
+          "regressions": 3,
+          "net": 1,
+          "gain_dbs": [
+            "candidate_poll",
+            "game_1",
+            "musical",
+            "soccer_2"
+          ],
+          "loss_dbs": [
+            "csu_1",
+            "insurance_and_eClaims",
+            "journal_committee"
+          ],
+          "exact_McNemar_p": 1.0,
+          "db_cluster_ci95_pct": [
+            -0.56,
+            0.84
+          ],
+          "fix_ids": [
+            "v10r61_330",
+            "v10r61_531",
+            "v10r61_595",
+            "v10r61_663"
+          ],
+          "reg_ids": [
+            "v10r61_203",
+            "v10r61_625",
+            "v10r61_712"
+          ]
+        },
+        "v10_vs_s1_naive": {
+          "fixes": 0,
+          "regressions": 4,
+          "net": -4,
+          "gain_dbs": [],
+          "loss_dbs": [
+            "assets_maintenance",
+            "csu_1",
+            "insurance_and_eClaims",
+            "journal_committee"
+          ],
+          "exact_McNemar_p": 0.125,
+          "db_cluster_ci95_pct": [
+            -1.11,
+            -0.14
+          ],
+          "fix_ids": [],
+          "reg_ids": [
+            "v10r61_203",
+            "v10r61_625",
+            "v10r61_677",
+            "v10r61_712"
+          ]
+        },
+        "v10_vs_blind": {
+          "fixes": 0,
+          "regressions": 3,
+          "net": -3,
+          "gain_dbs": [],
+          "loss_dbs": [
+            "csu_1",
+            "insurance_and_eClaims",
+            "journal_committee"
+          ],
+          "exact_McNemar_p": 0.25,
+          "db_cluster_ci95_pct": [
+            -0.96,
+            0.0
+          ],
+          "fix_ids": [],
+          "reg_ids": [
+            "v10r61_203",
+            "v10r61_625",
+            "v10r61_712"
+          ]
+        },
+        "v10_vs_exec_rows": {
+          "fixes": 0,
+          "regressions": 3,
+          "net": -3,
+          "gain_dbs": [],
+          "loss_dbs": [
+            "csu_1",
+            "insurance_and_eClaims",
+            "journal_committee"
+          ],
+          "exact_McNemar_p": 0.25,
+          "db_cluster_ci95_pct": [
+            -0.96,
+            0.0
+          ],
+          "fix_ids": [],
+          "reg_ids": [
+            "v10r61_203",
+            "v10r61_625",
+            "v10r61_712"
+          ]
+        }
+      }
+    },
+    "per_witness_v10": {
+      "DISJOINT_BASE_TABLES": {
+        "N": 28
+      },
+      "EMPTY_COLLAPSE": {
+        "N": 43,
+        "reg": 2
+      },
+      "PUSHDOWN_VIEW_LEAKAGE": {
+        "N": 8,
+        "reg": 2
+      },
+      "SETOP_COMPOSITION_WITNESS": {
+        "N": 8
+      }
+    },
+    "one_shot_intent_drift": {
+      "chain_carryover": {
+        "N": 623,
+        "fix": 4
+      },
+      "intent_drift_retract_or_replace": {
+        "N": 82,
+        "reg": 1
+      },
+      "intent_drift_topic_switch": {
+        "N": 18
+      }
+    }
+  }
+}

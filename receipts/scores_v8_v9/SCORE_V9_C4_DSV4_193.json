@@ -1,0 +1,244 @@
+{
+  "utc": "2026-11-27T16:13:52.743023+00:00",
+  "N": 193,
+  "DBs": 20,
+  "probe_seconds": 1.5566,
+  "pipelines": {
+    "mtsql_selfcheck": {
+      "N": 193,
+      "base_exact": 141,
+      "stage1_exact": 141,
+      "viewguard_exact": 141,
+      "base_testsuite": 141,
+      "viewguard_testsuite": 141,
+      "base_col_ins": 146,
+      "viewguard_col_ins": 146,
+      "avg_llm_calls": 2.057,
+      "witness_trigger_rate_pct": 5.7,
+      "stage1_edits": 0,
+      "stage3_edits": 2,
+      "runtime_rejected": 0,
+      "base_tokens": 476124,
+      "extra_witness_tokens": 24755,
+      "total_tokens": 500879,
+      "paired_stage1_vs_base": {
+        "fixes": 0,
+        "regressions": 0,
+        "net": 0,
+        "gain_dbs": [],
+        "loss_dbs": [],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          0.0,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": []
+      },
+      "paired_stage3_vs_stage1": {
+        "fixes": 0,
+        "regressions": 0,
+        "net": 0,
+        "gain_dbs": [],
+        "loss_dbs": [],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          0.0,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": []
+      },
+      "paired_viewguard_vs_base": {
+        "fixes": 0,
+        "regressions": 0,
+        "net": 0,
+        "gain_dbs": [],
+        "loss_dbs": [],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          0.0,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": []
+      },
+      "paired_testsuite": {
+        "fixes": 0,
+        "regressions": 0,
+        "net": 0,
+        "gain_dbs": [],
+        "loss_dbs": [],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          0.0,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": []
+      },
+      "paired_col_ins": {
+        "fixes": 0,
+        "regressions": 0,
+        "net": 0,
+        "gain_dbs": [],
+        "loss_dbs": [],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          0.0,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": []
+      },
+      "per_witness_stage3": {
+        "DISJOINT_BASE_TABLES": {
+          "flagged": 3,
+          "fixes": 0,
+          "regs": 0
+        },
+        "EMPTY_COLLAPSE": {
+          "flagged": 7,
+          "fixes": 0,
+          "regs": 0
+        },
+        "SCALAR_AGG_COLLAPSE": {
+          "flagged": 1,
+          "fixes": 0,
+          "regs": 0
+        }
+      }
+    },
+    "one_shot": {
+      "N": 193,
+      "base_exact": 139,
+      "stage1_exact": 140,
+      "viewguard_exact": 141,
+      "base_testsuite": 139,
+      "viewguard_testsuite": 141,
+      "base_col_ins": 144,
+      "viewguard_col_ins": 146,
+      "avg_llm_calls": 1.057,
+      "witness_trigger_rate_pct": 5.7,
+      "stage1_edits": 1,
+      "stage3_edits": 3,
+      "runtime_rejected": 0,
+      "base_tokens": 215814,
+      "extra_witness_tokens": 21874,
+      "total_tokens": 237688,
+      "paired_stage1_vs_base": {
+        "fixes": 1,
+        "regressions": 0,
+        "net": 1,
+        "gain_dbs": [
+          "pets_1"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          0.0,
+          1.61
+        ],
+        "fix_ids": [
+          "sdev_0075"
+        ],
+        "reg_ids": []
+      },
+      "paired_stage3_vs_stage1": {
+        "fixes": 1,
+        "regressions": 0,
+        "net": 1,
+        "gain_dbs": [
+          "tvshow"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          0.0,
+          1.61
+        ],
+        "fix_ids": [
+          "sdev_0189"
+        ],
+        "reg_ids": []
+      },
+      "paired_viewguard_vs_base": {
+        "fixes": 2,
+        "regressions": 0,
+        "net": 2,
+        "gain_dbs": [
+          "pets_1",
+          "tvshow"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 0.5,
+        "db_cluster_ci95_pct": [
+          0.0,
+          2.59
+        ],
+        "fix_ids": [
+          "sdev_0075",
+          "sdev_0189"
+        ],
+        "reg_ids": []
+      },
+      "paired_testsuite": {
+        "fixes": 2,
+        "regressions": 0,
+        "net": 2,
+        "gain_dbs": [
+          "pets_1",
+          "tvshow"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 0.5,
+        "db_cluster_ci95_pct": [
+          0.0,
+          2.59
+        ],
+        "fix_ids": [
+          "sdev_0075",
+          "sdev_0189"
+        ],
+        "reg_ids": []
+      },
+      "paired_col_ins": {
+        "fixes": 2,
+        "regressions": 0,
+        "net": 2,
+        "gain_dbs": [
+          "pets_1",
+          "tvshow"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 0.5,
+        "db_cluster_ci95_pct": [
+          0.0,
+          2.59
+        ],
+        "fix_ids": [
+          "sdev_0075",
+          "sdev_0189"
+        ],
+        "reg_ids": []
+      },
+      "per_witness_stage3": {
+        "DISJOINT_BASE_TABLES": {
+          "flagged": 2,
+          "fixes": 0,
+          "regs": 0
+        },
+        "EMPTY_COLLAPSE": {
+          "flagged": 8,
+          "fixes": 1,
+          "regs": 0
+        },
+        "SCALAR_AGG_COLLAPSE": {
+          "flagged": 1,
+          "fixes": 0,
+          "regs": 0
+        }
+      }
+    }
+  }
+}

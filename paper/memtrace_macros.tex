@@ -1,0 +1,45 @@
+% Names and notation shared by the manuscript sections.
+\newcommand{\sys}{MemTrace}
+\newcommand{\vg}{ViewGuard}
+\newcommand{\vgbase}{ViewGuard-V9}
+\newcommand{\vgpush}{ViewGuard-V10}
+\newcommand{\vgeng}{ViewGuard-Engine}
+\newcommand{\vgeight}{RelGuard-V8}
+\newcommand{\vgnine}{ViewGuard-V9}
+\newcommand{\vgten}{ViewGuard-V10}
+\newcommand{\model}{Qwen3.8-27B}
+
+% Contract and witness names, set in small caps or breakable monospace cleanly.
+\newcommand{\ct}[1]{\textsc{#1}}
+\newcommand{\Scope}{\ct{TurnScope}}
+\newcommand{\Pop}{\ct{Population}}
+\newcommand{\Proj}{\ct{AddProj}}
+\newcommand{\SetComp}{\ct{SetComp}}
+\newcommand{\SubScope}{\ct{SubScope}}
+\DeclareRobustCommand{\Wit}[1]{\texttt{\footnotesize #1}}
+\DeclareRobustCommand{\ub}{\_\allowbreak}
+
+% Benchmarks / Cohorts (clean reader-friendly names, zero internal task IDs).
+\newcommand{\cSParC}{SParC}
+\newcommand{\cCoSQL}{CoSQL}
+\newcommand{\cClean}{Clean-30}
+\newcommand{\cReserve}{Reserve-61}
+\newcommand{\cBIRD}{BIRD}
+\newcommand{\cBIRDM}{BIRD-Drift-MT}
+\newcommand{\cDRC}{Dr.Spider-C}
+\newcommand{\cArcher}{Archer}
+\newcommand{\cDRP}{Dr.Spider-P}
+
+% Formal notation.
+\newcommand{\View}[1]{\mathcal{V}_{#1}}
+\newcommand{\Base}[1]{\operatorname{Base}(\mathcal{V}_{#1})}
+\newcommand{\Keys}[2]{K_{#1}(#2)}
+\newcommand{\draft}{d}
+\newcommand{\Ctr}{\mathcal{C}}
+\newcommand{\WitSet}{\mathcal{W}}
+\newcommand{\pop}{\operatorname{pop}}
+\newcommand{\cols}{\operatorname{cols}}
+\newcommand{\pk}{\operatorname{pk}}
+\newcommand{\cue}[1]{\emph{``#1''}}
+\newcommand{\eval}[2]{\llbracket #1 \rrbracket_{#2}}
+\newcommand{\execok}[2]{\operatorname{ExecOK}(#1, #2)}

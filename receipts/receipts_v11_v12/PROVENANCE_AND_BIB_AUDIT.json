@@ -1,0 +1,229 @@
+{
+  "utc": "2026-11-28T06:03:31.267055+00:00",
+  "track_provenance": {
+    "Dev-185": {
+      "N_cases": 185,
+      "N_unique_dbs": 45,
+      "overlap_with_dev_exclusion_dbs": 37,
+      "overlap_db_sample": [
+        "battle_death",
+        "bike_1",
+        "california_schools",
+        "car_1",
+        "card_games",
+        "codebase_community",
+        "concert_singer",
+        "course_teach",
+        "cre_doc_template_mgt",
+        "customers_and_products_contacts"
+      ],
+      "file_mtime_utc": "2026-11-27T08:45:08.805513+00:00"
+    },
+    "Dev-360": {
+      "N_cases": 360,
+      "N_unique_dbs": 30,
+      "overlap_with_dev_exclusion_dbs": 0,
+      "overlap_db_sample": [],
+      "file_mtime_utc": "2026-11-27T08:45:08.802777+00:00"
+    },
+    "C1_Clean30": {
+      "N_cases": 356,
+      "N_unique_dbs": 30,
+      "overlap_with_dev_exclusion_dbs": 0,
+      "overlap_db_sample": [],
+      "file_mtime_utc": "2026-11-27T09:13:35.551542+00:00"
+    },
+    "C2_SParC_Dev": {
+      "N_cases": 781,
+      "N_unique_dbs": 20,
+      "overlap_with_dev_exclusion_dbs": 20,
+      "overlap_db_sample": [
+        "battle_death",
+        "car_1",
+        "concert_singer",
+        "course_teach",
+        "cre_doc_template_mgt",
+        "dog_kennels",
+        "employee_hire_evaluation",
+        "flight_2",
+        "museum_visit",
+        "network_1"
+      ],
+      "file_mtime_utc": "2026-11-27T09:13:35.559130+00:00"
+    },
+    "C3_CoSQL_Dev": {
+      "N_cases": 714,
+      "N_unique_dbs": 20,
+      "overlap_with_dev_exclusion_dbs": 20,
+      "overlap_db_sample": [
+        "battle_death",
+        "car_1",
+        "concert_singer",
+        "course_teach",
+        "cre_doc_template_mgt",
+        "dog_kennels",
+        "employee_hire_evaluation",
+        "flight_2",
+        "museum_visit",
+        "network_1"
+      ],
+      "file_mtime_utc": "2026-11-27T09:13:35.584591+00:00"
+    },
+    "C6_Reserve61": {
+      "N_cases": 723,
+      "N_unique_dbs": 61,
+      "overlap_with_dev_exclusion_dbs": 0,
+      "overlap_db_sample": [],
+      "file_mtime_utc": "2026-11-27T18:09:34.345134+00:00"
+    },
+    "C7_BIRD_MT": {
+      "N_cases": 300,
+      "N_unique_dbs": 17,
+      "overlap_with_dev_exclusion_dbs": 17,
+      "overlap_db_sample": [
+        "book_publishing_company",
+        "books",
+        "cars",
+        "citeseer",
+        "computer_student",
+        "cookbook",
+        "food_inspection",
+        "human_resources",
+        "legislator",
+        "mental_health_survey"
+      ],
+      "file_mtime_utc": "2026-11-27T18:15:39.906703+00:00"
+    }
+  },
+  "cross_track_db_overlaps": {
+    "Dev-185__VS__C2_SParC_Dev": {
+      "count": 20,
+      "dbs": [
+        "battle_death",
+        "car_1",
+        "concert_singer",
+        "course_teach",
+        "cre_doc_template_mgt",
+        "dog_kennels",
+        "employee_hire_evaluation",
+        "flight_2",
+        "museum_visit",
+        "network_1"
+      ]
+    },
+    "Dev-185__VS__C3_CoSQL_Dev": {
+      "count": 20,
+      "dbs": [
+        "battle_death",
+        "car_1",
+        "concert_singer",
+        "course_teach",
+        "cre_doc_template_mgt",
+        "dog_kennels",
+        "employee_hire_evaluation",
+        "flight_2",
+        "museum_visit",
+        "network_1"
+      ]
+    },
+    "C2_SParC_Dev__VS__C3_CoSQL_Dev": {
+      "count": 20,
+      "dbs": [
+        "battle_death",
+        "car_1",
+        "concert_singer",
+        "course_teach",
+        "cre_doc_template_mgt",
+        "dog_kennels",
+        "employee_hire_evaluation",
+        "flight_2",
+        "museum_visit",
+        "network_1"
+      ]
+    }
+  },
+  "c7_nov20_sql_overlap": {
+    "old_sql_matches": 0,
+    "ref_sql_matches": 0,
+    "any_matches": 0,
+    "total": 300
+  },
+  "freeze_audit": {
+    "V9": {
+      "freeze_utc": "2026-11-27T09:53:47.018943+00:00",
+      "checks": {
+        "research/guard_v9_20261127/viewguard_v9.py": {
+          "match": true,
+          "expected": "bf467d4c4fc9",
+          "actual": "bf467d4c4fc9",
+          "mtime_utc": "2026-11-27T09:52:46.805436+00:00"
+        },
+        "research/guard_v8_20261127/guard_v8.py": {
+          "match": true,
+          "expected": "86b03eb2cbcd",
+          "actual": "86b03eb2cbcd",
+          "mtime_utc": "2026-11-27T09:09:03.635888+00:00"
+        },
+        "research/guard_v8_20261127/v8_runner.py": {
+          "match": false,
+          "expected": "2ecfe4b528aa",
+          "actual": "49c61a895f4f",
+          "mtime_utc": "2026-11-27T09:58:01.164964+00:00"
+        },
+        "prereg/viewguard_v9_20261127.md": {
+          "match": true,
+          "expected": "fc4a824d06cb",
+          "actual": "fc4a824d06cb",
+          "mtime_utc": "2026-11-27T09:53:45.760941+00:00"
+        }
+      }
+    },
+    "V10": {
+      "freeze_utc": "2026-11-27T18:17:36.559126+00:00",
+      "checks": {
+        "research/guard_v10_20261128/viewguard_v10.py": {
+          "match": true,
+          "expected": "3e28885941db",
+          "actual": "3e28885941db",
+          "mtime_utc": "2026-11-27T18:17:33.634237+00:00"
+        },
+        "research/guard_v10_20261128/v10_runner.py": {
+          "match": true,
+          "expected": "27d829469836",
+          "actual": "27d829469836",
+          "mtime_utc": "2026-11-27T18:08:08.659884+00:00"
+        },
+        "prereg/viewguard_v10_20261128.md": {
+          "match": true,
+          "expected": "49e27e3b830c",
+          "actual": "49e27e3b830c",
+          "mtime_utc": "2026-11-27T18:17:35.026607+00:00"
+        },
+        "results/diagnostics/guard_v8_20261127/PARTITION_LOCK.json": {
+          "match": true,
+          "expected": "38fffe119b3e",
+          "actual": "38fffe119b3e",
+          "mtime_utc": "2026-11-27T08:45:08.334158+00:00"
+        },
+        "results/diagnostics/guard_v10_20261128/C6_RESERVE61_INPUT.json": {
+          "match": true,
+          "expected": "49417434a14e",
+          "actual": "49417434a14e",
+          "mtime_utc": "2026-11-27T18:09:34.345134+00:00"
+        },
+        "results/diagnostics/guard_v10_20261128/C7_BIRD_COMPLEX_MT_INPUT.json": {
+          "match": true,
+          "expected": "7438f535f08b",
+          "actual": "7438f535f08b",
+          "mtime_utc": "2026-11-27T18:15:39.906703+00:00"
+        }
+      }
+    }
+  },
+  "bibliography": {
+    "total_cited": 59,
+    "missing_from_bib": [],
+    "unverified_cited_count": 0,
+    "unverified_cited_keys": []
+  }
+}

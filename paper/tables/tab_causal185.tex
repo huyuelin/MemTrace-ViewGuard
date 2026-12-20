@@ -1,0 +1,16 @@
+\begin{table}[t]
+\caption{Controlled $2\times 2$ study on Dev-185 (\model). Unselective 2-call revision harms non-dialogue tasks (112$\to$107--109), whereas deterministic algebraic contracts gain on \cSParC\ with zero non-dialogue edits (Prop.~\ref{prop:inert}).}
+\label{tab:causal185}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Configuration & \cSParC\ (64) & Non-Dial.\ (121) & Total (185) & +Tok \\
+\midrule
+1-call Draft & 48 & 112 & 160 & 0 \\
+2-call Rev.\ (No Ledger) & 48 ($+1$:$-$1) & 109 ($-$3) & 157 & 171K \\
+2-call Rev.\ (With Ledger) & 51 ($+3$:0) & 107 ($-$5) & 158 & 235K \\
+1-call Draft + Algebraic & 52 ($+$4:0) & 112 (0 edits) & 164 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}

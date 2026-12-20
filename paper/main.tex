@@ -1,0 +1,103 @@
+\documentclass[sigconf, nonacm]{acmart}
+
+%%% do not modify the following VLDB block %%
+%%% VLDB block start %%%
+\usepackage{pvldb}
+%%% VLDB block end %%%
+
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{placeins}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{microtype}
+\emergencystretch=1.5em
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{7pt plus 2pt minus 2pt}
+
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+
+\renewcommand\vldbdoi{XX.XX/XXX.XX}
+\renewcommand\vldbpages{XXX-XXX}
+% Public archival reproducibility repository (PVLDB Vol. 20 Artifact Availability block).
+\renewcommand\vldbavailabilityurl{https://github.com/huyuelin/MemTrace-ViewGuard}
+
+\graphicspath{{figures/v11_neon/}}
+\input{memtrace_macros}
+
+\begin{document}
+\title{Follow-Ups Are Queries over Views: Live-Database Pushdown Witnesses and Context Contracts for Conversational SQL Agents}
+
+\author{Yuelin Hu}
+\affiliation{%
+  \institution{Shanghai Jiao Tong University}
+  \city{Shanghai}
+  \country{China}
+}
+\email{huyuelin51717221@sjtu.edu.cn}
+
+\author{Zhenbo Yu}
+\affiliation{%
+  \institution{Shanghai Jiao Tong University}
+  \city{Shanghai}
+  \country{China}
+}
+\email{yuzhenbo@sjtu.edu.cn}
+
+\author{Zhengxue Cheng}
+\affiliation{%
+  \institution{Shanghai Jiao Tong University}
+  \city{Shanghai}
+  \country{China}
+}
+\email{zxcheng@sjtu.edu.cn}
+
+\author{Wei Liu}
+\affiliation{%
+  \institution{Shanghai Maritime University}
+  \city{Shanghai}
+  \country{China}
+}
+\email{liuwei@shmtu.edu.cn}
+
+\author{Li Song}
+\affiliation{%
+  \institution{Shanghai Jiao Tong University}
+  \city{Shanghai}
+  \country{China}
+}
+\email{songli@sjtu.edu.cn}
+
+\input{sections/abstract}
+\input{sections/fig1}
+\maketitle
+
+%%% do not modify the following VLDB block %%
+%%% VLDB block start %%%
+\vldbtopmatter
+%%% VLDB block end %%%
+
+\input{sections/introduction}
+\input{sections/problem}
+\input{sections/plateau}
+\input{sections/system}
+\input{sections/setup}
+\input{sections/evaluation}
+\input{sections/related}
+\input{sections/conclusion}
+
+\FloatBarrier
+\label{vldb:content-end}
+\bibliographystyle{ACM-Reference-Format}
+\balance
+\bibliography{references}
+
+\end{document}

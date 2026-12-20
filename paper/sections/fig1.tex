@@ -1,0 +1,8 @@
+\begin{teaserfigure}
+  \centering
+  \includegraphics[width=0.85\textwidth]{fig1_teaser}
+  \vspace{-7pt}
+  \caption[Silent cross-turn dependency loss and live-database pushdown witnesses]{How \sys\ / \vg\ detects silent cross-turn dependency loss. \emph{(a)}~Clean-executing failures: \emph{(i)~Silent View Leakage} on blind \cReserve\ (\texttt{flight\_4}: dropping Turn~1's U.S.\ filter leaks 1,483 non-U.S.\ routes into 1,847 vs.\ gold 364) and \emph{(ii)~Multi-FK Join-Edge Drift} on \cSParC\ Dev (\texttt{network\_1}: zero-scan catalog witness catching \texttt{student\_id}$\to$\texttt{liked\_id}). \emph{(b)}~Stage~2 runs an \texttt{EXPLAIN}/arity-guided anti-join (0~LLM calls, $O(k)$ transfer, 4-valued status) returning \texttt{rid=[349..353]}, guiding one same-LLM repair to gold (364) with atomic rollback.}
+  \Description{Two-panel teaser figure. Panel (a) shows two silent cross-turn failures: (i) flight_4 on blind Reserve-61 with a view containment diagram K1 subset K2 and origin audit bar showing 1,483 leaked non-U.S. routes in an erroneous count of 1,847 vs. gold 364, and (ii) network_1 where a catalog witness catches a flipped foreign-key edge between Likes and Highschooler. Panel (b) shows Stage 2 bounded anti-join probing in live SQLite surfacing five concrete Canadian leaked route keys and Stage 3 witness-gated conservative repair restoring the gold count 364 with atomic rollback.}
+  \label{fig:teaser}
+\end{teaserfigure}

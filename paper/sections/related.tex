@@ -1,0 +1,15 @@
+\section{Related Work}
+\label{sec:related}
+
+Table~\ref{tab:related-compare} contrasts \sys\ / \vg\ with eight related systems across multi-turn SQL, semantic SQL verification, and intent drift.
+
+\input{tables/tab_related_compare}
+
+\paragraph{Text-to-SQL and interactive benchmarks.}
+Single-turn text-to-SQL has progressed via decomposition~\cite{gao2024dailsql,pourreza2023dinsql}, schema linking~\cite{talaei2024chess}, candidate selection~\cite{pourreza2025chasesql}, semantic operators~\cite{patel2025lotus}, and code/reasoning LLMs~\cite{li2024codes,hui2024qwen25coder,yang2025qwen3,deepseek2026v4}, yet enterprise evaluations highlight iterative-workflow gaps~\cite{li2024dawn,floratou2024nl2sql,fu2023catsql,lei2025spider2,biswal2025tag}. Interactive benchmarks include PRACTIQ~\cite{dong2025practiq}, BIRD-Interact~\cite{huo2026birdinteract}, NL2SQL-BUGs~\cite{liu2025nl2sqlbugs}, and TIDE-Bench~\cite{liu2026tidebench} (no public data files as of Nov~2026).
+
+\paragraph{Multi-turn text-to-SQL and SQL verification.}
+SParC~\cite{yu2019sparc} and CoSQL~\cite{yu2019cosql} spurred edit parsers~\cite{zhang2019editsql,cai2020igsql,hui2021r2sql}, question rewriting (CQR-SQL~\cite{xiao2022cqrsql}, ACT-SQL~\cite{zhang2023actsql}), edit chains (CoE-SQL~\cite{zhang2024coesql}), trajectory retrieval (Rose-SQL~\cite{zhou2026rosesql}), and RL self-verifiers (MTSQL-R1~\cite{guo2026mtsqlr1}). Beyond runtime self-debugging~\cite{wang2018egd,chen2024selfdebug,qu2024tasql}, recent verifiers probe databases or learned detectors: SQLens~\cite{gong2025sqlens} (NeurIPS'25), PV-SQL~\cite{tian2026pvsql} (ACL-F'26), MapleDoctor~\cite{shen2026mapledoctor} (FSE'26), Post-SQLFix~\cite{guo2026postsqlfix}, MIRA~\cite{liu2026mira}, evolving-semantics verification~\cite{zhu2026changingsemantics}, and concurrent Context Bank~\cite{li2026contextbank}. \vg\ uniquely derives instance-level counterexamples from prior view $\View{t-1}$ (without gold $q_t^\ast$~\cite{chu2017cosette,chu2017hottsql,zhong2020testsuite} or trained classifiers) via plan-aware $O(k)$ anti-joins on SQLite~\cite{hipp2020sqlite} and DuckDB~\cite{raasveldt2019duckdb}, beating PV-SQL head-to-head and composing additively onto \texttt{MTSQL-R1-4B}.
+
+\paragraph{Views, provenance, and agent memory.}
+View unfolding~\cite{halevy2001views}, query containment~\cite{chandra1977optimal}, and provenance~\cite{buneman2001why,green2007provenance,chapman2009whynot} ground $\View{i}$ and anti-join refutation, complementing SQL assistants~\cite{khoussainova2010snipsuggest,eirinaki2014querie}. Unlike unstructured memory stores~\cite{packer2023memgpt,chhikara2025mem0,xu2025amem,zhong2024memorybank,shinn2023reflexion}, \sys\ verifies remembered SQL directly inside the DBMS.

@@ -1,0 +1,119 @@
+{
+  "load_meta": {
+    "utc": "2026-12-12T14:52:53.531860+00:00",
+    "model_name": "Qwen3.8-27B",
+    "model_arch": "Qwen3_5ForConditionalGeneration",
+    "model_config_SHA256": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab",
+    "input_SHA256": "813360e4ce7b65946d46f0a54c258d44469ca5dbe0b862d916d61287b49627b0",
+    "loading_seconds": 96.337,
+    "GPU": "NVIDIA A800-SXM4-80GB",
+    "versions": {
+      "torch": "2.7.1",
+      "transformers": "5.6.0"
+    },
+    "reference_access": false
+  },
+  "c6_v10r61_119_coe_edit": {
+    "question_id": "v10r61_119",
+    "db_id": "student_1",
+    "pipeline": "coe_edit",
+    "candidate_SQL": "SELECT Classroom, COUNT(*) FROM list GROUP BY Classroom",
+    "repaired_SQL": "SELECT Classroom, COUNT(*)\nFROM list\nWHERE Classroom IN (SELECT DISTINCT Classroom FROM list WHERE Grade = 0)\nGROUP BY Classroom",
+    "gold_SQL": "SELECT classroom ,  count(*) FROM list WHERE grade  =  \"0\" GROUP BY classroom",
+    "candidate_exact": false,
+    "repaired_exact": true,
+    "candidate_colins": false,
+    "repaired_colins": true,
+    "input_tokens": 807,
+    "output_tokens": 34
+  },
+  "c7_q38_unified_no_explicit_withdrawal": {
+    "one_shot": {
+      "base_exact": 279,
+      "unified_exact": 280,
+      "fixes": 3,
+      "regressions": 2,
+      "net": 1,
+      "exact_McNemar_p": 1.0,
+      "fix_ids": [
+        "v10bird_110",
+        "v10bird_133",
+        "v10bird_264"
+      ],
+      "reg_ids": [
+        "v10bird_246",
+        "v10bird_259"
+      ],
+      "s3_edits": 6,
+      "rollbacks": 4,
+      "extra_tokens": 30946
+    },
+    "mtsql_selfcheck": {
+      "base_exact": 279,
+      "unified_exact": 279,
+      "fixes": 1,
+      "regressions": 1,
+      "net": 0,
+      "exact_McNemar_p": 1.0,
+      "fix_ids": [
+        "v10bird_257"
+      ],
+      "reg_ids": [
+        "v10bird_259"
+      ],
+      "s3_edits": 4,
+      "rollbacks": 2,
+      "extra_tokens": 29684
+    }
+  },
+  "c7_q38_semantic_gate_300": {
+    "by_stratum": {
+      "chain_refinement": {
+        "CONTINUATION": 80
+      },
+      "chain_additive_proj": {
+        "CONTINUATION": 40
+      },
+      "intent_drift_retraction": {
+        "DRIFT": 60
+      },
+      "intent_drift_replacement": {
+        "DRIFT": 60
+      },
+      "intent_drift_topic_switch": {
+        "DRIFT": 59,
+        "CONTINUATION": 1
+      }
+    },
+    "mean_tokens": 271.5,
+    "key_cases": {
+      "v10bird_110": "CONTINUATION",
+      "v10bird_133": "DRIFT",
+      "v10bird_257": "DRIFT",
+      "v10bird_246": "DRIFT",
+      "v10bird_259": "DRIFT"
+    }
+  },
+  "c7_q35_deterministic_no_ew_proof": {
+    "one_shot": {
+      "retired_s1_count": 7,
+      "stage2_triggers_on_unmodified_base": [],
+      "base_exact": 278,
+      "unified_exact": 277,
+      "fixes": 2,
+      "regressions": 3,
+      "net": -1,
+      "exact_McNemar_p": 1.0
+    },
+    "mtsql_selfcheck": {
+      "retired_s1_count": 8,
+      "stage2_triggers_on_unmodified_base": [],
+      "base_exact": 272,
+      "unified_exact": 271,
+      "fixes": 1,
+      "regressions": 2,
+      "net": -1,
+      "exact_McNemar_p": 1.0
+    }
+  }
+}

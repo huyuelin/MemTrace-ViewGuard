@@ -1,0 +1,312 @@
+{
+  "utc": "2026-11-27T16:36:59.620489+00:00",
+  "guard_v8_frozen_sha256": "86b03eb2cbcd1ddf211ad7949f11c3335a7be3bcd835c31914e15bf75e860c20",
+  "N": 193,
+  "DBs": 20,
+  "testsuite_perturbed_instances": 3,
+  "pipelines": {
+    "mtsql_selfcheck": {
+      "N": 193,
+      "base_exact": 125,
+      "carry_exact": 126,
+      "guard_primary_exact": 126,
+      "guard_policy_exact": 126,
+      "base_col_ins": 129,
+      "guard_primary_col_ins": 130,
+      "base_testsuite": 125,
+      "guard_primary_testsuite": 126,
+      "guard_policy_testsuite": 126,
+      "base_submitted": 191,
+      "guard_submitted": 191,
+      "runtime_rejected": 0,
+      "denominators": {
+        "all": 193,
+        "supported_fragment": 187,
+        "explicit_obligation": 174,
+        "edited": 2
+      },
+      "guard_cpu_seconds": 0.1037,
+      "cost": {
+        "calls": 386,
+        "input_tokens": 291719,
+        "output_tokens": 198824,
+        "gpu_seconds": 3744.25
+      },
+      "paired_vs_base": {
+        "fixes": 1,
+        "regressions": 0,
+        "net": 1,
+        "gain_dbs": [
+          "pets_1"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          0.0,
+          1.61
+        ],
+        "fix_ids": [
+          "sdev_0075"
+        ],
+        "reg_ids": []
+      },
+      "paired_policy_vs_base": {
+        "fixes": 1,
+        "regressions": 0,
+        "net": 1,
+        "gain_dbs": [
+          "pets_1"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          0.0,
+          1.61
+        ],
+        "fix_ids": [
+          "sdev_0075"
+        ],
+        "reg_ids": []
+      },
+      "paired_carry_vs_base": {
+        "fixes": 1,
+        "regressions": 0,
+        "net": 1,
+        "gain_dbs": [
+          "pets_1"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          0.0,
+          1.61
+        ],
+        "fix_ids": [
+          "sdev_0075"
+        ],
+        "reg_ids": []
+      },
+      "paired_guard_vs_carry": {
+        "fixes": 0,
+        "regressions": 0,
+        "net": 0,
+        "gain_dbs": [],
+        "loss_dbs": [],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          0.0,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": []
+      },
+      "paired_testsuite": {
+        "fixes": 1,
+        "regressions": 0,
+        "net": 1,
+        "gain_dbs": [
+          "pets_1"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          0.0,
+          1.61
+        ],
+        "fix_ids": [
+          "sdev_0075"
+        ],
+        "reg_ids": []
+      },
+      "paired_col_ins": {
+        "fixes": 1,
+        "regressions": 0,
+        "net": 1,
+        "gain_dbs": [
+          "pets_1"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          0.0,
+          1.61
+        ],
+        "fix_ids": [
+          "sdev_0075"
+        ],
+        "reg_ids": []
+      },
+      "per_contract": {
+        "AddProj:schema_certified": {
+          "total": 2,
+          "fixes": 1,
+          "regressions": 0
+        }
+      }
+    },
+    "one_shot": {
+      "N": 193,
+      "base_exact": 125,
+      "carry_exact": 126,
+      "guard_primary_exact": 125,
+      "guard_policy_exact": 125,
+      "base_col_ins": 130,
+      "guard_primary_col_ins": 130,
+      "base_testsuite": 125,
+      "guard_primary_testsuite": 125,
+      "guard_policy_testsuite": 125,
+      "base_submitted": 191,
+      "guard_submitted": 191,
+      "runtime_rejected": 0,
+      "denominators": {
+        "all": 193,
+        "supported_fragment": 187,
+        "explicit_obligation": 174,
+        "edited": 3
+      },
+      "guard_cpu_seconds": 0.0996,
+      "cost": {
+        "calls": 193,
+        "input_tokens": 117243,
+        "output_tokens": 104881,
+        "gpu_seconds": 2208.66
+      },
+      "paired_vs_base": {
+        "fixes": 1,
+        "regressions": 1,
+        "net": 0,
+        "gain_dbs": [
+          "pets_1"
+        ],
+        "loss_dbs": [
+          "orchestra"
+        ],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          -1.5,
+          1.55
+        ],
+        "fix_ids": [
+          "sdev_0075"
+        ],
+        "reg_ids": [
+          "sdev_0404"
+        ]
+      },
+      "paired_policy_vs_base": {
+        "fixes": 1,
+        "regressions": 1,
+        "net": 0,
+        "gain_dbs": [
+          "pets_1"
+        ],
+        "loss_dbs": [
+          "orchestra"
+        ],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          -1.5,
+          1.55
+        ],
+        "fix_ids": [
+          "sdev_0075"
+        ],
+        "reg_ids": [
+          "sdev_0404"
+        ]
+      },
+      "paired_carry_vs_base": {
+        "fixes": 1,
+        "regressions": 0,
+        "net": 1,
+        "gain_dbs": [
+          "pets_1"
+        ],
+        "loss_dbs": [],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          0.0,
+          1.61
+        ],
+        "fix_ids": [
+          "sdev_0075"
+        ],
+        "reg_ids": []
+      },
+      "paired_guard_vs_carry": {
+        "fixes": 0,
+        "regressions": 1,
+        "net": -1,
+        "gain_dbs": [],
+        "loss_dbs": [
+          "orchestra"
+        ],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          -1.61,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": [
+          "sdev_0404"
+        ]
+      },
+      "paired_testsuite": {
+        "fixes": 1,
+        "regressions": 1,
+        "net": 0,
+        "gain_dbs": [
+          "pets_1"
+        ],
+        "loss_dbs": [
+          "orchestra"
+        ],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          -1.5,
+          1.55
+        ],
+        "fix_ids": [
+          "sdev_0075"
+        ],
+        "reg_ids": [
+          "sdev_0404"
+        ]
+      },
+      "paired_col_ins": {
+        "fixes": 1,
+        "regressions": 1,
+        "net": 0,
+        "gain_dbs": [
+          "pets_1"
+        ],
+        "loss_dbs": [
+          "orchestra"
+        ],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          -1.5,
+          1.55
+        ],
+        "fix_ids": [
+          "sdev_0075"
+        ],
+        "reg_ids": [
+          "sdev_0404"
+        ]
+      },
+      "per_contract": {
+        "AddProj:schema_certified": {
+          "total": 2,
+          "fixes": 1,
+          "regressions": 0
+        },
+        "SetComp:row_unsat_intersect": {
+          "total": 1,
+          "fixes": 0,
+          "regressions": 1
+        }
+      }
+    }
+  }
+}

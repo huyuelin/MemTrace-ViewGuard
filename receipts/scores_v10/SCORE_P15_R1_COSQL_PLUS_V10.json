@@ -1,0 +1,237 @@
+{
+  "utc": "2026-11-27T19:00:45.625092+00:00",
+  "version": "viewguard-v10",
+  "N": 714,
+  "DBs": 20,
+  "probe_seconds": 1.6297,
+  "pipelines": {
+    "mtsql_r1_2step": {
+      "N": 714,
+      "base_exact": 501,
+      "stage1_exact": 501,
+      "viewguard_exact": 509,
+      "base_testsuite": 494,
+      "viewguard_testsuite": 502,
+      "base_col_ins": 512,
+      "viewguard_col_ins": 520,
+      "avg_llm_calls": 2.092,
+      "witness_trigger_rate_pct": 9.24,
+      "stage1_edits": 0,
+      "stage3_edits": 23,
+      "runtime_rejected": 10,
+      "base_tokens": 1605549,
+      "extra_witness_tokens": 135374,
+      "total_tokens": 1740923,
+      "paired_stage1_vs_base": {
+        "fixes": 0,
+        "regressions": 0,
+        "net": 0,
+        "gain_dbs": [],
+        "loss_dbs": [],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          0.0,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": []
+      },
+      "paired_stage3_vs_stage1": {
+        "fixes": 11,
+        "regressions": 3,
+        "net": 8,
+        "gain_dbs": [
+          "car_1",
+          "concert_singer",
+          "cre_Doc_Template_Mgt",
+          "employee_hire_evaluation",
+          "museum_visit",
+          "pets_1",
+          "tvshow"
+        ],
+        "loss_dbs": [
+          "museum_visit",
+          "poker_player",
+          "world_1"
+        ],
+        "exact_McNemar_p": 0.057373046875,
+        "db_cluster_ci95_pct": [
+          0.0,
+          2.51
+        ],
+        "fix_ids": [
+          "cdev_0076",
+          "cdev_0089",
+          "cdev_0208",
+          "cdev_0301",
+          "cdev_0340",
+          "cdev_0380",
+          "cdev_0395",
+          "cdev_0538",
+          "cdev_0557",
+          "cdev_0645",
+          "cdev_0696"
+        ],
+        "reg_ids": [
+          "cdev_0350",
+          "cdev_0445",
+          "cdev_0485"
+        ]
+      },
+      "paired_viewguard_vs_base": {
+        "fixes": 11,
+        "regressions": 3,
+        "net": 8,
+        "gain_dbs": [
+          "car_1",
+          "concert_singer",
+          "cre_Doc_Template_Mgt",
+          "employee_hire_evaluation",
+          "museum_visit",
+          "pets_1",
+          "tvshow"
+        ],
+        "loss_dbs": [
+          "museum_visit",
+          "poker_player",
+          "world_1"
+        ],
+        "exact_McNemar_p": 0.057373046875,
+        "db_cluster_ci95_pct": [
+          0.0,
+          2.51
+        ],
+        "fix_ids": [
+          "cdev_0076",
+          "cdev_0089",
+          "cdev_0208",
+          "cdev_0301",
+          "cdev_0340",
+          "cdev_0380",
+          "cdev_0395",
+          "cdev_0538",
+          "cdev_0557",
+          "cdev_0645",
+          "cdev_0696"
+        ],
+        "reg_ids": [
+          "cdev_0350",
+          "cdev_0445",
+          "cdev_0485"
+        ]
+      },
+      "paired_testsuite": {
+        "fixes": 11,
+        "regressions": 3,
+        "net": 8,
+        "gain_dbs": [
+          "car_1",
+          "concert_singer",
+          "cre_Doc_Template_Mgt",
+          "employee_hire_evaluation",
+          "museum_visit",
+          "pets_1",
+          "tvshow"
+        ],
+        "loss_dbs": [
+          "museum_visit",
+          "poker_player",
+          "world_1"
+        ],
+        "exact_McNemar_p": 0.057373046875,
+        "db_cluster_ci95_pct": [
+          0.0,
+          2.51
+        ],
+        "fix_ids": [
+          "cdev_0076",
+          "cdev_0089",
+          "cdev_0208",
+          "cdev_0301",
+          "cdev_0340",
+          "cdev_0380",
+          "cdev_0395",
+          "cdev_0538",
+          "cdev_0557",
+          "cdev_0645",
+          "cdev_0696"
+        ],
+        "reg_ids": [
+          "cdev_0350",
+          "cdev_0445",
+          "cdev_0485"
+        ]
+      },
+      "paired_col_ins": {
+        "fixes": 11,
+        "regressions": 3,
+        "net": 8,
+        "gain_dbs": [
+          "car_1",
+          "concert_singer",
+          "cre_Doc_Template_Mgt",
+          "employee_hire_evaluation",
+          "museum_visit",
+          "pets_1",
+          "tvshow"
+        ],
+        "loss_dbs": [
+          "museum_visit",
+          "poker_player",
+          "world_1"
+        ],
+        "exact_McNemar_p": 0.057373046875,
+        "db_cluster_ci95_pct": [
+          0.0,
+          2.51
+        ],
+        "fix_ids": [
+          "cdev_0076",
+          "cdev_0089",
+          "cdev_0208",
+          "cdev_0301",
+          "cdev_0340",
+          "cdev_0380",
+          "cdev_0395",
+          "cdev_0538",
+          "cdev_0557",
+          "cdev_0645",
+          "cdev_0696"
+        ],
+        "reg_ids": [
+          "cdev_0350",
+          "cdev_0445",
+          "cdev_0485"
+        ]
+      },
+      "per_witness_stage3": {
+        "EMPTY_COLLAPSE": {
+          "flagged": 40,
+          "fixes": 7,
+          "regs": 0
+        },
+        "EXEC_ERROR": {
+          "flagged": 10,
+          "fixes": 4,
+          "regs": 0
+        },
+        "MULTI_FK_JOIN_EDGE_DRIFT": {
+          "flagged": 1,
+          "fixes": 0,
+          "regs": 0
+        },
+        "PUSHDOWN_VIEW_LEAKAGE": {
+          "flagged": 12,
+          "fixes": 0,
+          "regs": 2
+        },
+        "SCALAR_AGG_COLLAPSE": {
+          "flagged": 3,
+          "fixes": 0,
+          "regs": 1
+        }
+      },
+      "stratified": {}
+    }
+  }
+}

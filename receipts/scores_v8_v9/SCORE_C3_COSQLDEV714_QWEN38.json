@@ -1,0 +1,713 @@
+{
+  "utc": "2026-11-27T09:53:49.198689+00:00",
+  "guard_v8_frozen_sha256": "86b03eb2cbcd1ddf211ad7949f11c3335a7be3bcd835c31914e15bf75e860c20",
+  "N": 714,
+  "DBs": 20,
+  "testsuite_perturbed_instances": 3,
+  "pipelines": {
+    "coe_edit": {
+      "N": 714,
+      "base_exact": 500,
+      "carry_exact": 498,
+      "guard_primary_exact": 498,
+      "guard_policy_exact": 498,
+      "base_col_ins": 507,
+      "guard_primary_col_ins": 505,
+      "base_testsuite": 495,
+      "guard_primary_testsuite": 493,
+      "guard_policy_testsuite": 493,
+      "base_submitted": 710,
+      "guard_submitted": 710,
+      "runtime_rejected": 0,
+      "denominators": {
+        "all": 714,
+        "supported_fragment": 674,
+        "explicit_obligation": 648,
+        "edited": 4
+      },
+      "guard_cpu_seconds": 0.3785,
+      "cost": {
+        "calls": 1428,
+        "input_tokens": 967432,
+        "output_tokens": 86883,
+        "gpu_seconds": 1214.9
+      },
+      "paired_vs_base": {
+        "fixes": 0,
+        "regressions": 2,
+        "net": -2,
+        "gain_dbs": [],
+        "loss_dbs": [
+          "dog_kennels",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 0.5,
+        "db_cluster_ci95_pct": [
+          -0.67,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": [
+          "cdev_0070",
+          "cdev_0211"
+        ]
+      },
+      "paired_policy_vs_base": {
+        "fixes": 0,
+        "regressions": 2,
+        "net": -2,
+        "gain_dbs": [],
+        "loss_dbs": [
+          "dog_kennels",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 0.5,
+        "db_cluster_ci95_pct": [
+          -0.67,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": [
+          "cdev_0070",
+          "cdev_0211"
+        ]
+      },
+      "paired_carry_vs_base": {
+        "fixes": 0,
+        "regressions": 2,
+        "net": -2,
+        "gain_dbs": [],
+        "loss_dbs": [
+          "concert_singer",
+          "dog_kennels"
+        ],
+        "exact_McNemar_p": 0.5,
+        "db_cluster_ci95_pct": [
+          -0.67,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": [
+          "cdev_0211",
+          "cdev_0684"
+        ]
+      },
+      "paired_guard_vs_carry": {
+        "fixes": 1,
+        "regressions": 1,
+        "net": 0,
+        "gain_dbs": [
+          "concert_singer"
+        ],
+        "loss_dbs": [
+          "wta_1"
+        ],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          -0.39,
+          0.41
+        ],
+        "fix_ids": [
+          "cdev_0684"
+        ],
+        "reg_ids": [
+          "cdev_0070"
+        ]
+      },
+      "paired_testsuite": {
+        "fixes": 0,
+        "regressions": 2,
+        "net": -2,
+        "gain_dbs": [],
+        "loss_dbs": [
+          "dog_kennels",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 0.5,
+        "db_cluster_ci95_pct": [
+          -0.67,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": [
+          "cdev_0070",
+          "cdev_0211"
+        ]
+      },
+      "paired_col_ins": {
+        "fixes": 0,
+        "regressions": 2,
+        "net": -2,
+        "gain_dbs": [],
+        "loss_dbs": [
+          "dog_kennels",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 0.5,
+        "db_cluster_ci95_pct": [
+          -0.67,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": [
+          "cdev_0070",
+          "cdev_0211"
+        ]
+      },
+      "per_contract": {
+        "AddProj:schema_certified": {
+          "total": 1,
+          "fixes": 0,
+          "regressions": 1
+        },
+        "ViewContain:agg_to_detail_unfold": {
+          "total": 1,
+          "fixes": 0,
+          "regressions": 1
+        },
+        "ViewContain:frame_edge": {
+          "total": 2,
+          "fixes": 0,
+          "regressions": 0
+        }
+      }
+    },
+    "cqr_rewrite": {
+      "N": 714,
+      "base_exact": 435,
+      "carry_exact": 433,
+      "guard_primary_exact": 433,
+      "guard_policy_exact": 433,
+      "base_col_ins": 447,
+      "guard_primary_col_ins": 445,
+      "base_testsuite": 430,
+      "guard_primary_testsuite": 428,
+      "guard_policy_testsuite": 428,
+      "base_submitted": 709,
+      "guard_submitted": 709,
+      "runtime_rejected": 0,
+      "denominators": {
+        "all": 714,
+        "supported_fragment": 668,
+        "explicit_obligation": 648,
+        "edited": 3
+      },
+      "guard_cpu_seconds": 0.4032,
+      "cost": {
+        "calls": 1428,
+        "input_tokens": 803560,
+        "output_tokens": 37646,
+        "gpu_seconds": 709.42
+      },
+      "paired_vs_base": {
+        "fixes": 0,
+        "regressions": 2,
+        "net": -2,
+        "gain_dbs": [],
+        "loss_dbs": [
+          "dog_kennels",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 0.5,
+        "db_cluster_ci95_pct": [
+          -0.67,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": [
+          "cdev_0070",
+          "cdev_0211"
+        ]
+      },
+      "paired_policy_vs_base": {
+        "fixes": 0,
+        "regressions": 2,
+        "net": -2,
+        "gain_dbs": [],
+        "loss_dbs": [
+          "dog_kennels",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 0.5,
+        "db_cluster_ci95_pct": [
+          -0.67,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": [
+          "cdev_0070",
+          "cdev_0211"
+        ]
+      },
+      "paired_carry_vs_base": {
+        "fixes": 0,
+        "regressions": 2,
+        "net": -2,
+        "gain_dbs": [],
+        "loss_dbs": [
+          "concert_singer",
+          "dog_kennels"
+        ],
+        "exact_McNemar_p": 0.5,
+        "db_cluster_ci95_pct": [
+          -0.67,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": [
+          "cdev_0211",
+          "cdev_0684"
+        ]
+      },
+      "paired_guard_vs_carry": {
+        "fixes": 1,
+        "regressions": 1,
+        "net": 0,
+        "gain_dbs": [
+          "concert_singer"
+        ],
+        "loss_dbs": [
+          "wta_1"
+        ],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          -0.39,
+          0.41
+        ],
+        "fix_ids": [
+          "cdev_0684"
+        ],
+        "reg_ids": [
+          "cdev_0070"
+        ]
+      },
+      "paired_testsuite": {
+        "fixes": 0,
+        "regressions": 2,
+        "net": -2,
+        "gain_dbs": [],
+        "loss_dbs": [
+          "dog_kennels",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 0.5,
+        "db_cluster_ci95_pct": [
+          -0.67,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": [
+          "cdev_0070",
+          "cdev_0211"
+        ]
+      },
+      "paired_col_ins": {
+        "fixes": 0,
+        "regressions": 2,
+        "net": -2,
+        "gain_dbs": [],
+        "loss_dbs": [
+          "dog_kennels",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 0.5,
+        "db_cluster_ci95_pct": [
+          -0.67,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": [
+          "cdev_0070",
+          "cdev_0211"
+        ]
+      },
+      "per_contract": {
+        "AddProj:schema_certified": {
+          "total": 1,
+          "fixes": 0,
+          "regressions": 1
+        },
+        "ViewContain:agg_to_detail_unfold": {
+          "total": 1,
+          "fixes": 0,
+          "regressions": 1
+        },
+        "ViewContain:frame_edge": {
+          "total": 1,
+          "fixes": 0,
+          "regressions": 0
+        }
+      }
+    },
+    "mtsql_selfcheck": {
+      "N": 714,
+      "base_exact": 515,
+      "carry_exact": 513,
+      "guard_primary_exact": 514,
+      "guard_policy_exact": 514,
+      "base_col_ins": 524,
+      "guard_primary_col_ins": 523,
+      "base_testsuite": 509,
+      "guard_primary_testsuite": 508,
+      "guard_policy_testsuite": 508,
+      "base_submitted": 711,
+      "guard_submitted": 711,
+      "runtime_rejected": 0,
+      "denominators": {
+        "all": 714,
+        "supported_fragment": 671,
+        "explicit_obligation": 648,
+        "edited": 4
+      },
+      "guard_cpu_seconds": 0.4047,
+      "cost": {
+        "calls": 1428,
+        "input_tokens": 1153519,
+        "output_tokens": 42689,
+        "gpu_seconds": 1152.09
+      },
+      "paired_vs_base": {
+        "fixes": 1,
+        "regressions": 2,
+        "net": -1,
+        "gain_dbs": [
+          "museum_visit"
+        ],
+        "loss_dbs": [
+          "dog_kennels",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          -0.61,
+          0.34
+        ],
+        "fix_ids": [
+          "cdev_0446"
+        ],
+        "reg_ids": [
+          "cdev_0070",
+          "cdev_0211"
+        ]
+      },
+      "paired_policy_vs_base": {
+        "fixes": 1,
+        "regressions": 2,
+        "net": -1,
+        "gain_dbs": [
+          "museum_visit"
+        ],
+        "loss_dbs": [
+          "dog_kennels",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          -0.61,
+          0.34
+        ],
+        "fix_ids": [
+          "cdev_0446"
+        ],
+        "reg_ids": [
+          "cdev_0070",
+          "cdev_0211"
+        ]
+      },
+      "paired_carry_vs_base": {
+        "fixes": 0,
+        "regressions": 2,
+        "net": -2,
+        "gain_dbs": [],
+        "loss_dbs": [
+          "concert_singer",
+          "dog_kennels"
+        ],
+        "exact_McNemar_p": 0.5,
+        "db_cluster_ci95_pct": [
+          -0.67,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": [
+          "cdev_0211",
+          "cdev_0684"
+        ]
+      },
+      "paired_guard_vs_carry": {
+        "fixes": 2,
+        "regressions": 1,
+        "net": 1,
+        "gain_dbs": [
+          "concert_singer",
+          "museum_visit"
+        ],
+        "loss_dbs": [
+          "wta_1"
+        ],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          -0.32,
+          0.66
+        ],
+        "fix_ids": [
+          "cdev_0446",
+          "cdev_0684"
+        ],
+        "reg_ids": [
+          "cdev_0070"
+        ]
+      },
+      "paired_testsuite": {
+        "fixes": 1,
+        "regressions": 2,
+        "net": -1,
+        "gain_dbs": [
+          "museum_visit"
+        ],
+        "loss_dbs": [
+          "dog_kennels",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          -0.61,
+          0.34
+        ],
+        "fix_ids": [
+          "cdev_0446"
+        ],
+        "reg_ids": [
+          "cdev_0070",
+          "cdev_0211"
+        ]
+      },
+      "paired_col_ins": {
+        "fixes": 1,
+        "regressions": 2,
+        "net": -1,
+        "gain_dbs": [
+          "museum_visit"
+        ],
+        "loss_dbs": [
+          "dog_kennels",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          -0.61,
+          0.34
+        ],
+        "fix_ids": [
+          "cdev_0446"
+        ],
+        "reg_ids": [
+          "cdev_0070",
+          "cdev_0211"
+        ]
+      },
+      "per_contract": {
+        "AddProj:schema_certified": {
+          "total": 2,
+          "fixes": 1,
+          "regressions": 1
+        },
+        "ViewContain:agg_to_detail_unfold": {
+          "total": 1,
+          "fixes": 0,
+          "regressions": 1
+        },
+        "ViewContain:frame_edge": {
+          "total": 1,
+          "fixes": 0,
+          "regressions": 0
+        }
+      }
+    },
+    "one_shot": {
+      "N": 714,
+      "base_exact": 507,
+      "carry_exact": 505,
+      "guard_primary_exact": 506,
+      "guard_policy_exact": 506,
+      "base_col_ins": 516,
+      "guard_primary_col_ins": 515,
+      "base_testsuite": 501,
+      "guard_primary_testsuite": 500,
+      "guard_policy_testsuite": 500,
+      "base_submitted": 704,
+      "guard_submitted": 704,
+      "runtime_rejected": 0,
+      "denominators": {
+        "all": 714,
+        "supported_fragment": 668,
+        "explicit_obligation": 648,
+        "edited": 4
+      },
+      "guard_cpu_seconds": 0.4086,
+      "cost": {
+        "calls": 714,
+        "input_tokens": 477995,
+        "output_tokens": 21752,
+        "gpu_seconds": 580.83
+      },
+      "paired_vs_base": {
+        "fixes": 1,
+        "regressions": 2,
+        "net": -1,
+        "gain_dbs": [
+          "museum_visit"
+        ],
+        "loss_dbs": [
+          "dog_kennels",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          -0.61,
+          0.34
+        ],
+        "fix_ids": [
+          "cdev_0446"
+        ],
+        "reg_ids": [
+          "cdev_0070",
+          "cdev_0211"
+        ]
+      },
+      "paired_policy_vs_base": {
+        "fixes": 1,
+        "regressions": 2,
+        "net": -1,
+        "gain_dbs": [
+          "museum_visit"
+        ],
+        "loss_dbs": [
+          "dog_kennels",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          -0.61,
+          0.34
+        ],
+        "fix_ids": [
+          "cdev_0446"
+        ],
+        "reg_ids": [
+          "cdev_0070",
+          "cdev_0211"
+        ]
+      },
+      "paired_carry_vs_base": {
+        "fixes": 0,
+        "regressions": 2,
+        "net": -2,
+        "gain_dbs": [],
+        "loss_dbs": [
+          "concert_singer",
+          "dog_kennels"
+        ],
+        "exact_McNemar_p": 0.5,
+        "db_cluster_ci95_pct": [
+          -0.67,
+          0.0
+        ],
+        "fix_ids": [],
+        "reg_ids": [
+          "cdev_0211",
+          "cdev_0684"
+        ]
+      },
+      "paired_guard_vs_carry": {
+        "fixes": 2,
+        "regressions": 1,
+        "net": 1,
+        "gain_dbs": [
+          "concert_singer",
+          "museum_visit"
+        ],
+        "loss_dbs": [
+          "wta_1"
+        ],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          -0.32,
+          0.66
+        ],
+        "fix_ids": [
+          "cdev_0446",
+          "cdev_0684"
+        ],
+        "reg_ids": [
+          "cdev_0070"
+        ]
+      },
+      "paired_testsuite": {
+        "fixes": 1,
+        "regressions": 2,
+        "net": -1,
+        "gain_dbs": [
+          "museum_visit"
+        ],
+        "loss_dbs": [
+          "dog_kennels",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          -0.61,
+          0.34
+        ],
+        "fix_ids": [
+          "cdev_0446"
+        ],
+        "reg_ids": [
+          "cdev_0070",
+          "cdev_0211"
+        ]
+      },
+      "paired_col_ins": {
+        "fixes": 1,
+        "regressions": 2,
+        "net": -1,
+        "gain_dbs": [
+          "museum_visit"
+        ],
+        "loss_dbs": [
+          "dog_kennels",
+          "wta_1"
+        ],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          -0.61,
+          0.34
+        ],
+        "fix_ids": [
+          "cdev_0446"
+        ],
+        "reg_ids": [
+          "cdev_0070",
+          "cdev_0211"
+        ]
+      },
+      "per_contract": {
+        "AddProj:schema_certified": {
+          "total": 2,
+          "fixes": 1,
+          "regressions": 1
+        },
+        "ViewContain:agg_to_detail_unfold": {
+          "total": 1,
+          "fixes": 0,
+          "regressions": 1
+        },
+        "ViewContain:frame_edge": {
+          "total": 1,
+          "fixes": 0,
+          "regressions": 0
+        }
+      }
+    }
+  }
+}

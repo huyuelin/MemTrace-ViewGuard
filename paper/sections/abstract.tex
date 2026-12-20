@@ -1,0 +1,7 @@
+\begin{abstract}
+Conversational database agents answer follow-ups by updating a prior SQL query, yet faulty edits often drop filters or flip foreign-key roles while executing cleanly with plausible rows. Unconditional two-call checking more than doubles token cost for negligible gain, whereas single-turn heuristic verifiers over-trigger and degrade multi-turn accuracy.
+
+We model each prior turn as an executable output-schema view over the live database and present \sys\ / \vg. After a zero-call algebraic fast path, \vg\ pushes plan-aware, $k$-bounded \texttt{NOT EXISTS} or \texttt{EXCEPT} probes into SQLite and DuckDB with $O(k)$ client transfer, invoking rollback-protected repair on only 4\%--17\% of turns.
+
+Across 61 unseen schemas (723 follow-ups), \vg\ lifts \model\ from 567 to 580 ($+13$, zero regressions) at 46\% of two-call tokens, replicates on \texttt{Qwen3.5-27B} and \texttt{Coder-32B}, and outperforms PV-SQL by $+51$ (multi-benchmark) and $+22$ (blind) tasks at under 30\% repair tokens. Plan-aware probes cover 95.8\%--97.9\% of shared-table views across four benchmarks and cut peak memory up to $10.5\times$ on 1M--6M-row BIRD and TPC-H workloads.
+\end{abstract}

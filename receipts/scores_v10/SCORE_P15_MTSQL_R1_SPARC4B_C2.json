@@ -1,0 +1,77 @@
+{
+  "utc": "2026-11-27T18:38:03.997866+00:00",
+  "N": 781,
+  "DBs": 20,
+  "pipelines": {
+    "mtsql_r1_turn1": {
+      "N": 781,
+      "base_exact": 561,
+      "base_exact_pct": 71.83,
+      "base_testsuite": 559,
+      "base_col_ins": 583,
+      "exec_valid": 743,
+      "truncated_count": 58,
+      "total_tokens": 840974,
+      "v10_stage1_exact": 561,
+      "v10_stage1_edits": 2,
+      "v10_stage1_paired": {
+        "fixes": 1,
+        "regressions": 1,
+        "net": 0,
+        "gain_dbs": [
+          "battle_death"
+        ],
+        "loss_dbs": [
+          "orchestra"
+        ],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          -0.37,
+          0.41
+        ],
+        "fix_ids": [
+          "sdev_0233"
+        ],
+        "reg_ids": [
+          "sdev_0404"
+        ]
+      },
+      "v10_stage2_flagged": 74
+    },
+    "mtsql_r1_2step": {
+      "N": 781,
+      "base_exact": 583,
+      "base_exact_pct": 74.65,
+      "base_testsuite": 581,
+      "base_col_ins": 605,
+      "exec_valid": 770,
+      "truncated_count": 13,
+      "total_tokens": 1742186,
+      "v10_stage1_exact": 583,
+      "v10_stage1_edits": 2,
+      "v10_stage1_paired": {
+        "fixes": 1,
+        "regressions": 1,
+        "net": 0,
+        "gain_dbs": [
+          "battle_death"
+        ],
+        "loss_dbs": [
+          "orchestra"
+        ],
+        "exact_McNemar_p": 1.0,
+        "db_cluster_ci95_pct": [
+          -0.37,
+          0.41
+        ],
+        "fix_ids": [
+          "sdev_0233"
+        ],
+        "reg_ids": [
+          "sdev_0404"
+        ]
+      },
+      "v10_stage2_flagged": 49
+    }
+  }
+}
