@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-20T00:58:31.570986+00:00",
+  "utc": "2026-12-21T03:57:38.395728+00:00",
   "release": "MemTrace / ViewGuard PVLDB Vol. 20 Artifact",
   "total_files": 137,
   "files": {
@@ -44,12 +44,12 @@
       "sha256": "991d28a571bf87c61cfea142829c6082b5667eda2bf770f642bae136c84f09c2"
     },
     "paper/main.tex": {
-      "bytes": 2433,
-      "sha256": "ffdb8257e11b74a48e85c73883c4ef4cfdf81ee62058aedda32f5657f33a896f"
+      "bytes": 2434,
+      "sha256": "c7dcafafba5e06daa242ec29d406c2eb562c1a2cd8b2385d2f5adc28fca217b4"
     },
     "paper/memtrace-vldb2027-draft.pdf": {
-      "bytes": 3378615,
-      "sha256": "1047147a8396796ff3894664785d4f5cbcc756ce7de608289e18a901164718b5"
+      "bytes": 3378677,
+      "sha256": "574f27faaeb7b5059d4052d5141b06e519749fe7ca0dc3df8608439cdf9a099f"
     },
     "paper/memtrace_macros.tex": {
       "bytes": 1609,
